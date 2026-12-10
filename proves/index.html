@@ -37,6 +37,10 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 .lp-alert{animation:blinkY 1.2s ease-in-out infinite}
 @keyframes shine{0%{background-position:-200px 0}100%{background-position:400px 0}}
 .lp-podi{animation:inUp .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes awFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes awShine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes awSweep{0%{background-position:150% 0}60%,100%{background-position:-150% 0}}
+@keyframes awQ{0%,100%{opacity:.35;letter-spacing:2px}50%{opacity:1;letter-spacing:6px}}
 </style>
 
 <style>html,body{background:#061230}</style>
@@ -137,8 +141,8 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <div style="background:#0B1E4A;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px">
 <span style="font-size:11px;color:#9FB3E0;font-weight:600">ÚLTIM RESULTAT · J09</span>
 <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;line-height:1">4 – 2</span>
-<span style="font-size:12px">vs Els Mítics CF</span>
-<span style="align-self:flex-start;font-size:11px;font-weight:700;color:#061230;background:#4ADE80;border-radius:5px;padding:2px 7px">VICTÒRIA</span>
+<span style="font-size:12px">a casa d'Els Mítics CF</span>
+<span style="align-self:flex-start;font-size:11px;font-weight:700;color:#061230;background:#F87171;border-radius:5px;padding:2px 7px">DERROTA</span>
 </div>
 <div style="background:#0B1E4A;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px">
 <span style="font-size:11px;color:#9FB3E0;font-weight:600">EL MEU MÀNAGER</span>
@@ -146,6 +150,25 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <span style="font-size:12px">La competició comença a la J10</span>
 <span style="align-self:flex-start;font-size:11px;font-weight:700;color:#061230;background:#F5C400;border-radius:5px;padding:2px 7px">FES LA TEVA JORNADA</span>
 </div>
+</section>
+
+<section style="position:relative;overflow:hidden;background:#F4F1E8;color:#0B1E4A;border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0B1E4A;padding-bottom:6px">
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:2px">LA CRÒNICA · {{cron.jor}}</span>
+<span style="font-size:10px;font-weight:700;letter-spacing:1px;color:#6B7280">{{cron.data}}</span>
+</div>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:25px;line-height:1.02">{{cron.titol}}</span>
+<span style="font-size:13px;line-height:1.45;font-style:italic;color:#1F2A44">{{cron.entrada}}</span>
+<template data-sc="if" value="{{cronOpen}}" hint-placeholder-val="{{ false }}">
+<div class="lp-fade" style="display:flex;flex-direction:column;gap:8px">
+<template data-sc="for" list="{{cron.cos}}" as="pg" hint-placeholder-count="3"><span style="font-size:13px;line-height:1.5">{{pg}}</span></template>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<template data-sc="for" list="{{cron.xips}}" as="x" hint-placeholder-count="4"><span style="font-size:11px;font-weight:700;background:#0B1E4A;color:#F5C400;border-radius:999px;padding:3px 9px">{{x}}</span></template>
+</div>
+</div>
+</template>
+<button class="lp-btn" onClick="{{toggleCron}}" style="align-self:flex-start;border:none;background:#0B1E4A;color:#F5C400;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer">{{cronBtn}}</button>
+<span style="font-size:10px;color:#6B7280">Crònica escrita automàticament a partir de l'acta del partit</span>
 </section>
 
 <section style="background:#0B1E4A;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
@@ -432,7 +455,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 </section>
 <section style="display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.5px">2 · LA TEVA ALINEACIÓ</span><span style="font-size:11px;color:#9FB3E0">{{luCount}}/7 · 1-2-3-1</span></div>
-<span style="font-size:11px;color:#C9D6F2">Toca una posició i tria qualsevol jugador de la plantilla. Si el poses fora de la seva posició, puntuarà la meitat (×½).</span>
+<span style="font-size:11px;color:#C9D6F2">Toca una posició i tria qualsevol jugador de la plantilla. Si el poses fora de la seva posició, puntuarà la meitat (×½). Toca la <b style="color:#F5C400">C</b> d'un jugador per fer-lo <b style="color:#F5C400">capità: puntua el doble</b>.</span>
 <div style="position:relative;height:410px;border-radius:16px;background:#0E2A6B;overflow:hidden;border:2px solid #1E3F8F">
 <div style="position:absolute;left:0;right:0;top:50%;height:0;border-top:1px solid #2A4A99"></div>
 <div style="position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border:1px solid #2A4A99;border-radius:50%"></div>
@@ -447,6 +470,8 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <span style="display:flex;gap:2px">{{c.trend}}</span>
 <template data-sc="if" value="{{c.half}}" hint-placeholder-val="{{ false }}"><span title="Fora de posició: puntua la meitat" style="position:absolute;top:4px;right:4px;font-size:10px;font-weight:800;background:#F87171;color:#061230;border-radius:4px;padding:1px 4px">×½</span></template>
 </button>
+<button class="lp-btn" onClick="{{c.setCap}}" aria-label="{{c.capAria}}" title="Capità: puntua el doble" style="position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;{{c.capStyle}}">C</button>
+<template data-sc="if" value="{{c.isCap}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;top:-12px;right:-10px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;background:#F5C400;color:#061230;border-radius:6px;padding:1px 5px;box-shadow:0 0 12px rgba(245,196,0,.8);animation:popIn .4s cubic-bezier(.2,.8,.2,1) both">×2</span></template>
 <template data-sc="if" value="{{c.canSwap}}" hint-placeholder-val="{{ false }}">
 <button class="lp-btn" onClick="{{c.tap}}" aria-label="{{c.aria}}" title="Canviar jugador" style="position:absolute;bottom:-14px;left:50%;margin-left:-15px;width:30px;height:30px;border-radius:50%;border:2px solid #F5C400;background:#061230;color:#F5C400;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>
@@ -584,6 +609,40 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 
 <template data-sc="if" value="{{isVestidor}}" hint-placeholder-val="{{ false }}">
 <div class="lp-fade" style="display:flex;flex-direction:column;gap:12px">
+<section style="position:relative;overflow:hidden;background:linear-gradient(150deg,#F5C400 0%,#FFB800 100%);color:#061230;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(245,196,0,.25)">
+<div aria-hidden="true" style="position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;border:14px solid rgba(6,18,48,.08);animation:spinR 14s linear infinite"></div>
+<template data-sc="if" value="{{qz.idle}}" hint-placeholder-val="{{ true }}">
+<span style="font-size:10px;font-weight:800;letter-spacing:2px">NOU · CONCURS</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:.95">QUANT SAPS<br>DE LA PENYA?</span>
+<span style="font-size:13px;font-weight:600">{{qz.intro}}</span>
+<button class="lp-btn" onClick="{{qz.start}}" style="align-self:flex-start;height:46px;padding:0 20px;border:none;border-radius:23px;background:#061230;color:#F5C400;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;letter-spacing:1px;cursor:pointer;{{qz.startStyle}}">{{qz.startTxt}}</button>
+</template>
+<template data-sc="if" value="{{qz.playing}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800"><span>PREGUNTA {{qz.n}} / {{qz.total}}</span><span>{{qz.scoreTxt}}</span></div>
+<div style="height:6px;border-radius:3px;background:rgba(6,18,48,.15);overflow:hidden"><div style="height:100%;background:#061230;border-radius:3px;transition:width .4s ease;width:{{qz.pct}}%"></div></div>
+<span class="lp-fade" style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:23px;line-height:1.05">{{qz.q}}</span>
+<div style="display:flex;flex-direction:column;gap:8px">
+<template data-sc="for" list="{{qz.opts}}" as="o" hint-placeholder-count="4">
+<button class="lp-btn" onClick="{{o.pick}}" style="min-height:46px;border-radius:12px;cursor:pointer;text-align:left;padding:8px 14px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;{{o.style}}"><span>{{o.t}}</span><span style="font-size:16px">{{o.mark}}</span></button>
+</template>
+</div>
+<template data-sc="if" value="{{qz.answered}}" hint-placeholder-val="{{ false }}">
+<div class="lp-fade" style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;font-weight:700;{{qz.fbStyle}}">{{qz.fb}}</span>
+<button class="lp-btn" onClick="{{qz.next}}" style="height:44px;border:none;border-radius:12px;background:#061230;color:#F5C400;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;cursor:pointer">{{qz.nextTxt}}</button>
+</div>
+</template>
+</template>
+<template data-sc="if" value="{{qz.done}}" hint-placeholder-val="{{ false }}">
+<div class="lp-fade" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px">
+<span style="font-size:10px;font-weight:800;letter-spacing:2px">RESULTAT</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:56px;line-height:1;animation:popIn .6s cubic-bezier(.2,.8,.2,1) both">{{qz.score}} / {{qz.total}}</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px">{{qz.titol}}</span>
+<span style="font-size:13px;font-weight:600">{{qz.desc}}</span>
+<button class="lp-btn" onClick="{{qz.start}}" style="margin-top:4px;height:44px;padding:0 20px;border:none;border-radius:22px;background:#061230;color:#F5C400;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;cursor:pointer">TORNAR A JUGAR</button>
+</div>
+</template>
+</section>
 <section style="background:#0E2A6B;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px">VOTA L'MVP · J09</span><span style="font-size:11px;color:#9FB3E0">vs Els Mítics CF</span></div>
 <template data-sc="for" list="{{mvp}}" as="v" hint-placeholder-count="3">
@@ -626,15 +685,29 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 </div>
 </template>
 </section>
-<section style="background:#0B1E4A;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px">PREMIS DE TEMPORADA</span><span style="font-size:11px;color:#9FB3E0">Un premi personalitzat per a cada jugador · proposta, es lliuren al final de temporada</span></div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<section style="position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#1B3C8C 0%,#0B1E4A 55%,#061230 100%);border:1px solid rgba(245,196,0,.35);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:12px">
+<div aria-hidden="true" style="position:absolute;left:50%;top:-140px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(245,196,0,.10) 0deg 6deg,rgba(245,196,0,0) 6deg 18deg);animation:spinR 40s linear infinite;pointer-events:none"></div>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
+<svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#F5C400" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="animation:awFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(245,196,0,.6))"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;letter-spacing:1px;background:linear-gradient(90deg,#F5C400 0%,#FFF3B0 50%,#F5C400 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:awShine 3s linear infinite">PREMIS DE TEMPORADA</span>
+<span style="font-size:12px;color:#C9D6F2">{{awTotal}} trofeus en joc · es lliuren a la Gala de final de temporada</span>
+<span style="margin-top:4px;font-size:11px;font-weight:700;color:#061230;background:#F5C400;border-radius:999px;padding:3px 10px;animation:inPulse 2s infinite">Toca un trofeu per saber com es guanya</span>
+</div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <template data-sc="for" list="{{awards}}" as="aw" hint-placeholder-count="4">
-<button class="lp-btn" onClick="{{aw.open}}" style="border:1px solid #2A4A99;cursor:pointer;text-align:left;color:#FFFFFF;background:#08173D;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;font-family:Inter,sans-serif;position:relative;overflow:hidden">
-<svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#F5C400" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:-8px;top:-6px;opacity:.18"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
-<span style="display:flex;align-items:center;gap:6px"><span style="width:28px;height:28px;border-radius:50%;flex:none;overflow:hidden;background:#16357F;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-size:9px;font-weight:800;color:#F5C400;border:2px solid #F5C400"><template data-sc="if" value="{{aw.hasFace}}" hint-placeholder-val="{{ false }}"><img src="{{aw.face}}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top"></template><template data-sc="if" value="{{aw.noFace}}" hint-placeholder-val="{{ true }}">{{aw.ini}}</template></span><span style="font-size:11px;font-weight:700;line-height:1.1">{{aw.nom}}</span></span>
-<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;line-height:1.05;color:#F5C400">{{aw.premi}}</span>
-<span style="font-size:10px;color:#C9D6F2;line-height:1.25">{{aw.motiu}}</span>
+<button class="lp-btn" onClick="{{aw.flip}}" aria-label="{{aw.premi}}" style="border:1px solid {{aw.border}};cursor:pointer;color:#FFFFFF;background:{{aw.bg}};border-radius:14px;padding:12px 10px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-family:Inter,sans-serif;position:relative;overflow:hidden;animation:popIn .6s {{aw.delay}} cubic-bezier(.2,.8,.2,1) both">
+<span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);background-size:300% 100%;animation:awSweep 3.5s {{aw.delay}} linear infinite;pointer-events:none"></span>
+<template data-sc="if" value="{{aw.front}}" hint-placeholder-val="{{ true }}">
+<span style="width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(245,196,0,.12);border:1.5px solid {{aw.color}};animation:awFloat 3s {{aw.delay}} ease-in-out infinite"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{aw.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{aw.icon}}"/></svg></span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;line-height:1.05;color:{{aw.color}}">{{aw.premi}}</span>
+<span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:#9FB3E0">{{aw.tipus}}</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;color:#FFFFFF;opacity:.85;animation:awQ 2.4s {{aw.delay}} ease-in-out infinite">? ? ?</span>
+</template>
+<template data-sc="if" value="{{aw.back}}" hint-placeholder-val="{{ false }}">
+<span style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:{{aw.color}}">COM ES GUANYA</span>
+<span style="font-size:13px;line-height:1.3;font-weight:600">{{aw.motiu}}</span>
+<span style="font-size:10px;color:#9FB3E0">Toca per tornar</span>
+</template>
 </button>
 </template>
 </div>
@@ -731,6 +804,8 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 
 class Component extends DCLogic {
   static shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  componentDidMount() { this._lq(); }
+  _lq() { if (this._qz) return; this._qz = 1; try { fetch('quiz.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((d) => { if (d && Array.isArray(d.preguntes)) this.setState({ quiz: d.preguntes }); }).catch(() => {}); } catch (e) {} }
   constructor(p){ super(p); this.state = { tab: null, prev: 'club', sel: null, club: 'plantilla', cv: (p && p.startCv) || 'convoca', vote: null, ang: -1, gh: 2, ga: 1, ans: null, mg: (p && p.startMg) || 'jornada', pick: Component.shuffle(['Chris Toldrà', 'Erik Toldrà', 'Edgar Toldrà', 'Maikel', 'Ivan Lobato', 'Ruben Gaón', 'Edgar Carrizo', 'Ferran Trillas']).slice(0, 5), rk: 'total', gol: '', jor: 'J10', boc: {}, out: false, lu: { DC: null, MC1: null, MC2: null, MC3: null, DF1: null, DF2: null }, slot: null, luSaved: false, prSaved: false, upI: 0, repte: false, rival: '', stake: '', duel: null }; }
   renderVals() {
     const st = this.state;
@@ -811,10 +886,10 @@ class Component extends DCLogic {
     const W = 'background:#4ADE80;color:#061230', D = 'background:#9FB3E0;color:#061230', L = 'background:#F87171;color:#061230', N = 'background:#16357F;color:#C9D6F2';
     const M = [
       ['J01',"La Mossegada CE L'Arboç",'14/09','Visitant','3-3',D],['J02','CF Calafell Veterans','23/09','Visitant','2-2',D],
-      ['J03','AE In Memoriam Salva Ribas','29/09','Visitant','8-5',W],['J04','Club Atl. Roda de Barà','08/10','Local','3-7',L],
+      ['J03','AE In Memoriam Salva Ribas','29/09','Visitant','8-5',L],['J04','Club Atl. Roda de Barà','08/10','Local','3-7',L],
       ['AM','Ath. Segur (amistós)','15/10','Local','4-5',L],['J05','Bar Bayona Tapas','22/10','Local','2-3',L],
-      ['J06','Iaios CF','29/10','Visitant','1-3',L],['J07','UD Tancat Muñecos Team','05/11','Visitant','4-7',L],
-      ['J08','CF Banyeres Veterans','12/11','Local','6-3',W],['J09','Els Mítics CF','25/11','Visitant','4-2',W],
+      ['J06','Iaios CF','29/10','Visitant','1-3',W],['J07','UD Tancat Muñecos Team','05/11','Visitant','4-7',W],
+      ['J08','CF Banyeres Veterans','12/11','Local','6-3',W],['J09','Els Mítics CF','25/11','Visitant','4-2',L],
       ['J10','At Santa Cruz Calafell','03/12 · 21:30','Local','PROPER',N],['J11',"La Mossegada CE L'Arboç",'17/12 · 21:30','Local','–',N],
       ['J12','CF Calafell Veterans','14/01 · 21:30','Local','–',N],['J13','AE In Memoriam Salva Ribas','21/01 · 21:30','Local','–',N],
       ['J14','Club Atl. Roda de Barà','25/01 · 20:45','Visitant','–',N],['J15','Bar Bayona Tapas','01/02 · 20:45','Visitant','–',N],
@@ -827,10 +902,14 @@ class Component extends DCLogic {
     const SLOTPOS = { DC: 'DC', MC1: 'MC', MC2: 'MC', MC3: 'MC', DF1: 'DF', DF2: 'DF' };
     const SLOTS = [['DC','DAVANTER','left:50%;top:26px'],['MC1','MIGCAMPISTA','left:17%;top:126px'],['MC2','MIGCAMPISTA','left:50%;top:126px'],['MC3','MIGCAMPISTA','left:83%;top:126px'],['DF1','DEFENSA','left:30%;top:224px'],['DF2','DEFENSA','left:70%;top:224px']];
     const lu = st.lu;
+    const capOf = (k, n) => { const on = st.cap === k && !!n; return { isCap: on, capAria: on ? n + ' és el capità' : 'Fer capità a ' + (n || ''),
+      capStyle: on ? 'border:2px solid #FFFFFF;background:#F5C400;color:#061230;box-shadow:0 0 14px rgba(245,196,0,.9)' : 'border:1.5px solid rgba(255,255,255,.7);background:#061230;color:#FFFFFF;opacity:.85',
+      setCap: () => this.setState({ cap: on ? null : k, luSaved: false }) }; };
+    const capNom = st.cap === 'PT' ? 'Maikel' : (st.cap ? lu[st.cap] : null);
     const lineup = SLOTS.map((sl) => { const n = lu[sl[0]]; const p = n ? byName(n) : null;
-      return { cardBg: p ? 'background:linear-gradient(160deg,#FFFFFF55 0%,' + lvlOf(p.pts).tierColor + ' 45%,' + lvlOf(p.pts).tierColor + ' 100%)' : '', open: p ? open(p.rank) : null, canSwap: !!n, filled: !!n, empty: !n, half: !!(p && p.pos !== SLOTPOS[sl[0]]), tag: sl[1], at: sl[2], nom: n || '', ...(n ? av(n) : av('?')), trend: p ? trendTxt(p) : '',
+      return { ...capOf(sl[0], n), cardBg: p ? 'background:linear-gradient(160deg,#FFFFFF55 0%,' + lvlOf(p.pts).tierColor + ' 45%,' + lvlOf(p.pts).tierColor + ' 100%)' : '', open: p ? open(p.rank) : null, canSwap: !!n, filled: !!n, empty: !n, half: !!(p && p.pos !== SLOTPOS[sl[0]]), tag: sl[1], at: sl[2], nom: n || '', ...(n ? av(n) : av('?')), trend: p ? trendTxt(p) : '',
         aria: n ? 'Canviar ' + n + ' (' + sl[1].toLowerCase() + ')' : 'Afegir ' + sl[1].toLowerCase(), tap: () => this.setState({ slot: sl[0] }) }; })
-      .concat([{ cardBg: 'background:linear-gradient(160deg,#FFFFFF55 0%,' + lvlOf(byName('Maikel').pts).tierColor + ' 45%,' + lvlOf(byName('Maikel').pts).tierColor + ' 100%)', open: open(byName('Maikel').rank), canSwap: false, filled: true, empty: false, tag: 'PORTER COMÚ', at: 'left:50%;top:316px', nom: 'Maikel', ...av('Maikel'), trend: trendTxt(byName('Maikel')), aria: 'Fitxa de Maikel', tap: open(byName('Maikel').rank) }]);
+      .concat([{ ...capOf('PT', 'Maikel'), cardBg: 'background:linear-gradient(160deg,#FFFFFF55 0%,' + lvlOf(byName('Maikel').pts).tierColor + ' 45%,' + lvlOf(byName('Maikel').pts).tierColor + ' 100%)', open: open(byName('Maikel').rank), canSwap: false, filled: true, empty: false, tag: 'PORTER COMÚ', at: 'left:50%;top:316px', nom: 'Maikel', ...av('Maikel'), trend: trendTxt(byName('Maikel')), aria: 'Fitxa de Maikel', tap: open(byName('Maikel').rank) }]);
     const nLu = Object.values(lu).filter(Boolean).length;
     const slotDef = SLOTS.find((x) => x[0] === st.slot);
     const used = Object.values(lu).filter(Boolean);
@@ -890,10 +969,10 @@ class Component extends DCLogic {
     const comandes = Object.keys(grp).map((k) => ({ plat: k, n: grp[k].length, qui: grp[k].join(', ') }));
     const titles = { inici: 'Inici · Futbol, bocates i cubates', club: 'El Club · plantilla i calendari', manager: 'Mànager · alineació i pronòstic', convoca: 'Convocatòria i sopars', vestidor: 'El Vestidor', altres: 'Altres', perfil: 'El meu perfil', fitxa: 'Fitxa del jugador', intro: 'Benvinguts' };
     return {
-      introPlayers: st.pick.filter((n) => PH[n]).slice(0, 5).map((n, i) => { const k = TALL[n] || 1; const base = ['left:-7vh;bottom:-2vh;z-index:1;animation:inUp .8s 1.75s cubic-bezier(.2,.8,.2,1) both;filter:brightness(.7) drop-shadow(0 0 1px rgba(245,196,0,.6)) drop-shadow(0 8px 16px rgba(0,0,0,.6));height:calc(40vh * ',
-                'right:-7vh;bottom:-2vh;z-index:1;animation:inUp .8s 1.9s cubic-bezier(.2,.8,.2,1) both;filter:brightness(.7) drop-shadow(0 0 1px rgba(245,196,0,.6)) drop-shadow(0 8px 16px rgba(0,0,0,.6));height:calc(40vh * ',
-                'left:2vw;bottom:-4vh;z-index:4;animation:inUp .8s 1.45s cubic-bezier(.2,.8,.2,1) both;filter:brightness(.88) drop-shadow(0 0 1px rgba(245,196,0,.7)) drop-shadow(0 10px 20px rgba(0,0,0,.7));height:calc(47vh * ',
-                'right:2vw;bottom:-4vh;z-index:4;animation:inUp .8s 1.6s cubic-bezier(.2,.8,.2,1) both;filter:brightness(.88) drop-shadow(0 0 1px rgba(245,196,0,.7)) drop-shadow(0 10px 20px rgba(0,0,0,.7));height:calc(47vh * ',
+      introPlayers: st.pick.filter((n) => PH[n]).slice(0, 5).map((n, i) => { const k = TALL[n] || 1; const base = ['left:-2vh;bottom:-2vh;z-index:1;animation:inUp .8s 1.75s cubic-bezier(.2,.8,.2,1) both;filter:brightness(.7) drop-shadow(0 0 1px rgba(245,196,0,.6)) drop-shadow(0 8px 16px rgba(0,0,0,.6));height:calc(40vh * ',
+                'right:-2vh;bottom:-2vh;z-index:1;animation:inUp .8s 1.9s cubic-bezier(.2,.8,.2,1) both;filter:brightness(.7) drop-shadow(0 0 1px rgba(245,196,0,.6)) drop-shadow(0 8px 16px rgba(0,0,0,.6));height:calc(40vh * ',
+                'left:6vw;bottom:-4vh;z-index:4;animation:inUp .8s 1.45s cubic-bezier(.2,.8,.2,1) both;filter:brightness(.88) drop-shadow(0 0 1px rgba(245,196,0,.7)) drop-shadow(0 10px 20px rgba(0,0,0,.7));height:calc(47vh * ',
+                'right:6vw;bottom:-4vh;z-index:4;animation:inUp .8s 1.6s cubic-bezier(.2,.8,.2,1) both;filter:brightness(.88) drop-shadow(0 0 1px rgba(245,196,0,.7)) drop-shadow(0 10px 20px rgba(0,0,0,.7));height:calc(47vh * ',
                 'left:50%;margin-left:calc(-8.5vh * KX);bottom:-6vh;z-index:5;animation:inUp .8s 1.25s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 0 2px rgba(245,196,0,.8)) drop-shadow(0 14px 26px rgba(0,0,0,.8));height:calc(55vh * '][i];
         return { nom: n, src: PH[n].body, style: base.replace('KX', k) + k + ')' }; }),
       convBtnTxt: st.ans ? 'HAS DIT: ' + st.ans : 'VINDRÀS? RESPON', convBtnCls: st.ans ? '' : 'lp-alert', convBtnStyle: st.ans ? 'background:transparent;color:#F5C400' : '',
@@ -928,31 +1007,33 @@ class Component extends DCLogic {
       duelTxt: st.duel ? 'REPTE ENVIAT ✓' : (st.rival && st.stake ? 'ENVIA EL REPTE A ' + st.rival.toUpperCase() : 'TRIA RIVAL I QUÈ US JUGUEU'),
       duelStyle: st.duel ? 'background:#4ADE80;color:#061230' : (st.rival && st.stake ? 'background:#F97316;color:#061230' : 'background:#16357F;color:#9FB3E0'),
       duelSent: !!st.duel, dv: st.duel ? { ...st.duel, ...av(st.duel.nom) } : {},
-      awards: [
-        ['Ivan Lobato','Bota d\'Or de La Penya','Màxim golejador: 7 gols'],
-        ['Edgar Carrizo','Supersuplent d\'Or','68 punts amb només un 11% de titularitats'],
-        ['Marc Godall','El Motor','9 partits i 9 sopars: no en perd ni un'],
-        ['Maikel','El Mur','Porter comú de tothom i 100% titular'],
-        ['Carles Ràfols','Chupabanquillo d\'Or','45 punts sortint sempre des de la banqueta'],
-        ['Adrián','El Fix','9 partits i 9 sopars, sempre a punt'],
-        ['Ferran Trillas','Rei dels Sopars','10 sopars: ningú en fa més'],
-        ['Chris Toldrà','L\'Arribador','3 gols des del mig del camp'],
-        ['Erik Toldrà','El Pase de la Muerte','3 assistències com a migcampista'],
-        ['Edgar Toldrà','Juego yo d\'Or','100% de titularitats i 3 gols'],
-        ['Eric Bartra','Màxima Eficàcia','5 gols i 5 assistències en només 3 partits'],
-        ['Oriol Simón','Ferro de la Defensa','9 partits jugats i 78% de titularitats'],
-        ['Marc Jané','El Pany','Defensa titular el 100% dels partits'],
-        ['Carles Corne','Defensa Golejador','2 gols jugant de defensa'],
-        ['Ruben Gaón','Sopar Assegurat','5 partits i 5 sopars'],
-        ['Pep Centaño','El Polivalent','Gol i assistència en 4 partits'],
-        ['Arnau Ivern','Sopar Garantit','3 sopars en 4 partits'],
-        ['Raul Sanchez','El Guarro d\'Or','L\'única groga de la temporada']
-      ].map((a) => ({ nom: a[0], premi: a[1], motiu: a[2], open: openN(a[0]), ...av(a[0]) })),
+      awards: (() => { const TR = 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4';
+        const IcB = 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5 4 3-1.5 5h-5L8 10z', IcS = 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z', IcA = 'M4 17c4-8 10-10 16-10M16 3l4 4-4 4', IcK = 'M8 3h8v18H8z', IcBeer = 'M6 4h10v16H6zM16 8h3v7h-3M9 8v8M13 8v8', IcSh = 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', IcEye = 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', IcBench = 'M3 14h18M5 14v5M19 14v5M5 10h14v4H5z', IcCal = 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', IcBolt = 'M13 2 4 14h7l-1 8 9-12h-7z', IcRoc = 'M12 2c4 3 5 8 4 12l-4 4-4-4c-1-4 0-9 4-12zM9 18l-3 4M15 18l3 4';
+        const L = [
+          ['Bota d\'Or', 'ESTADÍSTICA', IcB, '#F5C400', 'Qui marqui més gols en partits oficials.'],
+          ['MVP de la Temporada', 'VOTACIÓ', IcS, '#FFFFFF', 'El jugador amb més vots MVP sumant totes les jornades.'],
+          ['Rei de l\'Assistència', 'ESTADÍSTICA', IcA, '#22B8CF', 'Qui doni més assistències de gol.'],
+          ['El Mur', 'ESTADÍSTICA', IcSh, '#3B82F6', 'El defensa o porter amb més punts per gols encaixats.'],
+          ['Rei dels Sopars', 'ESTADÍSTICA', IcBeer, '#F5C400', 'Qui vingui a més sopars de La Penya. El tercer temps també compta.'],
+          ['Juego yo d\'Or', 'ESTADÍSTICA', IcS, '#F97316', 'El percentatge de titularitats més alt de la plantilla.'],
+          ['Supersuplent', 'ESTADÍSTICA', IcBench, '#C9D6F2', 'Qui faci més punts sortint des de la banqueta.'],
+          ['El Guarro d\'Or', 'ESTADÍSTICA', IcK, '#FACC15', 'Qui vegi més targetes. Premi a l\'honor (o no).'],
+          ['Caño d\'Or', 'ESTADÍSTICA', IcBolt, '#4ADE80', 'Qui acumuli més caños amb estil (+1) a les actes.'],
+          ['Gol de la Temporada', 'VOTACIÓ', IcB, '#F87171', 'El gol més bonic, votat per tothom a final de temporada.'],
+          ['Mànager de l\'Any', 'MÀNAGER', TR, '#F5C400', 'El primer de la classificació general del mànager.'],
+          ['L\'Oracle', 'MÀNAGER', IcEye, '#A78BFA', 'Qui encerti més pronòstics exactes durant la temporada.'],
+          ['Fitxatge Revelació', 'VOTACIÓ', IcRoc, '#22B8CF', 'El jugador que més ha sorprès, votat pel vestidor.'],
+          ['Ferro de la Convocatòria', 'ESTADÍSTICA', IcCal, '#4ADE80', 'Qui respongui a totes les convocatòries i vingui a més partits.']
+        ];
+        return L.map((a, i) => { const back = st.awFlip === i; return { premi: a[0], tipus: a[1], icon: a[2], color: a[3], motiu: a[4], front: !back, back,
+          bg: back ? 'linear-gradient(160deg,#16357F,#08173D)' : '#08173D', border: back ? a[3] : '#2A4A99', delay: (i * 0.06).toFixed(2) + 's',
+          flip: () => this.setState({ awFlip: back ? null : i }) }; }); })(),
+      awTotal: 14,
       lineup, luCount: nLu + 1,
       saveLu: () => { if (nLu === 6) this.setState({ luSaved: true }); else this.setState({ luTried: true }); },
       saveLuTxt: st.luSaved ? 'ALINEACIÓ GUARDADA ✓' : 'GUARDA L\'ALINEACIÓ',
       saveLuStyle: st.luSaved ? 'background:#4ADE80;color:#061230' : (nLu === 6 ? 'background:#F5C400;color:#061230' : 'background:#16357F;color:#9FB3E0'),
-      luMsg: st.luSaved ? 'Guardada. La pots canviar fins dc. 3/12 a les 20:30.' : (nLu < 6 ? 'Et falten ' + (6 - nLu) + ' jugadors per completar l\'alineació' : 'Alineació completa: no oblidis guardar-la'),
+      luMsg: st.luSaved ? 'Guardada' + (capNom ? ' · capità: ' + capNom + ' (×2)' : '') + '. La pots canviar fins 1 h abans del partit.' : (nLu < 6 ? 'Et falten ' + (6 - nLu) + ' jugadors per completar l\'alineació' : (capNom ? 'Alineació completa amb ' + capNom + ' de capità: no oblidis guardar-la' : 'Alineació completa. Tria un capità (C) i guarda-la')),
       luMsgStyle: st.luSaved ? 'color:#4ADE80' : (nLu < 6 ? 'color:#9FB3E0' : 'color:#F5C400'),
       savePr: () => this.setState({ prSaved: true }), savePrTxt: st.prSaved ? 'PRONÒSTIC I GOLEJADOR GUARDATS ✓' : 'GUARDA PRONÒSTIC I GOLEJADOR',
       pickerOpen: !!st.slot, pickerTag: slotDef ? slotDef[1] : '', closePicker: () => this.setState({ slot: null }),
@@ -971,6 +1052,71 @@ class Component extends DCLogic {
       isVestidor: tab === 'vestidor', isAltres: tab === 'altres', isPerfil: tab === 'perfil', isFitxa: tab === 'fitxa',
       goManager: go('manager'), goConvoca: go('convoca'), goPerfil: go('perfil'), nav,
       back: () => this.setState({ tab: st.prev || 'club' }),
+      qz: (() => {
+        const Q = st.quiz || [];
+        const ready = Q.length > 0;
+        const total = Math.min(10, Q.length);
+        const order = st.qOrder || [];
+        const cur = st.qOn && !st.qDone ? Q[order[st.qi]] : null;
+        const answered = st.qSel != null;
+        const res = { scoreTxt: (st.qScore || 0) + ((st.qScore || 0) === 1 ? ' PUNT' : ' PUNTS'), idle: !st.qOn && !st.qDone, playing: !!cur, done: !!st.qDone, total, n: st.qi + 1, score: st.qScore || 0,
+          pct: total ? Math.round(((st.qi + (answered ? 1 : 0)) / total) * 100) : 0,
+          intro: ready ? total + ' preguntes sobre el que passa al grup de WhatsApp. Sense trampes!' : 'Les preguntes del concurs estan en revisió. Ben aviat les podreu jugar!',
+          startTxt: ready ? 'COMENÇAR' : 'PROPERAMENT', startStyle: ready ? '' : 'opacity:.5;cursor:default',
+          start: () => { if (!ready) return; const idx = Component.shuffle(Q.map((_, i) => i)).slice(0, total);
+            this.setState({ qOn: true, qDone: false, qi: 0, qSel: null, qScore: 0, qOrder: idx, qOpts: Component.shuffle(Q[idx[0]].o.map((_, i) => i)) }); } };
+        if (cur) {
+          const oo = st.qOpts || cur.o.map((_, i) => i);
+          res.q = cur.q;
+          res.opts = oo.map((i) => { const ok = i === 0, sel = st.qSel === i;
+            return { t: cur.o[i], mark: answered ? (ok ? '✓' : sel ? '✗' : '') : '',
+              style: !answered ? 'border:2px solid #061230;background:rgba(255,255,255,.55);color:#061230' : ok ? 'border:2px solid #0F7A3A;background:#22C55E;color:#FFFFFF;animation:popIn .4s both' : sel ? 'border:2px solid #991B1B;background:#EF4444;color:#FFFFFF' : 'border:2px solid rgba(6,18,48,.25);background:rgba(255,255,255,.3);color:rgba(6,18,48,.5)',
+              pick: () => { if (answered) return; this.setState({ qSel: i, qScore: (st.qScore || 0) + (i === 0 ? 1 : 0) }); } }; });
+          res.answered = answered;
+          res.fb = answered ? (st.qSel === 0 ? 'Correcte! ' : 'Uf, no. ') + (cur.d || '') : '';
+          res.fbStyle = st.qSel === 0 ? 'color:#0F5132' : 'color:#7F1D1D';
+          const last = st.qi + 1 >= total;
+          res.nextTxt = last ? 'VEURE RESULTAT' : 'SEGÜENT PREGUNTA';
+          res.next = () => { if (last) this.setState({ qDone: true, qOn: false }); else { const ni = st.qi + 1; this.setState({ qi: ni, qSel: null, qOpts: Component.shuffle(Q[order[ni]].o.map((_, i) => i)) }); } };
+        }
+        const sc = st.qScore || 0, r = total ? sc / total : 0;
+        res.titol = r === 1 ? 'LLEGENDA DEL GRUP' : r >= 0.7 ? 'ET LLEGEIXES TOTS ELS MISSATGES' : r >= 0.4 ? 'SILENCIES EL GRUP DE TANT EN TANT' : 'TENS EL GRUP SILENCIAT, OI?';
+        res.desc = r === 1 ? 'Ple! No se t\'escapa ni un àudio.' : r >= 0.7 ? 'Molt bé. Ets dels que estan al cas de tot.' : r >= 0.4 ? 'No està malament, però et perds coses.' : 'Toca posar-se al dia amb el grup!';
+        return res;
+      })(),
+      cron: (() => {
+        // Generador de crònica a partir de l'acta. Quan hi hagi servidor, rebrà les dades reals de cada jornada.
+        const A = { jor: 'J09', data: 'dc. 25/11', rival: 'Els Mitics CF', lv: 'V', gp: 2, gr: 4, comentari: 'Maikel para un penal',
+          st: [['Marc Jané',1,0,0,0,0,0,0,0],['Oriol Simón',1,0,0,0,0,0,0,0],['Ferran Trillas',0,1,0,0,0,0,1,0],['Adrián',0,1,0,0,0,0,1,0],['Ivan Lobato',1,0,0,1,0,0,1,0],
+               ['Carles Ràfols',0,1,0,0,0,0,1,0],['Marc Godall',0,1,0,0,0,0,1,0],['Chris Toldrà',0,1,0,0,0,0,1,0],['Ruben Gaón',0,1,0,0,0,0,1,0],['Erik Toldrà',1,0,0,0,0,0,0,0],
+               ['Edgar Toldrà',1,0,0,1,0,0,0,0],['Eric Bartra',1,0,2,0,0,0,0,0],['Maikel',1,0,0,0,0,0,0,8]] };
+        const CF = { partit: 3, sopar: 1, asis: 2, groga: -1, verm: -3, gol: { PT: 12, DF: 8, MC: 4, DC: 4 }, enc: { PT: [10,7,4,2,0], DF: [6,4,2,1,0], MC: [2,1,0,0,0] } };
+        const S = A.st.map((r) => { const p = byName(r[0]); const pos = p ? p.pos : 'MC'; const jugat = r[1] || r[2];
+          const e = jugat ? (CF.enc[pos === 'PT' ? 'PT' : pos === 'DF' ? 'DF' : 'MC'][Math.min(A.gr, 4)]) : 0;
+          return { nom: r[0], pos, tit: !!r[1], ban: !!r[2], g: r[3], a: r[4], yc: r[5], rc: r[6], sopar: !!r[7], extra: r[8],
+            pts: (jugat ? CF.partit : 0) + e + (r[7] ? CF.sopar : 0) + r[3] * CF.gol[pos] + r[4] * CF.asis + r[5] * CF.groga + r[6] * CF.verm + r[8] }; });
+        const nomsL = (l) => l.length <= 1 ? l.join('') : l.slice(0, -1).join(', ') + ' i ' + l[l.length - 1];
+        const guanya = A.gp > A.gr, empat = A.gp === A.gr, fora = A.lv === 'V';
+        const marcador = fora ? A.rival + ' ' + A.gr + ' – ' + A.gp + ' La Penya' : 'La Penya ' + A.gp + ' – ' + A.gr + ' ' + A.rival;
+        const titol = guanya ? (fora ? 'Assalt a domicili: ' : 'Victòria a casa: ') + marcador : empat ? 'Repartiment de punts: ' + marcador : 'Dia per oblidar: ' + marcador;
+        const entrada = guanya ? (fora ? 'La Penya surt de casa i torna amb els tres punts a la butxaca davant ' + A.rival + '.' : 'Nit de festa a casa: ' + A.rival + ' marxa de buit.')
+          : empat ? 'Ni per tu ni per mi: empat amb ' + A.rival + ' i a pensar en la propera.' : 'No va ser la nit. ' + A.rival + ' s\'emporta el partit i toca aixecar el cap.';
+        const cos = [];
+        const gols = S.filter((x) => x.g > 0).sort((a, b) => b.g - a.g);
+        if (gols.length) cos.push(gols.map((x) => x.g >= 3 ? x.nom + ' va fer un hat-trick de manual' : x.g === 2 ? x.nom + ' va fer un doblet' : x.nom + ' va marcar').join(', ') + '.' + (gols.reduce((t, x) => t + x.g, 0) < A.gp ? ' La resta de gols no consten a l\'acta.' : ''));
+        const ass = S.filter((x) => x.a > 0).map((x) => x.nom);
+        if (ass.length) cos.push((ass.length > 1 ? nomsL(ass) + ' van posar les assistències' : ass[0] + ' va posar l\'assistència') + ': ulls a l\'esquena.');
+        if (A.comentari) cos.push('Moment de la nit: ' + A.comentari + '.');
+        const tg = S.filter((x) => x.yc || x.rc).map((x) => x.nom);
+        cos.push(tg.length ? 'El Guarro de la jornada: ' + nomsL(tg) + '. L\'àrbitre ho va apuntar.' : 'Partit net: cap targeta. El Guarro d\'Or descansa aquesta setmana.');
+        const sop = S.filter((x) => x.sopar).map((x) => x.nom);
+        if (sop.length) cos.push('Al tercer temps hi van ser ' + sop.length + ' valents: ' + nomsL(sop) + '.');
+        const ord = S.slice().sort((a, b) => b.pts - a.pts); const mvps = ord.filter((x) => x.pts === ord[0].pts).map((x) => x.nom); const mvp = { nom: nomsL(mvps), pts: ord[0].pts };
+        const ban = S.filter((x) => x.ban).length;
+        return { jor: A.jor, data: A.data, titol, entrada, cos,
+          xips: ['MVP per punts: ' + mvp.nom + ' (+' + mvp.pts + ')', gols.length ? 'Pichichi: ' + gols[0].nom : 'Sense golejador a l\'acta', sop.length + ' al sopar', ban + ' des de la banqueta'] };
+      })(),
+      cronOpen: !!st.cronOpen, cronBtn: st.cronOpen ? 'Tancar la crònica' : 'Llegir la crònica sencera', toggleCron: () => this.setState({ cronOpen: !st.cronOpen }),
       topJ: ['Maikel', 'Eric Bartra', 'Ivan Lobato'].map((n) => { const p = byName(n); return { nom: n, j: p.j, posNom: PN[p.pos], open: open(p.rank), ...av(n) }; }),
       clubPlantilla: () => this.setState({ club: 'plantilla' }), clubCalendari: () => this.setState({ club: 'calendari' }),
       clubA: seg(st.club === 'plantilla'), clubB: seg(st.club === 'calendari'),
