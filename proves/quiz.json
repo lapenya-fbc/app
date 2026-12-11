@@ -1,0 +1,206 @@
+{
+ "titol": "Quant saps de La Penya?",
+ "estat": "APROVAT",
+ "preguntes": [
+  {
+   "q": "On es va fer el dinar de paella de La Penya del 8 de novembre?",
+   "o": [
+    "A Cal Ferran",
+    "Al garatge dels pares del Maikel",
+    "Al Duval",
+    "A l'Estepa"
+   ],
+   "d": "Es va fer a casa del Ferran, que va acollir tota la penya."
+  },
+  {
+   "q": "Quina app es va fer servir per repartir les despeses del dinar de la paella?",
+   "o": [
+    "Settle Up",
+    "Splitwise",
+    "Tricount",
+    "Un Excel del Ferran"
+   ],
+   "d": "El Marc va crear el grup 'Arros Cal Ferran' a Settle Up."
+  },
+  {
+   "q": "Després del dinar, de quins colors va aparèixer pintat el gos del Ferran?",
+   "o": [
+    "Vermell i verd, de Portugal",
+    "Blau i grana",
+    "Groc i blau, de La Penya",
+    "Blanc i vermell"
+   ],
+   "d": "El Ferran es va queixar: el gos pintat de Portugal."
+  },
+  {
+   "q": "Qui va anar a buscar les pilotes noves al Tancat?",
+   "o": [
+    "Marc Jané",
+    "Ferran Trillas",
+    "Carles Ràfols",
+    "Maikel"
+   ],
+   "d": "El Marc Jané: 'Tinc les pilotes ja'."
+  },
+  {
+   "q": "On es va fer el sopar de Nadal de La Penya?",
+   "o": [
+    "Al Duval",
+    "Al Pa Torrat",
+    "Al 101",
+    "A l'Estepa"
+   ],
+   "d": "Es va triar el Duval davant el Pa Torrat."
+  },
+  {
+   "q": "Quin dia es va fer el sopar de Nadal?",
+   "o": [
+    "Divendres 11 de desembre",
+    "Dimecres 9 de desembre",
+    "Divendres 18 de desembre",
+    "Dijous 3 de desembre"
+   ],
+   "d": "Divendres 11 de desembre, ja al calendari des de novembre."
+  },
+  {
+   "q": "Quant va costar cada samarreta de l'amic invisible?",
+   "o": [
+    "25 €",
+    "20 €",
+    "30 €",
+    "15 €"
+   ],
+   "d": "El proveïdor va dir 25 € cada una."
+  },
+  {
+   "q": "Quina talla de samarreta va demanar el Maikel?",
+   "o": [
+    "XXL",
+    "XL",
+    "L",
+    "M"
+   ],
+   "d": "Maikel XXL, sense dubtar."
+  },
+  {
+   "q": "Qui va fer de mestre de cerimònies de l'amic invisible perquè no hi participava?",
+   "o": [
+    "Arnau Ivern",
+    "Carles Ràfols",
+    "Ruben Gaón",
+    "Ferran Trillas"
+   ],
+   "d": "L'Arnau, 'el Grinch de les samarretes', va acabar repartint-les."
+  },
+  {
+   "q": "Quina novetat de puntuació es va aprovar al grup el 26 de novembre?",
+   "o": [
+    "Punts per gols encaixats",
+    "+1 per iniciar jugades de gol",
+    "+3 per parar el partit",
+    "Punts per cada caño"
+   ],
+   "d": "Es va proposar puntuar segons els gols encaixats, perquè defenses i porters també sumin."
+  },
+  {
+   "q": "Quants punts extra va rebre el Maikel per parar un penal contra Els Mítics?",
+   "o": [
+    "+8",
+    "+5",
+    "+3",
+    "+10"
+   ],
+   "d": "Se li van posar +8 punts per la parada."
+  },
+  {
+   "q": "Quin dorsal porta el Ferran a la samarreta?",
+   "o": [
+    "21",
+    "10",
+    "15",
+    "8"
+   ],
+   "d": "El 21, 'com el Luis Enrique'."
+  },
+  {
+   "q": "On es va fer el sopar d'espaguetis amb mandonguilles del 9 de desembre?",
+   "o": [
+    "A l'Estepa",
+    "A Cal Ferran",
+    "Al Duval",
+    "Al Pescador de Calafell"
+   ],
+   "d": "El Jose Mari ho va preparar a l'Estepa."
+  },
+  {
+   "q": "Quina data es va proposar per a la Penya Fest?",
+   "o": [
+    "5 i 6 de juny",
+    "11 i 12 d'abril",
+    "8 i 9 de maig",
+    "26 i 27 de juny"
+   ],
+   "d": "Cap de setmana lliure a l'agenda d'entitats de Sant Jaume."
+  },
+  {
+   "q": "On és l'stage 'Deluxe' de La Penya de l'octubre del 2027?",
+   "o": [
+    "Moriles",
+    "Andorra",
+    "Salou",
+    "Cambrils"
+   ],
+   "d": "Del 8 al 12 d'octubre de 2027, Stage Deluxe Moriles."
+  },
+  {
+   "q": "On es va quedar per fer la prèvia del sopar de Nadal?",
+   "o": [
+    "Al Pescador de Calafell",
+    "Al 101",
+    "A l'Estepa",
+    "Al Duval"
+   ],
+   "d": "A les 20 h al Pescador de Calafell."
+  },
+  {
+   "q": "Quina beguda volia evitar el Ruben la nit del sopar de Nadal?",
+   "o": [
+    "El Jäger",
+    "La cervesa",
+    "El vi",
+    "El cava"
+   ],
+   "d": "El seu únic objectiu era no beure Jäger. Complicat."
+  },
+  {
+   "q": "Qui va dir que era capità 'fins i tot en una boda on no coneixia ningú'?",
+   "o": [
+    "Ferran Trillas",
+    "Carles Ràfols",
+    "Maikel",
+    "Ivan Lobato"
+   ],
+   "d": "El Ferran i la seva AURA."
+  },
+  {
+   "q": "Quants gols deia el Carles Ràfols que havia marcat 'de veritat', quan només li'n van apuntar 2?",
+   "o": [
+    "5",
+    "3",
+    "4",
+    "7"
+   ],
+   "d": "'Vaig fer 5 gols però com soc humil només van apuntar 2'."
+  },
+  {
+   "q": "Contra quin rival el Ferran va escriure 'avui ÉS EL DIA' perquè eren els líders?",
+   "o": [
+    "Els Mítics CF",
+    "Iaios CF",
+    "CF Banyeres Veterans",
+    "Bar Bayona Tapas"
+   ],
+   "d": "La J09 a l'Arboç, contra els líders."
+  }
+ ]
+}
