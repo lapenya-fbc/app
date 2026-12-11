@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#030a1f">
+<title>La Penya FBC · El vestidor s'obre</title>
+<meta property="og:title" content="La Penya FBC · El vestidor s'obre">
+<meta property="og:description" content="Encén els focus, xuta el penal i descobreix l'app de La Penya.">
+<link rel="icon" href="../img/escut.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061230;--deep:#030a1f;--blue:#123070;--y:#F5C400;--y2:#FFE27A}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--deep);color:#fff;font-family:Inter,sans-serif;overflow:hidden;overscroll-behavior:none}
+#stage{position:fixed;inset:0;max-width:480px;margin:0 auto;overflow:hidden;background:radial-gradient(120% 70% at 50% 110%,#0b2a6b 0%,#061230 45%,#02060f 100%)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .7s ease}
+.scene.on{opacity:1;pointer-events:auto}
+.cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+
+/* ---------- ESCENA 0: fosc ---------- */
+#s0{background:#000}
+#s0 .tag{font-size:12px;letter-spacing:2px;color:#5d6f99;margin-bottom:18px;text-align:center;padding:0 20px}
+#s0 h1{font-size:44px;line-height:.95;text-align:center;color:#c9d6f2;letter-spacing:1px}
+#s0 h1 b{color:var(--y)}
+#switch{margin-top:44px;width:118px;height:118px;border-radius:50%;border:2px solid rgba(245,196,0,.5);display:flex;align-items:center;justify-content:center;position:relative;animation:breathe 2.2s ease-in-out infinite}
+#switch:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(245,196,0,.25);animation:ring 2.2s ease-out infinite}
+#switch svg{width:46px;height:46px}
+#s0 .hint{margin-top:22px;font-size:13px;color:#8aa0d0;letter-spacing:1px}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 rgba(245,196,0,0)}50%{box-shadow:0 0 40px rgba(245,196,0,.45)}}
+@keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+
+/* focus */
+.flood{position:absolute;top:-6%;width:62%;height:120%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:conic-gradient(from 180deg at 50% 0%,transparent 0deg 160deg,rgba(255,250,220,.55) 172deg,rgba(255,250,220,.9) 180deg,rgba(255,250,220,.55) 188deg,transparent 200deg 360deg);filter:blur(6px)}
+.flood.l{left:-22%;transform:rotate(-18deg);transform-origin:50% 0}
+.flood.r{right:-22%;transform:rotate(18deg);transform-origin:50% 0}
+.lamp{position:absolute;top:2%;width:64px;height:22px;border-radius:6px;background:repeating-linear-gradient(90deg,#fff 0 9px,#cfd8ee 9px 11px);opacity:0;box-shadow:0 0 30px 12px rgba(255,255,230,.8)}
+.lamp.l{left:6%}.lamp.r{right:6%}
+body.lit .flood{animation:flick 1.2s steps(1) forwards}
+body.lit .lamp{animation:flick 1.2s steps(1) forwards}
+@keyframes flick{0%{opacity:0}10%{opacity:1}18%{opacity:0}30%{opacity:1}36%{opacity:.2}48%,100%{opacity:1}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
+#flash.go{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+
+/* ---------- ESCENA 1: presentació ---------- */
+#s1{justify-content:flex-start;padding-top:9vh}
+.pitch{position:absolute;left:-30%;right:-30%;bottom:-8%;height:46%;background:repeating-linear-gradient(90deg,#0f6b39 0 56px,#0c5e32 56px 112px);transform:perspective(420px) rotateX(58deg);transform-origin:50% 100%;box-shadow:inset 0 40px 80px rgba(0,0,0,.6)}
+.pitch:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:rgba(255,255,255,.55);transform:translateX(-50%)}
+.crowd{position:absolute;left:0;right:0;top:34%;height:16%;background:radial-gradient(circle at 10% 50%,#f5c40055 2px,transparent 3px) 0 0/14px 10px,radial-gradient(circle at 60% 30%,#ffffff33 2px,transparent 3px) 0 0/11px 9px,linear-gradient(#0a1838,#061230);filter:blur(.4px);animation:crowd 1.6s ease-in-out infinite alternate}
+@keyframes crowd{0%{background-position:0 0,0 0,0 0}100%{background-position:6px -3px,-5px 2px,0 0}}
+#crest{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--y);box-shadow:0 0 0 6px rgba(245,196,0,.15),0 0 60px rgba(245,196,0,.55);opacity:0;transform:scale(2.4) rotate(-20deg);position:relative;z-index:3}
+#s1.on #crest{animation:crestIn 1s .2s cubic-bezier(.2,1.4,.3,1) forwards}
+@keyframes crestIn{to{opacity:1;transform:scale(1) rotate(0)}}
+.title{position:relative;z-index:3;margin-top:16px;display:flex;gap:10px;font-size:64px;line-height:.9;font-weight:900;letter-spacing:1px}
+.title span{display:inline-block;opacity:0;transform:translateY(-120%) scale(1.6)}
+#s1.on .title span{animation:slam .5s cubic-bezier(.2,1.6,.4,1) forwards}
+#s1.on .title span:nth-child(2){color:var(--y);animation-delay:.95s}
+#s1.on .title span:nth-child(1){animation-delay:.75s}
+@keyframes slam{to{opacity:1;transform:none}}
+.fbc{position:relative;z-index:3;font-size:18px;letter-spacing:10px;color:var(--y2);opacity:0;margin-top:2px}
+#s1.on .fbc{animation:fade .6s 1.3s forwards}
+.claim{position:relative;z-index:3;margin-top:14px;font-size:14px;letter-spacing:3px;color:#c9d6f2;opacity:0}
+#s1.on .claim{animation:fade .6s 1.6s forwards}
+@keyframes fade{to{opacity:1}}
+.squad{position:absolute;left:0;right:0;bottom:11%;height:46%;z-index:2}
+.squad img{position:absolute;bottom:0;height:88%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));opacity:0;transform:translateY(40%)}
+#s1.on .squad img{animation:walk .8s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes walk{to{opacity:1;transform:none}}
+.squad img:nth-child(1){left:-6%;height:76%;animation-delay:2s!important}
+.squad img:nth-child(2){right:-6%;height:76%;animation-delay:2.15s!important}
+.squad img:nth-child(3){left:14%;height:83%;animation-delay:2.3s!important}
+.squad img:nth-child(4){right:14%;height:83%;animation-delay:2.45s!important}
+.squad img:nth-child(5){left:50%;margin-left:-17%;height:92%;z-index:2;animation-delay:2.6s!important}
+.cta{position:absolute;bottom:4.5%;left:50%;transform:translateX(-50%);z-index:5;height:56px;padding:0 30px;border-radius:28px;background:var(--y);color:var(--navy);font-size:22px;font-weight:800;letter-spacing:1px;white-space:nowrap;box-shadow:0 10px 30px rgba(245,196,0,.45);opacity:0}
+#s1.on .cta{animation:fade .5s 3.3s forwards,pulse 1.6s 3.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(245,196,0,.45)}50%{box-shadow:0 10px 50px rgba(245,196,0,.9)}}
+.chant{position:absolute;top:47%;left:0;white-space:nowrap;font-size:46px;font-weight:900;color:rgba(245,196,0,.10);z-index:1;animation:marquee 14s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- ESCENA 2: el penal ---------- */
+#s2{justify-content:flex-start}
+#s2 .head{position:relative;z-index:6;margin-top:6vh;text-align:center}
+#s2 .head small{display:block;font-size:12px;letter-spacing:4px;color:var(--y)}
+#s2 .head h2{font-size:40px;line-height:.95;margin-top:6px}
+#s2 .head p{margin-top:8px;font-size:13px;color:#c9d6f2}
+.goalwrap{position:absolute;left:50%;top:26%;width:86%;height:30%;transform:translateX(-50%);z-index:3}
+.goal{position:absolute;inset:0;border:6px solid #f2f4f8;border-bottom:none;border-radius:4px 4px 0 0;background:
+  linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px) 0 0/14px 14px,
+  linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px) 0 0/14px 14px,rgba(2,8,24,.55);box-shadow:0 0 40px rgba(0,0,0,.6)}
+.goal.shake{animation:net .6s ease-out}
+@keyframes net{0%{transform:none}20%{transform:scale(1.04,1.07) translateY(-4px)}45%{transform:scale(.98,.97)}70%{transform:scale(1.01,1.02)}100%{transform:none}}
+.zone{position:absolute;width:33.33%;height:50%;display:flex;align-items:center;justify-content:center;z-index:4}
+.zone i{width:34px;height:34px;border-radius:50%;border:2px dashed rgba(245,196,0,.75);animation:target 1.2s ease-in-out infinite;display:block}
+@keyframes target{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.1);opacity:1}}
+.zone.z0{left:0;top:0}.zone.z1{left:33.33%;top:0}.zone.z2{left:66.66%;top:0}
+.zone.z3{left:0;top:50%}.zone.z4{left:33.33%;top:50%}.zone.z5{left:66.66%;top:50%}
+.locked .zone{pointer-events:none}.locked .zone i{opacity:0}
+#keeper{position:absolute;bottom:-6%;left:50%;height:108%;transform:translateX(-50%);transition:transform .45s cubic-bezier(.2,.9,.3,1);z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+#keeper.idle{animation:sway 1.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateX(-62%)}50%{transform:translateX(-38%)}}
+.pitch2{position:absolute;left:0;right:0;bottom:0;height:47%;background:linear-gradient(rgba(2,6,15,.55),rgba(2,6,15,0) 40%),repeating-linear-gradient(180deg,#0f6b39 0 9%,#0c5e32 9% 18%);z-index:1}
+.box{position:absolute;left:50%;bottom:24%;width:92%;height:20%;border:3px solid rgba(255,255,255,.6);border-bottom:none;transform:translateX(-50%) perspective(300px) rotateX(-35deg);transform-origin:50% 0;z-index:2;top:auto}
+.spot{position:absolute;left:50%;bottom:15%;width:10px;height:6px;border-radius:50%;background:#fff;transform:translateX(-50%);z-index:2}
+#ball{position:absolute;left:50%;bottom:12.5%;width:62px;height:62px;margin-left:-31px;z-index:7;transition:transform .55s cubic-bezier(.15,.6,.3,1),width .55s,height .55s;touch-action:none}
+#ball svg{width:100%;height:100%;animation:spin 3s linear infinite;filter:drop-shadow(0 8px 6px rgba(0,0,0,.6))}
+#ball.fly svg{animation:spin .35s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tries{position:absolute;bottom:4%;left:0;right:0;text-align:center;z-index:6;font-size:13px;color:#c9d6f2}
+#banner{position:absolute;left:0;right:0;top:44%;text-align:center;z-index:20;font-size:70px;font-weight:900;color:var(--y);text-shadow:0 0 30px rgba(245,196,0,.8),0 6px 0 #8a6d00;opacity:0;transform:scale(.3)}
+#banner.show{animation:boom 1.6s cubic-bezier(.2,1.5,.4,1) forwards}
+#banner.save{color:#fff;text-shadow:0 0 24px rgba(120,170,255,.9),0 6px 0 #1b3a80;font-size:58px}
+@keyframes boom{0%{opacity:0;transform:scale(.3) rotate(-8deg)}25%{opacity:1;transform:scale(1.15) rotate(2deg)}40%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
+canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
+
+/* ---------- ESCENA 3: el vestidor s'obre ---------- */
+#s3{background:radial-gradient(90% 60% at 50% 40%,#173f9a 0%,#061230 60%,#02060f 100%);padding:0 24px;text-align:center}
+.rays{position:absolute;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(245,196,0,.13) 0 7deg,transparent 7deg 18deg);animation:rot 30s linear infinite;pointer-events:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.doors{position:absolute;inset:0;display:flex;z-index:10;pointer-events:none}
+.doors div{flex:1;background:linear-gradient(90deg,#0b1e4a,#123070);border:2px solid #1b3c8c;transition:transform 1.1s cubic-bezier(.7,0,.2,1) .2s}
+.doors div:first-child{transform-origin:left center}.doors div:last-child{transform-origin:right center}
+.doors div:after{content:"";display:block;width:10px;height:70px;margin:45vh auto 0;border-radius:5px;background:var(--y)}
+#s3.on .doors div:first-child{transform:perspective(900px) rotateY(-100deg)}
+#s3.on .doors div:last-child{transform:perspective(900px) rotateY(100deg)}
+.reveal{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center}
+.reveal .kick{font-size:12px;letter-spacing:5px;color:var(--y)}
+.reveal h3{font-size:46px;line-height:.92;margin-top:8px}
+.reveal h3 b{color:var(--y)}
+.phone{margin-top:22px;width:190px;height:330px;border-radius:30px;border:6px solid #e9edf6;background:#061230;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 60px rgba(245,196,0,.35);transform:rotate(-4deg) translateY(30px);opacity:0}
+#s3.on .phone{animation:phoneIn .9s 1.2s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes phoneIn{to{opacity:1;transform:rotate(-4deg) translateY(0)}}
+.phone .bar{height:34px;background:#0b1e4a;border-bottom:2px solid var(--y);display:flex;align-items:center;gap:6px;padding:0 8px}
+.phone .bar img{width:20px;height:20px;border-radius:50%}
+.phone .bar span{font-family:'Barlow Condensed';font-weight:800;font-size:13px}
+.phone .card{margin:8px;border-radius:10px;background:#0f2a66;height:70px;position:relative;overflow:hidden}
+.phone .card:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%);background-size:300% 100%;animation:sweep 2.4s linear infinite}
+@keyframes sweep{from{background-position:150% 0}to{background-position:-150% 0}}
+.phone .card.y{background:var(--y);height:52px}
+.phone .row{display:flex;gap:6px;margin:0 8px}.phone .row div{flex:1;height:58px;border-radius:10px;background:#0f2a66}
+.phone .player{position:absolute;right:-12px;bottom:0;height:62%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.go{margin-top:28px;display:inline-flex;align-items:center;gap:10px;height:62px;padding:0 34px;border-radius:31px;background:var(--y);color:var(--navy);font-size:24px;font-weight:900;letter-spacing:1px;text-decoration:none;box-shadow:0 12px 34px rgba(245,196,0,.5);opacity:0}
+#s3.on .go{animation:fade .5s 2s forwards,pulse 1.6s 2.5s infinite}
+.tip{margin-top:14px;font-size:12px;color:#9fb3e0;opacity:0;line-height:1.4}
+#s3.on .tip{animation:fade .5s 2.3s forwards}
+.spons{position:absolute;bottom:3%;left:0;right:0;z-index:6;display:flex;justify-content:center;align-items:center;gap:8px;font-size:10px;letter-spacing:2px;color:#9fb3e0;text-decoration:none}
+.spons img{width:24px;height:24px;border-radius:6px;background:#fff;padding:2px}
+#mute{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:12px;z-index:60;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:18px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="lamp l"></div><div class="lamp r"></div>
+  <div class="flood l"></div><div class="flood r"></div>
+  <button id="mute" aria-label="Activa o silencia el so">🔊</button>
+
+  <!-- 0 · Fosc -->
+  <section class="scene on" id="s0" aria-label="Inici">
+    <div class="tag cond">Sant Jaume dels Domenys · Temporada 26/27</div>
+    <h1 class="cond">L'estadi està<br>a les fosques…<br><b>encén els focus</b></h1>
+    <button id="switch" aria-label="Encén els focus">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#F5C400" stroke-width="2" stroke-linecap="round"><path d="M12 2v10"/><path d="M5.6 6.6a8 8 0 1 0 12.8 0"/></svg>
+    </button>
+    <div class="hint">Toca l'interruptor</div>
+  </section>
+
+  <!-- 1 · Presentació -->
+  <section class="scene" id="s1" aria-label="La Penya FBC">
+    <div class="crowd"></div>
+    <div class="chant cond">AMUNT LA PENYA · AMUNT LA PENYA · AMUNT LA PENYA · AMUNT LA PENYA · AMUNT LA PENYA · AMUNT LA PENYA ·&nbsp;</div>
+    <div class="pitch"></div>
+    <img id="crest" src="../img/escut.jpg" alt="Escut de La Penya FBC">
+    <div class="title cond"><span>LA</span><span>PENYA</span></div>
+    <div class="fbc cond">F · B · C</div>
+    <div class="claim cond">Futbol · Bocates · Cubates</div>
+    <div class="squad">
+      <img src="../img/jugadors/21-ferran-trillas/cos.webp" alt="">
+      <img src="../img/jugadors/14-ruben-gaon/cos.webp" alt="">
+      <img src="../img/jugadors/19-erik-toldra/cos.webp" alt="">
+      <img src="../img/jugadors/80-edgar-toldra/cos.webp" alt="">
+      <img src="../img/jugadors/10-christian-toldra/cos.webp" alt="">
+    </div>
+    <button class="cta cond" id="toPenalty">Salta al camp ›</button>
+  </section>
+
+  <!-- 2 · Penal -->
+  <section class="scene" id="s2" aria-label="El penal">
+    <div class="pitch2"></div><div class="box"></div><div class="spot"></div>
+    <div class="head">
+      <small class="cond">Últim minut · penal a favor</small>
+      <h2 class="cond">Xuta i obre<br>el vestidor</h2>
+      <p>Toca on vols enviar la pilota… o llisca-la cap a la porteria</p>
+    </div>
+    <div class="goalwrap" id="gw">
+      <div class="goal" id="goal"></div>
+      <img id="keeper" class="idle" src="../img/jugadors/01-maikel/cos.webp" alt="Maikel, el porter">
+      <button class="zone z0" data-z="0" aria-label="Escaire esquerre"><i></i></button>
+      <button class="zone z1" data-z="1" aria-label="A dalt al mig"><i></i></button>
+      <button class="zone z2" data-z="2" aria-label="Escaire dret"><i></i></button>
+      <button class="zone z3" data-z="3" aria-label="A baix a l'esquerra"><i></i></button>
+      <button class="zone z4" data-z="4" aria-label="A baix al mig"><i></i></button>
+      <button class="zone z5" data-z="5" aria-label="A baix a la dreta"><i></i></button>
+    </div>
+    <div id="ball" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#0b1e4a" stroke-width="3"/><polygon points="50,30 66,42 60,61 40,61 34,42" fill="#0b1e4a"/><path d="M50 30V7M66 42l21-8M60 61l13 19M40 61L27 80M34 42l-21-8" stroke="#0b1e4a" stroke-width="3"/><path d="M38 9l12-2 12 2M86 30l4 12-2 12M80 79l-10 9-12 3M20 79l10 9 12 3M14 30l-4 12 2 12" stroke="#0b1e4a" stroke-width="3" fill="none"/></svg>
+    </div>
+    <div class="tries" id="tries">El Maikel ja ha parat un penal aquesta temporada. Compte!</div>
+    <div id="banner" class="cond"></div>
+  </section>
+
+  <!-- 3 · Revelació -->
+  <section class="scene" id="s3" aria-label="L'app de La Penya">
+    <div class="rays"></div>
+    <div class="reveal">
+      <div class="kick cond">El vestidor ja és obert</div>
+      <h3 class="cond">Benvingut a<br><b>l'app de La Penya</b></h3>
+      <div class="phone" aria-hidden="true">
+        <div class="bar"><img src="../img/escut.jpg" alt=""><span>LA PENYA FBC</span></div>
+        <div class="card"></div>
+        <div class="card y"></div>
+        <div class="row"><div></div><div></div></div>
+        <img class="player" src="../img/jugadors/10-christian-toldra/cos.webp" alt="">
+      </div>
+      <a class="go cond" id="goApp" href="https://lapenya-fbc.web.app/">Entra a l'app ⚽</a>
+      <div class="tip">Convocatòria, bocates, mànager, crònica i concurs.<br>Consell: afegeix-la a la pantalla d'inici del mòbil.</div>
+    </div>
+    <a class="spons" href="https://www.instagram.com/ap__dental/" target="_blank" rel="noopener"><span>PATROCINA</span><img src="../img/patrocinadors/apdental.webp" alt=""><b>AP DENTAL</b></a>
+    <div class="doors"><div></div><div></div></div>
+  </section>
+
+  <div id="flash"></div>
+  <canvas id="fx"></canvas>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const scenes = ['s0', 's1', 's2', 's3'].map((id) => document.getElementById(id));
+  const show = (i) => scenes.forEach((s, k) => s.classList.toggle('on', k === i));
+  const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+  /* ---------- so (sintetitzat, sense fitxers) ---------- */
+  let ac = null, muted = false, crowdGain = null;
+  const audio = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return ac; };
+  const noise = (dur) => { const a = audio(); const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = a.createBufferSource(); s.buffer = b; return s; };
+  const crowd = (level, dur) => { const a = audio(); if (!a || muted) return; const s = noise(dur); const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6; const g = a.createGain(); const t = a.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + dur * .25); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(f).connect(g).connect(a.destination); s.start(); };
+  const whistle = (n = 1) => { const a = audio(); if (!a || muted) return; for (let k = 0; k < n; k++) { const t = a.currentTime + k * .38; const o = a.createOscillator(); const lfo = a.createOscillator(); const lg = a.createGain(); const g = a.createGain(); o.frequency.value = 2900; lfo.frequency.value = 38; lg.gain.value = 140; lfo.connect(lg).connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.setValueAtTime(.12, t + .26); g.gain.linearRampToValueAtTime(0, t + .3); o.connect(g).connect(a.destination); o.start(t); lfo.start(t); o.stop(t + .32); lfo.stop(t + .32); } };
+  const thump = () => { const a = audio(); if (!a || muted) return; const o = a.createOscillator(); const g = a.createGain(); const t = a.currentTime; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(40, t + .15); g.gain.setValueAtTime(.6, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .22); };
+  const clunk = () => { const a = audio(); if (!a || muted) return; const s = noise(.3); const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; const g = a.createGain(); const t = a.currentTime; g.gain.setValueAtTime(.8, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); s.connect(f).connect(g).connect(a.destination); s.start(); };
+  $('#mute').onclick = () => { muted = !muted; $('#mute').textContent = muted ? '🔇' : '🔊'; };
+
+  /* ---------- 0 → 1: encendre els focus ---------- */
+  $('#switch').onclick = () => {
+    audio(); if (ac && ac.state === 'suspended') ac.resume();
+    clunk(); vib([30, 60, 30]);
+    document.body.classList.add('lit');
+    setTimeout(() => { $('#flash').classList.add('go'); crowd(.35, 5); }, 550);
+    setTimeout(() => show(1), 750);
+  };
+
+  /* ---------- 1 → 2 ---------- */
+  $('#toPenalty').onclick = () => { whistle(1); show(2); };
+
+  /* ---------- 2: el penal ---------- */
+  const gw = $('#gw'), ball = $('#ball'), keeper = $('#keeper'), banner = $('#banner'), triesEl = $('#tries');
+  let shots = 0, busy = false;
+  const zonePos = (z) => { const r = gw.getBoundingClientRect(), st = $('#stage').getBoundingClientRect(); const col = z % 3, row = Math.floor(z / 3);
+    return { x: r.left - st.left + r.width * (col * .333 + .1665), y: r.top - st.top + r.height * (row * .5 + .25) }; };
+  const keeperTo = (z) => { const col = z % 3; const dx = col === 0 ? -105 : col === 2 ? 5 : -50; const dy = Math.floor(z / 3) === 0 ? -14 : 6; const rot = col === 0 ? -28 : col === 2 ? 28 : 0;
+    keeper.classList.remove('idle'); keeper.style.transform = 'translateX(' + dx + '%) translateY(' + dy + '%) rotate(' + rot + 'deg)'; };
+  const say = (txt, save) => { banner.textContent = txt; banner.className = 'cond' + (save ? ' save' : ''); void banner.offsetWidth; banner.classList.add('show'); };
+  const resetBall = () => { ball.style.transition = 'none'; ball.style.transform = ''; ball.style.width = ball.style.height = '62px'; ball.classList.remove('fly'); void ball.offsetWidth; ball.style.transition = ''; keeper.style.transform = ''; keeper.classList.add('idle'); gw.classList.remove('locked'); busy = false; };
+  const shoot = (z) => {
+    if (busy) return; busy = true; gw.classList.add('locked'); shots++;
+    thump(); vib(25);
+    // el Maikel endevina el primer xut si va al mig o a baix; a partir del segon, gol segur (som generosos)
+    const save = shots === 1 && (z % 3 === 1 || z >= 3);
+    const kz = save ? z : (z % 3 === 0 ? 2 : 0) + (Math.random() < .5 ? 0 : 3);
+    const p = zonePos(z), st = $('#stage').getBoundingClientRect(), b = ball.getBoundingClientRect();
+    const bx = b.left - st.left + b.width / 2, by = b.top - st.top + b.height / 2;
+    ball.classList.add('fly');
+    ball.style.transform = 'translate(' + (p.x - bx) + 'px,' + (p.y - by) + 'px)';
+    ball.style.width = ball.style.height = '30px';
+    setTimeout(() => keeperTo(kz), 70);
+    setTimeout(() => {
+      if (save) {
+        clunk(); crowd(.18, 1.6); vib([60, 40, 60]);
+        say('PARADÓN!', true);
+        triesEl.textContent = 'El Maikel l\'ha endevinat! Torna-hi, que ara el tens';
+        ball.style.transform += ' translateY(60px)';
+        setTimeout(resetBall, 1700);
+      } else {
+        $('#goal').classList.add('shake'); setTimeout(() => $('#goal').classList.remove('shake'), 650);
+        crowd(.6, 3.5); whistle(3); vib([100, 50, 200]);
+        say('GOOOL!');
+        confetti();
+        triesEl.textContent = 'Amunt La Penya!';
+        setTimeout(() => show(3), 2300);
+      }
+    }, 560);
+  };
+  document.querySelectorAll('.zone').forEach((zb) => zb.addEventListener('click', () => shoot(+zb.dataset.z)));
+  // xut lliscant la pilota
+  let sx = 0, sy = 0, drag = false;
+  ball.addEventListener('pointerdown', (e) => { if (busy) return; drag = true; sx = e.clientX; sy = e.clientY; ball.setPointerCapture(e.pointerId); });
+  ball.addEventListener('pointerup', (e) => { if (!drag) return; drag = false; const dx = e.clientX - sx, dy = e.clientY - sy; if (dy > -30) return;
+    const col = dx < -40 ? 0 : dx > 40 ? 2 : 1; const row = dy < -220 ? 0 : 1; shoot(row * 3 + col); });
+
+  /* ---------- confeti groc i blau ---------- */
+  const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], raf = 0;
+  const fit = () => { const r = $('#stage').getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
+  addEventListener('resize', fit); fit();
+  function confetti() {
+    const r = $('#stage').getBoundingClientRect(); const C = ['#F5C400', '#FFE27A', '#123070', '#ffffff', '#1B3C8C'];
+    for (let i = 0; i < 180; i++) parts.push({ x: r.width / 2, y: r.height * .4, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 4 + Math.random() * 6, c: C[i % C.length], a: Math.random() * 6, va: (Math.random() - .5) * .4, life: 140 + Math.random() * 60 });
+    if (!raf) loop();
+  }
+  function loop() {
+    const r = $('#stage').getBoundingClientRect(); cx.clearRect(0, 0, r.width, r.height);
+    parts = parts.filter((p) => p.life-- > 0 && p.y < r.height + 20);
+    parts.forEach((p) => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+    raf = parts.length ? requestAnimationFrame(loop) : 0;
+  }
+
+  /* ---------- 3: entrada a l'app ---------- */
+  $('#goApp').addEventListener('click', () => { whistle(1); vib(40); });
+})();
+</script>
+</body>
+</html>

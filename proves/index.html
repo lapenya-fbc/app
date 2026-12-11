@@ -749,14 +749,15 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <section style="background:#F5C400;color:#061230;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
 <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;line-height:1">QUI ETS?</span>
 <span style="font-size:13px;font-weight:600">{{who.msg}}</span>
-<label for="lp-qui" style="font-size:11px;font-weight:800;letter-spacing:1px">SÓC JUGADOR DE LA PENYA</label>
+<label for="lp-qui" style="font-size:12px;font-weight:800;letter-spacing:1px">⚽ SÓC JUGADOR · tria el teu nom i entres directament</label>
 <select id="lp-qui" onChange="{{who.pick}}" value="{{who.sel}}" style="height:48px;border-radius:10px;border:2px solid #061230;background:#FFFFFF;color:#061230;font-family:Inter,sans-serif;font-size:15px;font-weight:700;padding:0 12px">
 <option value="">— Tria el teu nom —</option>
 <template data-sc="for" list="{{who.opts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></template>
 </select>
-<label for="lp-seg" style="font-size:11px;font-weight:800;letter-spacing:1px">O BÉ SÓC SEGUIDOR / AMIC</label>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="flex:1;height:1px;background:rgba(6,18,48,.35)"></span><span style="font-size:11px;font-weight:800">O BÉ</span><span style="flex:1;height:1px;background:rgba(6,18,48,.35)"></span></div>
+<label for="lp-seg" style="font-size:12px;font-weight:800;letter-spacing:1px">🙌 SÓC CONVIDAT/DA · escriu el teu nom</label>
 <div style="display:flex;gap:8px">
-<input id="lp-seg" onInput="{{who.typeSeg}}" value="{{who.seg}}" placeholder="El teu nom" style="flex:1;min-width:0;height:46px;border-radius:10px;border:2px solid #061230;background:#FFFFFF;color:#061230;font-family:Inter,sans-serif;font-size:15px;padding:0 12px">
+<input id="lp-seg" onInput="{{who.typeSeg}}" onKeyDown="{{who.keySeg}}" enterkeyhint="go" value="{{who.seg}}" placeholder="El teu nom" style="flex:1;min-width:0;height:46px;border-radius:10px;border:2px solid #061230;background:#FFFFFF;color:#061230;font-family:Inter,sans-serif;font-size:15px;padding:0 12px">
 <button class="lp-btn" onClick="{{who.addSeg}}" style="height:46px;padding:0 14px;border:none;border-radius:10px;background:#061230;color:#F5C400;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;cursor:pointer">ENTRAR</button>
 </div>
 </section>
@@ -1151,9 +1152,10 @@ class Component extends DCLogic {
       who: { msg: me ? 'Ets ' + meName + '. Tot el que guardis anirà al teu nom.' : 'Tria el teu nom una vegada i aquest mòbil se\'n recordarà.',
         sel: me && me.jugador ? me.id : '', seg: st.segNom || '',
         opts: AP ? AP.jug.map((j) => ({ v: j.id, l: '#' + j.dorsal + ' ' + AP.idName[j.id] })).sort((a, b) => a.l.localeCompare(b.l, 'ca', { numeric: true })) : [],
-        pick: (e) => { const id = e.target.value; if (!id || !AP) return; const m = { id, nom: AP.idName[id], jugador: true }; try { localStorage.setItem('lp-me', JSON.stringify(m)); } catch (x) {} this.setState({ me: m, toast: { txt: 'Hola ' + m.nom + '! 👋', kind: 'ok' } }); this._amagaToast(); this._carregaMeu(st.api); },
+        pick: (e) => { const id = e.target.value; if (!id || !AP) return; const m = { id, nom: AP.idName[id], jugador: true }; try { localStorage.setItem('lp-me', JSON.stringify(m)); } catch (x) {} this.setState({ me: m, tab: (st.prev && st.prev !== 'perfil') ? st.prev : 'inici', toast: { txt: 'Hola ' + m.nom + '! 👋', kind: 'ok' } }); this._amagaToast(); this._carregaMeu(st.api); },
         typeSeg: (e) => this.setState({ segNom: e.target.value }),
-        addSeg: () => { const n = String(st.segNom || '').trim(); if (n.length < 2) return; this._post('participant', { nom: n }).then((r) => { if (!r) return; const m = { id: r.id, nom: n, jugador: false }; try { localStorage.setItem('lp-me', JSON.stringify(m)); } catch (x) {} this.setState({ me: m, toast: { txt: 'Benvingut/da, ' + n + '! 👋', kind: 'ok' } }); this._amagaToast(); }); } },
+        keySeg: (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = e.target.parentNode.querySelector('button'); if (b) b.click(); } },
+        addSeg: () => { const n = String(st.segNom || '').trim(); if (n.length < 2) return; this._post('participant', { nom: n }).then((r) => { if (!r) return; const m = { id: r.id, nom: n, jugador: false }; try { localStorage.setItem('lp-me', JSON.stringify(m)); } catch (x) {} this.setState({ me: m, tab: (st.prev && st.prev !== 'perfil') ? st.prev : 'inici', toast: { txt: 'Benvingut/da, ' + n + '! 👋', kind: 'ok' } }); this._amagaToast(); }); } },
       toast: st.toast ? { on: true, txt: st.toast.txt, style: st.toast.kind === 'err' ? 'background:#F87171;color:#061230' : st.toast.kind === 'ok' ? 'background:#4ADE80;color:#061230' : 'background:#F5C400;color:#061230' } : { on: false },
       screenTitle: titles[tab], isInici: tab === 'inici', isClub: tab === 'club', isManager: tab === 'manager', isConvoca: tab === 'convoca',
       isVestidor: tab === 'vestidor', isAltres: tab === 'altres', isPerfil: tab === 'perfil', isFitxa: tab === 'fitxa',
