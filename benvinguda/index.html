@@ -15,8 +15,26 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--deep);color:#fff;font-family:Inter,sans-serif;overflow:hidden;overscroll-behavior:none}
 #stage{position:fixed;inset:0;max-width:480px;margin:0 auto;overflow:hidden;background:radial-gradient(120% 70% at 50% 110%,#0b2a6b 0%,#061230 45%,#02060f 100%)}
-.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .7s ease}
-.scene.on{opacity:1;pointer-events:auto}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:scale(1.12);filter:blur(10px);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.9,.3,1),filter .8s ease}
+.scene.on{opacity:1;pointer-events:auto;transform:none;filter:none}
+#stage.shake{animation:shake .45s linear}
+@keyframes shake{0%,100%{transform:none}15%{transform:translate(-7px,4px) rotate(-.6deg)}30%{transform:translate(6px,-5px) rotate(.5deg)}45%{transform:translate(-5px,-3px)}60%{transform:translate(4px,5px)}80%{transform:translate(-2px,1px)}}
+/* transició: escombrada groc-blau amb l'escut */
+#wipe{position:absolute;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+#wipe i{position:absolute;top:-20%;bottom:-20%;width:150%;left:0;transform:translateX(130%) skewX(-14deg)}
+#wipe .w1{background:var(--y)}
+#wipe .w2{background:linear-gradient(90deg,#061230,#123070 60%,#061230);display:flex;align-items:center;justify-content:center}
+#wipe .w2 img{width:110px;height:110px;border-radius:50%;border:3px solid var(--y);transform:skewX(14deg);box-shadow:0 0 50px rgba(245,196,0,.6)}
+#wipe.go .w1{animation:wipe 1.15s cubic-bezier(.7,0,.25,1) forwards}
+#wipe.go .w2{animation:wipe 1.15s .08s cubic-bezier(.7,0,.25,1) forwards}
+@keyframes wipe{0%{transform:translateX(130%) skewX(-14deg)}45%,55%{transform:translateX(-17%) skewX(-14deg)}100%{transform:translateX(-160%) skewX(-14deg)}}
+#sound{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 26px);left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:22px;border:1px solid rgba(245,196,0,.45);color:var(--y2);font-size:12px;letter-spacing:1.5px;white-space:nowrap;background:rgba(245,196,0,.06);animation:breathe 2.2s ease-in-out infinite}
+#sound.off{display:none}
+#sound .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+#sound .eq b{width:3px;background:var(--y);animation:eq .8s ease-in-out infinite alternate}
+#sound .eq b:nth-child(2){animation-delay:.2s}#sound .eq b:nth-child(3){animation-delay:.4s}#sound .eq b:nth-child(4){animation-delay:.1s}
+@keyframes eq{from{height:3px}to{height:14px}}
+
 .cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
 button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
 
@@ -53,22 +71,22 @@ body.lit .lamp{animation:flick 1.2s steps(1) forwards}
 .crowd{position:absolute;left:0;right:0;top:34%;height:16%;background:radial-gradient(circle at 10% 50%,#f5c40055 2px,transparent 3px) 0 0/14px 10px,radial-gradient(circle at 60% 30%,#ffffff33 2px,transparent 3px) 0 0/11px 9px,linear-gradient(#0a1838,#061230);filter:blur(.4px);animation:crowd 1.6s ease-in-out infinite alternate}
 @keyframes crowd{0%{background-position:0 0,0 0,0 0}100%{background-position:6px -3px,-5px 2px,0 0}}
 #crest{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--y);box-shadow:0 0 0 6px rgba(245,196,0,.15),0 0 60px rgba(245,196,0,.55);opacity:0;transform:scale(2.4) rotate(-20deg);position:relative;z-index:3}
-#s1.on #crest{animation:crestIn 1s .2s cubic-bezier(.2,1.4,.3,1) forwards}
+#s1.final #crest{animation:crestIn 1s .2s cubic-bezier(.2,1.4,.3,1) forwards}
 @keyframes crestIn{to{opacity:1;transform:scale(1) rotate(0)}}
 .title{position:relative;z-index:3;margin-top:16px;display:flex;gap:10px;font-size:64px;line-height:.9;font-weight:900;letter-spacing:1px}
 .title span{display:inline-block;opacity:0;transform:translateY(-120%) scale(1.6)}
-#s1.on .title span{animation:slam .5s cubic-bezier(.2,1.6,.4,1) forwards}
-#s1.on .title span:nth-child(2){color:var(--y);animation-delay:.95s}
-#s1.on .title span:nth-child(1){animation-delay:.75s}
+#s1.final .title span{animation:slam .5s cubic-bezier(.2,1.6,.4,1) forwards}
+#s1.final .title span:nth-child(2){color:var(--y);animation-delay:.95s}
+#s1.final .title span:nth-child(1){animation-delay:.75s}
 @keyframes slam{to{opacity:1;transform:none}}
 .fbc{position:relative;z-index:3;font-size:18px;letter-spacing:10px;color:var(--y2);opacity:0;margin-top:2px}
-#s1.on .fbc{animation:fade .6s 1.3s forwards}
+#s1.final .fbc{animation:fade .6s 1.3s forwards}
 .claim{position:relative;z-index:3;margin-top:14px;font-size:14px;letter-spacing:3px;color:#c9d6f2;opacity:0}
-#s1.on .claim{animation:fade .6s 1.6s forwards}
+#s1.final .claim{animation:fade .6s 1.6s forwards}
 @keyframes fade{to{opacity:1}}
 .squad{position:absolute;left:0;right:0;bottom:11%;height:46%;z-index:2}
 .squad img{position:absolute;bottom:0;height:88%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));opacity:0;transform:translateY(40%)}
-#s1.on .squad img{animation:walk .8s cubic-bezier(.2,.9,.3,1) forwards}
+#s1.final .squad img{animation:walk .8s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes walk{to{opacity:1;transform:none}}
 .squad img:nth-child(1){left:-6%;height:76%;animation-delay:2s!important}
 .squad img:nth-child(2){right:-6%;height:76%;animation-delay:2.15s!important}
@@ -76,18 +94,68 @@ body.lit .lamp{animation:flick 1.2s steps(1) forwards}
 .squad img:nth-child(4){right:14%;height:83%;animation-delay:2.45s!important}
 .squad img:nth-child(5){left:50%;margin-left:-17%;height:92%;z-index:2;animation-delay:2.6s!important}
 .cta{position:absolute;bottom:4.5%;left:50%;transform:translateX(-50%);z-index:5;height:56px;padding:0 30px;border-radius:28px;background:var(--y);color:var(--navy);font-size:22px;font-weight:800;letter-spacing:1px;white-space:nowrap;box-shadow:0 10px 30px rgba(245,196,0,.45);opacity:0}
-#s1.on .cta{animation:fade .5s 3.3s forwards,pulse 1.6s 3.8s infinite}
+#s1.final .cta{animation:fade .5s 3.3s forwards,pulse 1.6s 3.8s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(245,196,0,.45)}50%{box-shadow:0 10px 50px rgba(245,196,0,.9)}}
 .chant{position:absolute;top:47%;left:0;white-space:nowrap;font-size:46px;font-weight:900;color:rgba(245,196,0,.10);z-index:1;animation:marquee 14s linear infinite}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
+/* ---------- INTRO ÈPICA ---------- */
+#intro{position:absolute;inset:0;z-index:40;background:#000;overflow:hidden;display:none}
+#s1.intro #intro{display:block}
+#intro .st{position:absolute;top:-10%;width:70%;height:130%;opacity:0;mix-blend-mode:screen;background:radial-gradient(60% 40% at 50% 8%,#fff 0%,rgba(255,250,220,.75) 25%,transparent 70%)}
+#intro .st.l{left:-15%}#intro .st.r{right:-15%}
+#intro.p1 .st.l{animation:strobe .9s steps(1) 2}#intro.p1 .st.r{animation:strobe .9s .45s steps(1) 2}
+@keyframes strobe{0%{opacity:1}12%{opacity:0}25%{opacity:.9}37%{opacity:0}50%,100%{opacity:0}}
+#intro .beam{position:absolute;left:50%;top:-20%;width:40%;height:140%;margin-left:-20%;background:linear-gradient(90deg,transparent,rgba(245,196,0,.35),transparent);transform-origin:50% 0;opacity:0;mix-blend-mode:screen}
+#intro.p1 .beam{animation:beam 2s ease-in-out}
+#intro .beam.b2{animation-delay:.25s!important;animation-direction:reverse!important}
+@keyframes beam{0%{opacity:0;transform:rotate(-40deg)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:rotate(40deg)}}
+#intro .sjp{position:absolute;left:0;right:0;top:40%;text-align:center;opacity:0}
+#intro .sjp small{display:block;font-size:12px;letter-spacing:8px;color:var(--y)}
+#intro .sjp b{display:block;font-size:54px;line-height:.9;letter-spacing:22px;color:#fff;text-shadow:0 0 30px rgba(255,255,255,.7)}
+#intro.p1 .sjp{animation:track 2s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes track{0%{opacity:0;letter-spacing:40px;filter:blur(12px);transform:scale(1.4)}30%{opacity:1;filter:none}85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+.pc{position:absolute;inset:0;display:none;overflow:hidden}
+.pc.act{display:block}
+.pc .bg{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,#1b3c8c 0%,#061230 55%,#000 100%)}
+.pc.alt .bg{background:radial-gradient(80% 60% at 50% 45%,#8a6d00 0%,#2b2200 50%,#000 100%)}
+.pc .num{position:absolute;top:8%;font-family:'Barlow Condensed';font-weight:900;font-size:330px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(245,196,0,.85);animation:numIn .95s cubic-bezier(.2,.8,.3,1) forwards}
+.pc.l .num{right:-6%}.pc.r .num{left:-6%}
+@keyframes numIn{0%{opacity:0;transform:translateY(-30%) scale(1.5)}25%{opacity:1}100%{opacity:1;transform:none}}
+.pc img{position:absolute;bottom:4%;height:84%;left:50%;transform-origin:50% 12%;filter:drop-shadow(0 0 40px rgba(245,196,0,.35)) contrast(1.1);animation:pz .95s cubic-bezier(.15,.8,.3,1) forwards}
+.pc.l img{animation-name:pzl}
+@keyframes pz{0%{transform:translateX(-20%) scale(2.3)}100%{transform:translateX(-50%) scale(1.08)}}
+@keyframes pzl{0%{transform:translateX(-80%) scale(2.3)}100%{transform:translateX(-50%) scale(1.08)}}
+.pc .sw{position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);animation:sw .7s .15s ease-out forwards;transform:translateX(-80%)}
+@keyframes sw{to{transform:translateX(80%)}}
+.pc .nm{position:absolute;left:0;right:0;bottom:0;padding:70px 0 6%;background:linear-gradient(transparent,rgba(0,0,0,.9) 45%);text-align:center;font-family:'Barlow Condensed';font-weight:900;text-transform:uppercase}
+.pc .nm small{display:block;font-size:20px;letter-spacing:8px;color:var(--y2)}
+.pc .nm b{display:block;font-size:72px;line-height:.9;color:#fff;text-shadow:0 4px 0 #000,0 0 26px rgba(245,196,0,.6)}
+.pc .nm span{display:inline-block;opacity:0;animation:let .45s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes let{0%{opacity:0;transform:scale(3) translateY(-30px);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+.pc:after{content:"";position:absolute;inset:0;background:#fff;animation:pf .35s ease-out forwards;pointer-events:none}
+@keyframes pf{from{opacity:.75}to{opacity:0}}
+.wd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:900;font-size:96px;letter-spacing:2px;color:var(--y)}
+.wd.act{display:flex;animation:punch .42s cubic-bezier(.2,1.6,.4,1) forwards}
+.wd.w{color:#fff;-webkit-text-stroke:0}
+.wd.o{color:transparent;-webkit-text-stroke:3px var(--y)}
+@keyframes punch{0%{transform:scale(3.2);opacity:0;filter:blur(10px)}60%{transform:scale(.95);opacity:1;filter:none}100%{transform:scale(1.04)}}
+#skip{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:14px;z-index:45;padding:8px 14px;border-radius:18px;background:rgba(255,255,255,.1);font-size:12px;letter-spacing:2px;color:#c9d6f2;display:none}
+#s1.intro #skip{display:block}
+
 /* ---------- ESCENA 2: el penal ---------- */
 #s2{justify-content:flex-start}
-#s2 .head{position:relative;z-index:6;margin-top:6vh;text-align:center}
+#s2 .head{position:relative;z-index:6;margin-top:5vh;text-align:center}
 #s2 .head small{display:block;font-size:12px;letter-spacing:4px;color:var(--y)}
-#s2 .head h2{font-size:40px;line-height:.95;margin-top:6px}
-#s2 .head p{margin-top:8px;font-size:13px;color:#c9d6f2}
-.goalwrap{position:absolute;left:50%;top:26%;width:86%;height:30%;transform:translateX(-50%);z-index:3}
+#s2 .head h2{font-size:34px;line-height:.95;margin-top:6px}
+#s2 .head p{margin-top:6px;font-size:12px;color:#c9d6f2}
+.score{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:7px 14px;border-radius:14px;background:rgba(3,10,31,.75);border:1px solid rgba(245,196,0,.35);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.score .lb{font-family:'Barlow Condensed';font-weight:800;font-size:14px;letter-spacing:2px;color:#9fb3e0}
+.score .g{width:24px;height:24px;border-radius:50%;border:2px dashed rgba(245,196,0,.6);display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .3s}
+.score .g.ok{border:2px solid var(--y);background:var(--y);box-shadow:0 0 16px rgba(245,196,0,.8);animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+.score .sv{font-family:'Barlow Condensed';font-weight:800;font-size:14px;color:#8fb4ff;min-width:46px;text-align:left}
+@keyframes pop{0%{transform:scale(.2)}100%{transform:scale(1)}}
+.goalwrap{position:absolute;left:50%;top:29%;width:86%;height:30%;transform:translateX(-50%);z-index:3}
 .goal{position:absolute;inset:0;border:6px solid #f2f4f8;border-bottom:none;border-radius:4px 4px 0 0;background:
   linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px) 0 0/14px 14px,
   linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px) 0 0/14px 14px,rgba(2,8,24,.55);box-shadow:0 0 40px rgba(0,0,0,.6)}
@@ -99,8 +167,9 @@ body.lit .lamp{animation:flick 1.2s steps(1) forwards}
 .zone.z0{left:0;top:0}.zone.z1{left:33.33%;top:0}.zone.z2{left:66.66%;top:0}
 .zone.z3{left:0;top:50%}.zone.z4{left:33.33%;top:50%}.zone.z5{left:66.66%;top:50%}
 .locked .zone{pointer-events:none}.locked .zone i{opacity:0}
-#keeper{position:absolute;bottom:-6%;left:50%;height:108%;transform:translateX(-50%);transition:transform .45s cubic-bezier(.2,.9,.3,1);z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
-#keeper.idle{animation:sway 1.4s ease-in-out infinite}
+#keeper{position:absolute;bottom:-6%;left:50%;height:108%;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+#keeper.dive{bottom:auto;max-width:none;transition:transform .42s cubic-bezier(.15,.9,.3,1)}
+#keeper.idle{animation:sway 1.4s ease-in-out infinite;transform:translateX(-50%)}
 @keyframes sway{0%,100%{transform:translateX(-62%)}50%{transform:translateX(-38%)}}
 .pitch2{position:absolute;left:0;right:0;bottom:0;height:47%;background:linear-gradient(rgba(2,6,15,.55),rgba(2,6,15,0) 40%),repeating-linear-gradient(180deg,#0f6b39 0 9%,#0c5e32 9% 18%);z-index:1}
 .box{position:absolute;left:50%;bottom:24%;width:92%;height:20%;border:3px solid rgba(255,255,255,.6);border-bottom:none;transform:translateX(-50%) perspective(300px) rotateX(-35deg);transform-origin:50% 0;z-index:2;top:auto}
@@ -160,16 +229,19 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
 
   <!-- 0 · Fosc -->
   <section class="scene on" id="s0" aria-label="Inici">
-    <div class="tag cond">Sant Jaume dels Domenys · Temporada 26/27</div>
+    <div class="tag cond">Saint James Park · Temporada 26/27</div>
     <h1 class="cond">L'estadi està<br>a les fosques…<br><b>encén els focus</b></h1>
     <button id="switch" aria-label="Encén els focus">
       <svg viewBox="0 0 24 24" fill="none" stroke="#F5C400" stroke-width="2" stroke-linecap="round"><path d="M12 2v10"/><path d="M5.6 6.6a8 8 0 1 0 12.8 0"/></svg>
     </button>
     <div class="hint">Toca l'interruptor</div>
+    <button id="sound" class="cond" aria-label="Activa l'himne"><span class="eq"><b></b><b></b><b></b><b></b></span><span id="soundTxt">Toca per sentir l'himne</span></button>
   </section>
 
   <!-- 1 · Presentació -->
   <section class="scene" id="s1" aria-label="La Penya FBC">
+    <div id="intro" aria-hidden="true"></div>
+    <button id="skip" class="cond">Salta ›</button>
     <div class="crowd"></div>
     <div class="chant cond">AMUNT LA PENYA · AMUNT LA PENYA · AMUNT LA PENYA · AMUNT LA PENYA · AMUNT LA PENYA · AMUNT LA PENYA ·&nbsp;</div>
     <div class="pitch"></div>
@@ -192,8 +264,9 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
     <div class="pitch2"></div><div class="box"></div><div class="spot"></div>
     <div class="head">
       <small class="cond">Últim minut · penal a favor</small>
-      <h2 class="cond">Xuta i obre<br>el vestidor</h2>
-      <p>Toca on vols enviar la pilota… o llisca-la cap a la porteria</p>
+      <h2 class="cond">3 gols per obrir<br>el vestidor</h2>
+      <div class="score" aria-live="polite"><span class="lb">GOLS</span><i class="g" id="g0"></i><i class="g" id="g1"></i><i class="g" id="g2"></i><span class="sv" id="sv">✋ 0</span></div>
+      <p>Marca 3 gols al Maikel · toca on vols xutar o llisca la pilota</p>
     </div>
     <div class="goalwrap" id="gw">
       <div class="goal" id="goal"></div>
@@ -208,7 +281,7 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
     <div id="ball" aria-hidden="true">
       <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#0b1e4a" stroke-width="3"/><polygon points="50,30 66,42 60,61 40,61 34,42" fill="#0b1e4a"/><path d="M50 30V7M66 42l21-8M60 61l13 19M40 61L27 80M34 42l-21-8" stroke="#0b1e4a" stroke-width="3"/><path d="M38 9l12-2 12 2M86 30l4 12-2 12M80 79l-10 9-12 3M20 79l10 9 12 3M14 30l-4 12 2 12" stroke="#0b1e4a" stroke-width="3" fill="none"/></svg>
     </div>
-    <div class="tries" id="tries">El Maikel ja ha parat un penal aquesta temporada. Compte!</div>
+    <div class="tries" id="tries">El Maikel s'estira cap a qualsevol racó. Compte!</div>
     <div id="banner" class="cond"></div>
   </section>
 
@@ -233,78 +306,181 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
   </section>
 
   <div id="flash"></div>
+  <div id="wipe"><i class="w1"></i><i class="w2"><img src="../img/escut.jpg" alt=""></i></div>
+  <audio id="song" src="media/champions.mp3" preload="auto" loop playsinline></audio>
+  <audio id="epicFile" src="media/epica.mp3" preload="auto" playsinline></audio>
   <canvas id="fx"></canvas>
 </div>
 
 <script>
 (() => {
   const $ = (s) => document.querySelector(s);
+  const stage = $('#stage');
   const scenes = ['s0', 's1', 's2', 's3'].map((id) => document.getElementById(id));
   const show = (i) => scenes.forEach((s, k) => s.classList.toggle('on', k === i));
   const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+  const shake = () => { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); };
+  const flash = () => { const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+  const wipeTo = (i, cb) => { const w = $('#wipe'); w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); swoosh(); setTimeout(() => { show(i); cb && cb(); }, 560); setTimeout(() => w.classList.remove('go'), 1300); };
 
-  /* ---------- so (sintetitzat, sense fitxers) ---------- */
-  let ac = null, muted = false, crowdGain = null;
-  const audio = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return ac; };
-  const noise = (dur) => { const a = audio(); const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = a.createBufferSource(); s.buffer = b; return s; };
-  const crowd = (level, dur) => { const a = audio(); if (!a || muted) return; const s = noise(dur); const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6; const g = a.createGain(); const t = a.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + dur * .25); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(f).connect(g).connect(a.destination); s.start(); };
-  const whistle = (n = 1) => { const a = audio(); if (!a || muted) return; for (let k = 0; k < n; k++) { const t = a.currentTime + k * .38; const o = a.createOscillator(); const lfo = a.createOscillator(); const lg = a.createGain(); const g = a.createGain(); o.frequency.value = 2900; lfo.frequency.value = 38; lg.gain.value = 140; lfo.connect(lg).connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.setValueAtTime(.12, t + .26); g.gain.linearRampToValueAtTime(0, t + .3); o.connect(g).connect(a.destination); o.start(t); lfo.start(t); o.stop(t + .32); lfo.stop(t + .32); } };
-  const thump = () => { const a = audio(); if (!a || muted) return; const o = a.createOscillator(); const g = a.createGain(); const t = a.currentTime; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(40, t + .15); g.gain.setValueAtTime(.6, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .22); };
-  const clunk = () => { const a = audio(); if (!a || muted) return; const s = noise(.3); const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; const g = a.createGain(); const t = a.currentTime; g.gain.setValueAtTime(.8, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); s.connect(f).connect(g).connect(a.destination); s.start(); };
-  $('#mute').onclick = () => { muted = !muted; $('#mute').textContent = muted ? '🔇' : '🔊'; };
+  /* ---------- àudio ---------- */
+  let ac = null, master = null, muted = false;
+  const audio = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); const comp = ac.createDynamicsCompressor(); master.connect(comp).connect(ac.destination); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume(); return ac; };
+  const out = () => master;
+  const noise = (dur) => { const a = audio(); const b = a.createBuffer(1, Math.max(1, a.sampleRate * dur), a.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = a.createBufferSource(); s.buffer = b; return s; };
+  const crowd = (level, dur) => { const a = audio(); if (!a) return; const s = noise(dur); const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6; const g = a.createGain(); const t = a.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + dur * .25); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(f).connect(g).connect(out()); s.start(); };
+  const whistle = (n = 1) => { const a = audio(); if (!a) return; for (let k = 0; k < n; k++) { const t = a.currentTime + k * .38; const o = a.createOscillator(); const lfo = a.createOscillator(); const lg = a.createGain(); const g = a.createGain(); o.frequency.value = 2900; lfo.frequency.value = 38; lg.gain.value = 140; lfo.connect(lg).connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.setValueAtTime(.12, t + .26); g.gain.linearRampToValueAtTime(0, t + .3); o.connect(g).connect(out()); o.start(t); lfo.start(t); o.stop(t + .32); lfo.stop(t + .32); } };
+  const thump = () => { const a = audio(); if (!a) return; const o = a.createOscillator(); const g = a.createGain(); const t = a.currentTime; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(40, t + .15); g.gain.setValueAtTime(.6, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(out()); o.start(t); o.stop(t + .22); };
+  const clunk = () => { const a = audio(); if (!a) return; const s = noise(.3); const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; const g = a.createGain(); const t = a.currentTime; g.gain.setValueAtTime(.8, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); s.connect(f).connect(g).connect(out()); s.start(); };
+  function swoosh() { const a = audio(); if (!a) return; const s = noise(.8); const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2; const g = a.createGain(); const t = a.currentTime; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(4000, t + .5); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.35, t + .35); g.gain.linearRampToValueAtTime(0, t + .8); s.connect(f).connect(g).connect(out()); s.start(); }
+
+  /* música èpica sintetitzada (si hi ha media/epica.mp3, es fa servir aquell fitxer) */
+  let epicBus = null, useFile = false;
+  const epicFile = $('#epicFile');
+  epicFile.addEventListener('canplaythrough', () => { useFile = true; }, { once: true });
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const taiko = (t, v = 1) => { const a = ac; const o = a.createOscillator(); const g = a.createGain(); o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(38, t + .45); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.9 * v, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + .6); o.connect(g).connect(epicBus); o.start(t); o.stop(t + .65);
+    const n = noise(.25); const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1400; const ng = a.createGain(); ng.gain.setValueAtTime(.45 * v, t); ng.gain.exponentialRampToValueAtTime(.001, t + .22); n.connect(f).connect(ng).connect(epicBus); n.start(t); };
+  const strings = (t, dur, notes, v = .07) => { const a = ac; const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(500, t); f.frequency.linearRampToValueAtTime(2600, t + dur * .8); const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + Math.min(.35, dur * .3)); g.gain.setValueAtTime(v, t + dur - .15); g.gain.linearRampToValueAtTime(0, t + dur + .25); f.connect(g).connect(epicBus);
+    notes.forEach((m) => [-7, 7].forEach((det) => { const o = a.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = det; o.connect(f); o.start(t); o.stop(t + dur + .3); })); };
+  const brass = (t, notes, v = .12, dur = .5) => { const a = ac; const f = a.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 4; f.frequency.setValueAtTime(3500, t); f.frequency.exponentialRampToValueAtTime(700, t + dur); const g = a.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + dur + .3); f.connect(g).connect(epicBus);
+    notes.forEach((m) => { const o = a.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.connect(f); o.start(t); o.stop(t + dur + .35); }); };
+  const riser = (t, dur) => { const a = ac; const s = noise(dur); const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 2; f.frequency.setValueAtTime(200, t); f.frequency.exponentialRampToValueAtTime(6000, t + dur); const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.4, t + dur); s.connect(f).connect(g).connect(epicBus); s.start(t); };
+  const cymbal = (t) => { const a = ac; const s = noise(3); const f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 5000; const g = a.createGain(); g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + 2.8); s.connect(f).connect(g).connect(epicBus); s.start(t); };
+  const Dm = [50, 57, 62, 65], Bb = [46, 53, 58, 62], F = [53, 60, 65, 69], C = [48, 55, 60, 64], DM = [50, 57, 62, 66, 69];
+  const newBus = () => { if (epicBus) { try { epicBus.gain.setTargetAtTime(0, ac.currentTime, .15); } catch (e) {} } epicBus = ac.createGain(); epicBus.gain.value = 1; epicBus.connect(out()); };
+  function epicStart() {
+    if (!audio()) return; newBus();
+    if (useFile) { try { epicFile.currentTime = 0; epicFile.volume = 1; epicFile.muted = muted; epicFile.play(); } catch (e) {} return; }
+    const t = ac.currentTime + .05;
+    [0, .45, .9, 1.12, 1.35, 1.57].forEach((d, i) => taiko(t + d, i % 2 ? .7 : 1));
+    strings(t, 1.6, Dm, .05);
+    [Dm, Bb, F, C, Dm].forEach((ch, k) => { const s = t + 1.6 + k * .9; taiko(s, 1); taiko(s + .45, .6); brass(s, ch.map((m) => m + 12), .09, .35); strings(s, .9, ch, .06 + k * .01); });
+    riser(t + 6.1, 1.2);
+    for (let i = 0; i < 10; i++) taiko(t + 6.1 + i * (1.2 / 10) * (1 - i * .04), .5 + i * .05);
+  }
+  function epicBoom() {
+    if (!audio()) return; if (useFile) return; if (!epicBus) newBus();
+    const t = ac.currentTime + .02; taiko(t, 1.3); cymbal(t); brass(t, DM.map((m) => m + 12), .16, 1.2); strings(t, 3.4, DM, .09); taiko(t + 1.2, .7); taiko(t + 1.6, .9);
+  }
+
+  /* himne a la primera pantalla */
+  const song = $('#song'), soundBtn = $('#sound');
+  let songOn = false;
+  const songPlay = () => { song.volume = 1; song.muted = muted; const p = song.play(); if (p && p.then) p.then(() => { songOn = true; soundBtn.querySelector('#soundTxt').textContent = 'Sona l\'himne de La Penya'; setTimeout(() => soundBtn.classList.add('off'), 2200); }).catch(() => {}); else songOn = true; };
+  const songFade = () => { const step = () => { if (song.volume > .06) { song.volume = Math.max(0, song.volume - .06); setTimeout(step, 70); } else { song.pause(); } }; step(); };
+  songPlay(); // per si el navegador deixa reproduir sense tocar
+  soundBtn.onclick = (e) => { e.stopPropagation(); audio(); songPlay(); };
+  $('#s0').addEventListener('pointerdown', () => { if (!songOn && scenes[0].classList.contains('on')) { audio(); songPlay(); } });
+  $('#mute').onclick = () => { muted = !muted; $('#mute').textContent = muted ? '🔇' : '🔊'; if (master) master.gain.value = muted ? 0 : 1; song.muted = muted; epicFile.muted = muted; };
 
   /* ---------- 0 → 1: encendre els focus ---------- */
   $('#switch').onclick = () => {
-    audio(); if (ac && ac.state === 'suspended') ac.resume();
+    audio(); songFade(); soundBtn.classList.add('off');
     clunk(); vib([30, 60, 30]);
     document.body.classList.add('lit');
-    setTimeout(() => { $('#flash').classList.add('go'); crowd(.35, 5); }, 550);
-    setTimeout(() => show(1), 750);
+    setTimeout(() => { flash(); shake(); crowd(.35, 5); }, 550);
+    setTimeout(() => { show(1); runIntro(); }, 750);
   };
 
-  /* ---------- 1 → 2 ---------- */
-  $('#toPenalty').onclick = () => { whistle(1); show(2); };
+  /* ---------- 1: intro èpica ---------- */
+  const SQUAD = [['21', 'Ferran', 'Trillas', '21-ferran-trillas'], ['14', 'Rubén', 'Gaon', '14-ruben-gaon'], ['19', 'Erik', 'Toldrà', '19-erik-toldra'], ['80', 'Edgar', 'Toldrà', '80-edgar-toldra'], ['10', 'Christian', 'Toldrà', '10-christian-toldra']];
+  const WORDS = [['FUTBOL', ''], ['BOCATES', 'w'], ['CUBATES', 'o']];
+  const s1 = $('#s1'), intro = $('#intro');
+  let timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const letters = (t, d0) => [...t].map((c, i) => '<span style="animation-delay:' + (d0 + i * .04).toFixed(2) + 's">' + (c === ' ' ? '&nbsp;' : c) + '</span>').join('');
+  intro.innerHTML = '<div class="st l"></div><div class="st r"></div><div class="beam"></div><div class="beam b2"></div><div class="sjp cond"><small>La Penya FBC presenta</small><b>SAINT JAMES PARK</b></div>' +
+    SQUAD.map((p, k) => '<div class="pc ' + (k % 2 ? 'r alt' : 'l') + '"><div class="bg"></div><div class="num">' + p[0] + '</div><img src="../img/jugadors/' + p[3] + '/cos.webp" alt=""><div class="sw"></div><div class="nm"><small>' + p[1] + '</small><b>' + letters(p[2], .12) + '</b></div></div>').join('') +
+    WORDS.map((w) => '<div class="wd ' + w[1] + '">' + w[0] + '</div>').join('');
+  const finish = () => { timers.forEach(clearTimeout); timers = []; intro.querySelectorAll('.act').forEach((e) => e.classList.remove('act')); intro.className = ''; s1.classList.remove('intro'); s1.classList.add('final'); flash(); shake(); vib([80, 40, 160]); epicBoom(); crowd(.5, 4); };
+  function runIntro() {
+    s1.classList.remove('final'); s1.classList.add('intro'); intro.className = 'p1'; epicStart();
+    [0, 450, 900, 1350].forEach((d) => at(d, () => vib(20)));
+    const cards = intro.querySelectorAll('.pc'), words = intro.querySelectorAll('.wd');
+    cards.forEach((c, k) => at(1600 + k * 900, () => { intro.className = ''; cards.forEach((x) => x.classList.remove('act')); c.classList.add('act'); shake(); vib(30); }));
+    words.forEach((w, k) => at(6100 + k * 400, () => { cards.forEach((x) => x.classList.remove('act')); words.forEach((x) => x.classList.remove('act')); w.classList.add('act'); vib(15); }));
+    at(7300, finish);
+  }
+  $('#skip').onclick = () => { if (epicBus && !useFile) epicBus.gain.setTargetAtTime(0, ac.currentTime, .05); epicBus = null; finish(); };
 
-  /* ---------- 2: el penal ---------- */
+  /* ---------- 1 → 2 ---------- */
+  $('#toPenalty').onclick = () => { whistle(1); if (useFile) songFadeEl(epicFile); wipeTo(2); };
+  const songFadeEl = (el) => { const step = () => { if (el.volume > .06) { el.volume = Math.max(0, el.volume - .06); setTimeout(step, 70); } else el.pause(); }; step(); };
+
+  /* ---------- 2: el penal (3 gols) ---------- */
+  const POSES = [{"id":"a1","z":0,"w":438,"h":383,"f":1.0},{"id":"a2","z":0,"w":324,"h":423,"f":1.0},{"id":"a3","z":1,"w":228,"h":444,"f":1.0},{"id":"b6","z":1,"w":278,"h":259,"f":1.25},{"id":"a0","z":2,"w":534,"h":379,"f":1.0},{"id":"a7","z":2,"w":232,"h":443,"f":1.0},{"id":"b11","z":2,"w":292,"h":259,"f":1.45},{"id":"b2","z":3,"w":337,"h":176,"f":1.25},{"id":"b10","z":3,"w":183,"h":301,"f":1.45},{"id":"b3","z":4,"w":231,"h":240,"f":1.25},{"id":"a4","z":4,"w":365,"h":390,"f":1.0},{"id":"b14","z":4,"w":104,"h":275,"f":1.45},{"id":"b5","z":4,"w":175,"h":226,"f":1.25},{"id":"b8","z":4,"w":258,"h":201,"f":1.25},{"id":"b9","z":5,"w":330,"h":228,"f":1.25},{"id":"a6","z":5,"w":510,"h":356,"f":1.0},{"id":"b15","z":5,"w":308,"h":209,"f":1.45},{"id":"b13","z":5,"w":287,"h":308,"f":1.45},{"id":"b0","z":5,"w":387,"h":368,"f":1.25}];
+  POSES.forEach((p) => { const im = new Image(); im.src = 'porter/' + p.id + '.webp'; });
+  const used = new Set();
+  const freeIn = (z) => POSES.filter((p) => p.z === z && !used.has(p.id));
+  const pick = (z) => { const l = freeIn(z); return l[Math.floor(Math.random() * l.length)]; };
+
   const gw = $('#gw'), ball = $('#ball'), keeper = $('#keeper'), banner = $('#banner'), triesEl = $('#tries');
-  let shots = 0, busy = false;
-  const zonePos = (z) => { const r = gw.getBoundingClientRect(), st = $('#stage').getBoundingClientRect(); const col = z % 3, row = Math.floor(z / 3);
+  const IDLE = keeper.getAttribute('src');
+  let goals = 0, saves = 0, shots = 0, busy = false;
+  const zonePos = (z) => { const r = gw.getBoundingClientRect(), st = stage.getBoundingClientRect(); const col = z % 3, row = Math.floor(z / 3);
     return { x: r.left - st.left + r.width * (col * .333 + .1665), y: r.top - st.top + r.height * (row * .5 + .25) }; };
-  const keeperTo = (z) => { const col = z % 3; const dx = col === 0 ? -105 : col === 2 ? 5 : -50; const dy = Math.floor(z / 3) === 0 ? -14 : 6; const rot = col === 0 ? -28 : col === 2 ? 28 : 0;
-    keeper.classList.remove('idle'); keeper.style.transform = 'translateX(' + dx + '%) translateY(' + dy + '%) rotate(' + rot + 'deg)'; };
+  const keeperDive = (pose) => {
+    const W = gw.clientWidth, H = gw.clientHeight, col = pose.z % 3, row = Math.floor(pose.z / 3);
+    const hp = pose.h * pose.f / 440 * H * 1.05, wp = hp * pose.w / pose.h;
+    const left = col === 0 ? -.08 * W : col === 2 ? W * 1.08 - wp : W / 2 - wp / 2;
+    const top = row === 0 ? -.12 * H : H * 1.05 - hp;
+    // punt de partida: on era el porter dret (centre, a baix)
+    const fromX = (W / 2 - wp / 2) - left, fromY = (H * 1.02 - hp) - top;
+    keeper.classList.remove('idle'); keeper.classList.add('dive');
+    keeper.style.transition = 'none';
+    keeper.src = 'porter/' + pose.id + '.webp';
+    Object.assign(keeper.style, { left: left + 'px', top: top + 'px', height: hp + 'px', width: wp + 'px', transform: 'translate(' + fromX + 'px,' + fromY + 'px) scale(.85)' });
+    void keeper.offsetWidth; keeper.style.transition = ''; keeper.style.transform = 'none';
+  };
+  const keeperIdle = () => { keeper.classList.remove('dive'); keeper.removeAttribute('style'); keeper.src = IDLE; keeper.classList.add('idle'); };
   const say = (txt, save) => { banner.textContent = txt; banner.className = 'cond' + (save ? ' save' : ''); void banner.offsetWidth; banner.classList.add('show'); };
-  const resetBall = () => { ball.style.transition = 'none'; ball.style.transform = ''; ball.style.width = ball.style.height = '62px'; ball.classList.remove('fly'); void ball.offsetWidth; ball.style.transition = ''; keeper.style.transform = ''; keeper.classList.add('idle'); gw.classList.remove('locked'); busy = false; };
+  const resetBall = () => { ball.style.transition = 'none'; ball.style.transform = ''; ball.style.width = ball.style.height = '62px'; ball.classList.remove('fly'); void ball.offsetWidth; ball.style.transition = ''; keeperIdle(); gw.classList.remove('locked'); busy = false; };
+  const SAVE_TXT = ['El Maikel l\'ha llegit! Torna-hi', 'Quina mà! Canvia de racó', 'El mur de Saint James Park… insisteix!'];
+  const GOAL_TXT = ['Primer gol! En falten 2', 'Segon gol! Un més i el vestidor és teu', ''];
   const shoot = (z) => {
-    if (busy) return; busy = true; gw.classList.add('locked'); shots++;
+    if (busy || goals >= 3) return; busy = true; gw.classList.add('locked'); shots++;
     thump(); vib(25);
-    // el Maikel endevina el primer xut si va al mig o a baix; a partir del segon, gol segur (som generosos)
-    const save = shots === 1 && (z % 3 === 1 || z >= 3);
-    const kz = save ? z : (z % 3 === 0 ? 2 : 0) + (Math.random() < .5 ? 0 : 3);
-    const p = zonePos(z), st = $('#stage').getBoundingClientRect(), b = ball.getBoundingClientRect();
+    // el porter tria un racó a l'atzar; si coincideix amb el xut, para. Mai repeteix postura.
+    let kz;
+    const others = [0, 1, 2, 3, 4, 5].filter((k) => k !== z && freeIn(k).length);
+    if (!others.length && !freeIn(z).length) { used.clear(); }
+    const guessP = saves >= 2 ? 0 : .34;
+    if (freeIn(z).length && (Math.random() < guessP || !others.length)) kz = z;
+    else { const o = [0, 1, 2, 3, 4, 5].filter((k) => k !== z && freeIn(k).length); kz = o[Math.floor(Math.random() * o.length)]; }
+    const pose = pick(kz); used.add(pose.id);
+    const save = kz === z;
+    const p = zonePos(z), st = stage.getBoundingClientRect(), b = ball.getBoundingClientRect();
     const bx = b.left - st.left + b.width / 2, by = b.top - st.top + b.height / 2;
     ball.classList.add('fly');
     ball.style.transform = 'translate(' + (p.x - bx) + 'px,' + (p.y - by) + 'px)';
     ball.style.width = ball.style.height = '30px';
-    setTimeout(() => keeperTo(kz), 70);
+    setTimeout(() => keeperDive(pose), 60);
     setTimeout(() => {
       if (save) {
-        clunk(); crowd(.18, 1.6); vib([60, 40, 60]);
+        saves++; $('#sv').textContent = '✋ ' + saves;
+        clunk(); crowd(.18, 1.6); vib([60, 40, 60]); shake();
         say('PARADÓN!', true);
-        triesEl.textContent = 'El Maikel l\'ha endevinat! Torna-hi, que ara el tens';
-        ball.style.transform += ' translateY(60px)';
+        triesEl.textContent = SAVE_TXT[(saves - 1) % SAVE_TXT.length];
+        ball.style.transform += ' translateY(70px) translateX(' + (z % 3 === 0 ? -40 : 40) + 'px)';
         setTimeout(resetBall, 1700);
       } else {
+        const g = $('#g' + goals); g.classList.add('ok'); g.textContent = '⚽'; goals++;
         $('#goal').classList.add('shake'); setTimeout(() => $('#goal').classList.remove('shake'), 650);
-        crowd(.6, 3.5); whistle(3); vib([100, 50, 200]);
-        say('GOOOL!');
-        confetti();
-        triesEl.textContent = 'Amunt La Penya!';
-        setTimeout(() => show(3), 2300);
+        crowd(goals === 3 ? .7 : .45, goals === 3 ? 4 : 2.2); vib([100, 50, 200]);
+        if (goals === 3) {
+          whistle(3); say('GOOOL!'); confetti(); confetti(); shake();
+          triesEl.textContent = 'Hat-trick! Amunt La Penya!';
+          setTimeout(() => wipeTo(3), 2300);
+        } else {
+          whistle(1); say(goals === 1 ? 'GOL!' : 'GOLAÇO!'); confetti();
+          triesEl.textContent = GOAL_TXT[goals - 1];
+          setTimeout(resetBall, 1800);
+        }
       }
     }, 560);
   };
   document.querySelectorAll('.zone').forEach((zb) => zb.addEventListener('click', () => shoot(+zb.dataset.z)));
-  // xut lliscant la pilota
   let sx = 0, sy = 0, drag = false;
   ball.addEventListener('pointerdown', (e) => { if (busy) return; drag = true; sx = e.clientX; sy = e.clientY; ball.setPointerCapture(e.pointerId); });
   ball.addEventListener('pointerup', (e) => { if (!drag) return; drag = false; const dx = e.clientX - sx, dy = e.clientY - sy; if (dy > -30) return;
@@ -312,15 +488,15 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
 
   /* ---------- confeti groc i blau ---------- */
   const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], raf = 0;
-  const fit = () => { const r = $('#stage').getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
+  const fit = () => { const r = stage.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
   addEventListener('resize', fit); fit();
   function confetti() {
-    const r = $('#stage').getBoundingClientRect(); const C = ['#F5C400', '#FFE27A', '#123070', '#ffffff', '#1B3C8C'];
-    for (let i = 0; i < 180; i++) parts.push({ x: r.width / 2, y: r.height * .4, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 4 + Math.random() * 6, c: C[i % C.length], a: Math.random() * 6, va: (Math.random() - .5) * .4, life: 140 + Math.random() * 60 });
+    const r = stage.getBoundingClientRect(); const C = ['#F5C400', '#FFE27A', '#123070', '#ffffff', '#1B3C8C'];
+    for (let i = 0; i < 160; i++) parts.push({ x: r.width / 2, y: r.height * .4, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 4 + Math.random() * 6, c: C[i % C.length], a: Math.random() * 6, va: (Math.random() - .5) * .4, life: 140 + Math.random() * 60 });
     if (!raf) loop();
   }
   function loop() {
-    const r = $('#stage').getBoundingClientRect(); cx.clearRect(0, 0, r.width, r.height);
+    const r = stage.getBoundingClientRect(); cx.clearRect(0, 0, r.width, r.height);
     parts = parts.filter((p) => p.life-- > 0 && p.y < r.height + 20);
     parts.forEach((p) => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
     raf = parts.length ? requestAnimationFrame(loop) : 0;
