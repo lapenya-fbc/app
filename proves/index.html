@@ -92,8 +92,8 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <div class="lp-fade" style="display:flex;flex-direction:column;gap:14px">
 <section style="background:#0E2A6B;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:#F5C400;letter-spacing:1px">PROPER PARTIT · J10</span>
-<span style="font-size:11px;color:#9FB3E0">Local · Sant Jaume dels Domenys</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:#F5C400;letter-spacing:1px">PROPER PARTIT · {{live.nJ}}</span>
+<span style="font-size:11px;color:#9FB3E0">{{live.nLv}}</span>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
 <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:90px">
@@ -101,12 +101,12 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <span style="font-size:12px;font-weight:600">La Penya</span>
 </div>
 <div style="display:flex;flex-direction:column;align-items:center">
-<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1">21:30</span>
-<span style="font-size:12px;color:#9FB3E0">dc. 3 de desembre</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1">{{live.nHora}}</span>
+<span style="font-size:12px;color:#9FB3E0">{{live.nDia}}</span>
 </div>
 <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:90px">
-<div style="width:52px;height:52px;border-radius:50%;background:#16357F;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;color:#9FB3E0">SC</div>
-<span style="font-size:12px;font-weight:600;text-align:center">At Santa Cruz Calafell</span>
+<div style="width:52px;height:52px;border-radius:50%;background:#16357F;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;color:#9FB3E0">{{live.nIni}}</div>
+<span style="font-size:12px;font-weight:600;text-align:center">{{live.nRival}}</span>
 </div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px">
@@ -119,7 +119,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <div style="border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px;background:linear-gradient(100deg,#0E2A6B 30%,#1E3F8F 50%,#0E2A6B 70%);background-size:600px 100%;animation:flipIn .7s cubic-bezier(.2,.8,.2,1) both, shine 2.5s 0.7s linear infinite;{{up.border}}">
 <span style="width:64px;height:64px;border-radius:50%;flex:none;overflow:hidden;background:#16357F;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-size:20px;font-weight:800;color:#F5C400;border:2px solid {{up.tierColor}}"><template data-sc="if" value="{{up.hasFace}}" hint-placeholder-val="{{ false }}"><img src="{{up.face}}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top"></template><template data-sc="if" value="{{up.noFace}}" hint-placeholder-val="{{ true }}">{{up.ini}}</template></span>
 <div style="display:flex;flex-direction:column;gap:2px;flex:1">
-<span style="font-size:10px;font-weight:800;letter-spacing:1px;{{up.tierTxt}}">PUJA DE CATEGORIA · J09</span>
+<span style="font-size:10px;font-weight:800;letter-spacing:1px;{{up.tierTxt}}">PUJA DE CATEGORIA · {{live.lJ}}</span>
 <button class="lp-name" onClick="{{up.open}}" style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;line-height:1;text-align:left">{{up.nom}}</button>
 <span style="font-size:12px;color:#C9D6F2">{{up.from}} → <b style="color:#FFFFFF">{{up.to}}</b></span>
 </div>
@@ -130,7 +130,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <div style="border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px;background:linear-gradient(100deg,#0E2A6B 30%,#1E3F8F 50%,#0E2A6B 70%);background-size:600px 100%;animation:flipIn .7s cubic-bezier(.2,.8,.2,1) both, shine 2.5s 0.7s linear infinite;{{up.border}}">
 <span style="width:64px;height:64px;border-radius:50%;flex:none;overflow:hidden;background:#16357F;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-size:20px;font-weight:800;color:#F5C400;border:2px solid {{up.tierColor}}"><template data-sc="if" value="{{up.hasFace}}" hint-placeholder-val="{{ false }}"><img src="{{up.face}}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top"></template><template data-sc="if" value="{{up.noFace}}" hint-placeholder-val="{{ true }}">{{up.ini}}</template></span>
 <div style="display:flex;flex-direction:column;gap:2px;flex:1">
-<span style="font-size:10px;font-weight:800;letter-spacing:1px;{{up.tierTxt}}">PUJA DE CATEGORIA · J09</span>
+<span style="font-size:10px;font-weight:800;letter-spacing:1px;{{up.tierTxt}}">PUJA DE CATEGORIA · {{live.lJ}}</span>
 <button class="lp-name" onClick="{{up.open}}" style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;line-height:1;text-align:left">{{up.nom}}</button>
 <span style="font-size:12px;color:#C9D6F2">{{up.from}} → <b style="color:#FFFFFF">{{up.to}}</b></span>
 </div>
@@ -139,14 +139,14 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 </template>
 <section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <div style="background:#0B1E4A;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px">
-<span style="font-size:11px;color:#9FB3E0;font-weight:600">ÚLTIM RESULTAT · J09</span>
-<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;line-height:1">4 – 2</span>
-<span style="font-size:12px">a casa d'Els Mítics CF</span>
-<span style="align-self:flex-start;font-size:11px;font-weight:700;color:#061230;background:#F87171;border-radius:5px;padding:2px 7px">DERROTA</span>
+<span style="font-size:11px;color:#9FB3E0;font-weight:600">ÚLTIM RESULTAT · {{live.lJ}}</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;line-height:1">{{live.lScore}}</span>
+<span style="font-size:12px">{{live.lTxt}}</span>
+<span style="align-self:flex-start;font-size:11px;font-weight:700;color:#061230;border-radius:5px;padding:2px 7px;{{live.lStyle}}">{{live.lRes}}</span>
 </div>
 <div style="background:#0B1E4A;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px">
 <span style="font-size:11px;color:#9FB3E0;font-weight:600">EL MEU MÀNAGER</span>
-<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;line-height:1;color:#F5C400">0 pts</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;line-height:1;color:#F5C400">{{live.myPts}} pts</span>
 <span style="font-size:12px">La competició comença a la J10</span>
 <span style="align-self:flex-start;font-size:11px;font-weight:700;color:#061230;background:#F5C400;border-radius:5px;padding:2px 7px">FES LA TEVA JORNADA</span>
 </div>
@@ -172,7 +172,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 </section>
 
 <section style="background:#0B1E4A;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
-<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px">ELS MILLORS DE LA J09</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px">ELS MILLORS DE LA {{live.lJ}}</span>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
 <template data-sc="for" list="{{topJ}}" as="t" hint-placeholder-count="3">
 <button class="lp-btn" onClick="{{t.open}}" style="border:none;cursor:pointer;background:#F5C400;color:#061230;border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Inter,sans-serif">
@@ -187,13 +187,13 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <section style="background:#0B1E4A;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
 <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px">LA TEMPORADA</span>
 <div style="display:flex;height:10px;border-radius:5px;overflow:hidden">
-<div style="width:33%;background:#4ADE80"></div><div style="width:22%;background:#9FB3E0"></div><div style="width:45%;background:#F87171"></div>
+<div style="width:{{live.wW}};background:#4ADE80"></div><div style="width:{{live.wD}};background:#9FB3E0"></div><div style="width:{{live.wL}};background:#F87171"></div>
 </div>
-<div style="display:flex;justify-content:space-between;font-size:12px;color:#C9D6F2"><span>3 victòries</span><span>2 empats</span><span>4 derrotes</span></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#C9D6F2"><span>{{live.w}} victòries</span><span>{{live.d}} empats</span><span>{{live.l}} derrotes</span></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center">
-<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px">33</span><span style="font-size:11px;color:#9FB3E0">gols a favor</span></div>
-<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px">35</span><span style="font-size:11px;color:#9FB3E0">gols en contra</span></div>
-<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;color:#F5C400">76</span><span style="font-size:11px;color:#9FB3E0">sopars</span></div>
+<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px">{{live.gf}}</span><span style="font-size:11px;color:#9FB3E0">gols a favor</span></div>
+<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px">{{live.gc}}</span><span style="font-size:11px;color:#9FB3E0">gols en contra</span></div>
+<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;color:#F5C400">{{live.sop}}</span><span style="font-size:11px;color:#9FB3E0">sopars</span></div>
 </div>
 </section>
 
@@ -244,7 +244,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <span style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;width:62px">
 <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;color:#F5C400;line-height:1">{{p.pts}}</span>
 <span style="display:block;width:100%;height:4px;background:#16357F;border-radius:2px"><span style="display:block;height:4px;background:#F5C400;border-radius:2px;width:{{p.bar}}"></span></span>
-<span style="font-size:10px;font-weight:700;{{p.trendStyle}}">+{{p.j}} J09</span>
+<span style="font-size:10px;font-weight:700;{{p.trendStyle}}">+{{p.j}} {{live.lJ}}</span>
 </span>
 </button>
 </template>
@@ -421,8 +421,8 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <template data-sc="if" value="{{showJornada}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;line-height:1">LA MEVA JORNADA · J10</span><span style="font-size:11px;color:#9FB3E0">Es tanca dc. 3/12 a les 20:30 (1 h abans)</span></div>
-<span style="font-size:11px;font-weight:700;color:#061230;background:#4ADE80;border-radius:5px;padding:2px 7px">J10 OBERTA</span>
+<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;line-height:1">LA MEVA JORNADA · {{live.nJ}}</span><span style="font-size:11px;color:#9FB3E0">{{live.closeTxt}}</span></div>
+<span style="font-size:11px;font-weight:700;color:#061230;border-radius:5px;padding:2px 7px;{{live.openStyle}}">{{live.openTxt}}</span>
 </div>
 <section style="border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;background:#F5C400;color:#061230">
 <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;font-weight:800;letter-spacing:1px">REPTE DE LA SETMANA · OPCIONAL</span><span style="font-size:11px;font-weight:800;background:#061230;color:#F5C400;border-radius:5px;padding:2px 7px">+2 PTS</span></div>
@@ -443,7 +443,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 </div>
 <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:#9FB3E0">–</span>
 <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px">
-<span style="font-size:12px;font-weight:700">At Santa Cruz</span>
+<span style="font-size:12px;font-weight:700;text-align:center">{{live.nCurt}}</span>
 <div style="display:flex;align-items:center;gap:6px">
 <button class="lp-btn" onClick="{{aMinus}}" aria-label="Un gol menys per al rival" style="width:44px;height:44px;border-radius:10px;border:none;background:#061230;color:#FFFFFF;font-size:20px;cursor:pointer">−</button>
 <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;width:28px;text-align:center">{{ga}}</span>
@@ -494,7 +494,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <section style="background:#0E2A6B;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
 <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.5px">3 · QUI MARCARÀ?</span>
 <label for="lp-gol" style="font-size:12px;color:#C9D6F2">Tria un golejador: +3 si marca</label>
-<select id="lp-gol" onChange="{{pickGol}}" style="height:48px;border-radius:10px;border:1px solid #F5C400;background:#061230;color:#FFFFFF;font-family:Inter,sans-serif;font-size:14px;font-weight:600;padding:0 12px">
+<select id="lp-gol" onChange="{{pickGol}}" value="{{gol}}" style="height:48px;border-radius:10px;border:1px solid #F5C400;background:#061230;color:#FFFFFF;font-family:Inter,sans-serif;font-size:14px;font-weight:600;padding:0 12px">
 <option value="">— Tria un jugador —</option>
 <template data-sc="for" list="{{golOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.nom}}">{{o.label}}</option></template>
 </select>
@@ -536,8 +536,8 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <button class="lp-btn" onClick="{{cvSopars}}" style="{{cvB}}">SOPARS</button>
 </div>
 <section style="background:#F5C400;color:#061230;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column">
-<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px">J10 · VS AT SANTA CRUZ CALAFELL</span>
-<span style="font-size:12px;font-weight:600">dc. 3/12 · 21:30 · Local · Sant Jaume dels Domenys</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px">{{live.cTitle}}</span>
+<span style="font-size:12px;font-weight:600">{{live.cSub}}</span>
 </section>
 <template data-sc="if" value="{{showConvoca}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:12px">
@@ -570,11 +570,11 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <div style="display:flex;flex-direction:column;gap:12px">
 <section style="background:#0B1E4A;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
 <label for="lp-jor" style="font-size:12px;font-weight:700;color:#F5C400">JORNADA</label>
-<select id="lp-jor" onChange="{{pickJor}}" style="height:48px;border-radius:10px;border:1px solid #2A4A99;background:#061230;color:#FFFFFF;font-family:Inter,sans-serif;font-size:14px;font-weight:600;padding:0 12px">
+<select id="lp-jor" onChange="{{pickJor}}" value="{{jorVal}}" style="height:48px;border-radius:10px;border:1px solid #2A4A99;background:#061230;color:#FFFFFF;font-family:Inter,sans-serif;font-size:14px;font-weight:600;padding:0 12px">
 <template data-sc="for" list="{{jorOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></template>
 </select>
 <label for="lp-boc" style="font-size:12px;font-weight:700;color:#F5C400">EL TEU BOCATA</label>
-<select id="lp-boc" onChange="{{pickBoc}}" style="height:48px;border-radius:10px;border:1px solid #F5C400;background:#061230;color:#FFFFFF;font-family:Inter,sans-serif;font-size:14px;font-weight:600;padding:0 12px">
+<select id="lp-boc" onChange="{{pickBoc}}" value="{{bocVal}}" style="height:48px;border-radius:10px;border:1px solid #F5C400;background:#061230;color:#FFFFFF;font-family:Inter,sans-serif;font-size:14px;font-weight:600;padding:0 12px">
 <option value="">— Sense triar —</option>
 <template data-sc="for" list="{{bocOpts}}" as="o" hint-placeholder-count="4"><option value="{{o}}">{{o}}</option></template>
 </select>
@@ -590,7 +590,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 </section>
 <section style="background:#0E2A6B;border:1px dashed #F5C400;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5C400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-<div style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:14px">Sopar La Penya</span><span style="font-size:12px;color:#9FB3E0">dj. 11/12 · 20:30 · Petit Duval</span></div>
+<div style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:14px">{{live.sTitle}}</span><span style="font-size:12px;color:#9FB3E0">{{live.sSub}}</span></div>
 </section>
 <section style="background:#0B1E4A;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
 <span style="font-size:12px;font-weight:700">REIS DELS SOPARS</span>
@@ -644,7 +644,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 </template>
 </section>
 <section style="background:#0E2A6B;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px">VOTA L'MVP · J09</span><span style="font-size:11px;color:#9FB3E0">vs Els Mítics CF</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px">VOTA L'MVP · {{live.lJ}}</span><span style="font-size:11px;color:#9FB3E0">{{live.lVs}}</span></div>
 <template data-sc="for" list="{{mvp}}" as="v" hint-placeholder-count="3">
 <button class="lp-btn" onClick="{{v.pick}}" style="min-height:48px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 12px;font-family:Inter,sans-serif;text-align:left;{{v.style}}">
 <span style="width:32px;height:32px;border-radius:50%;flex:none;overflow:hidden;background:#16357F;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-size:11px;font-weight:800;color:#F5C400;border:1.5px solid #F5C400"><template data-sc="if" value="{{v.hasFace}}" hint-placeholder-val="{{ false }}"><img src="{{v.face}}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top"></template><template data-sc="if" value="{{v.noFace}}" hint-placeholder-val="{{ true }}">{{v.ini}}</template></span><span style="flex:1;font-size:14px;font-weight:700">{{v.nom}}</span>
@@ -743,6 +743,20 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 
 <template data-sc="if" value="{{isPerfil}}" hint-placeholder-val="{{ false }}">
 <div class="lp-fade" style="display:flex;flex-direction:column;gap:12px">
+<section style="background:#F5C400;color:#061230;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;line-height:1">QUI ETS?</span>
+<span style="font-size:13px;font-weight:600">{{who.msg}}</span>
+<label for="lp-qui" style="font-size:11px;font-weight:800;letter-spacing:1px">SÓC JUGADOR DE LA PENYA</label>
+<select id="lp-qui" onChange="{{who.pick}}" value="{{who.sel}}" style="height:48px;border-radius:10px;border:2px solid #061230;background:#FFFFFF;color:#061230;font-family:Inter,sans-serif;font-size:15px;font-weight:700;padding:0 12px">
+<option value="">— Tria el teu nom —</option>
+<template data-sc="for" list="{{who.opts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></template>
+</select>
+<label for="lp-seg" style="font-size:11px;font-weight:800;letter-spacing:1px">O BÉ SÓC SEGUIDOR / AMIC</label>
+<div style="display:flex;gap:8px">
+<input id="lp-seg" onInput="{{who.typeSeg}}" value="{{who.seg}}" placeholder="El teu nom" style="flex:1;min-width:0;height:46px;border-radius:10px;border:2px solid #061230;background:#FFFFFF;color:#061230;font-family:Inter,sans-serif;font-size:15px;padding:0 12px">
+<button class="lp-btn" onClick="{{who.addSeg}}" style="height:46px;padding:0 14px;border:none;border-radius:10px;background:#061230;color:#F5C400;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;cursor:pointer">ENTRAR</button>
+</div>
+</section>
 <section style="background:#0E2A6B;border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px">
 <div style="width:56px;height:56px;border-radius:50%;background:#F5C400;color:#061230;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px">[EQ]</div>
 <div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:16px">[Nom del teu equip]</span>
@@ -758,6 +772,10 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 </template>
 
 </main>
+
+<template data-sc="if" value="{{toast.on}}" hint-placeholder-val="{{ false }}">
+<div role="status" class="lp-fade" style="position:absolute;left:16px;right:16px;bottom:86px;z-index:60;border-radius:12px;padding:12px 14px;font-family:Inter,sans-serif;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);{{toast.style}}">{{toast.txt}}</div>
+</template>
 
 <template data-sc="if" value="{{pickerOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:40;background:rgba(2,8,20,.78);display:flex;flex-direction:column;justify-content:flex-end">
@@ -804,16 +822,83 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 
 class Component extends DCLogic {
   static shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
-  componentDidMount() { this._lq(); }
+  componentDidMount() { this._lq(); this._api(); }
+  _api() { try { fetch(Component.API, { cache: 'no-store' }).then((r) => r.json()).then((d) => { if (d && d.ok) { const first = !this.state.api; this.setState({ api: d }); if (first) this._carregaMeu(d); } }).catch(() => {}); } catch (e) {} }
+  _post(accio, args, okTxt) {
+    this.setState({ busy: accio, toast: { txt: 'Guardant…', kind: 'info' } });
+    return fetch(Component.API, { method: 'POST', body: JSON.stringify({ accio, args }) }).then((r) => r.json()).then((r) => {
+      if (!r || r.ok === false) throw new Error((r && r.error) || 'No s\'ha pogut guardar');
+      this.setState({ busy: null, toast: okTxt ? { txt: okTxt, kind: 'ok' } : null }); this._api(); this._amagaToast(); return r;
+    }).catch((e) => { this.setState({ busy: null, toast: { txt: '⚠ ' + (e.message || e), kind: 'err' } }); this._amagaToast(4500); return null; });
+  }
+  _amagaToast(ms) { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), ms || 2200); }
+  _carregaMeu(d) {
+    const me = this.state.me; if (!d || !me) return; const A = Component.adapt(d); if (!A.next) return;
+    const al = ((d.joc && d.joc.alineacions) || []).filter((x) => x.usuariId === me.id && x.jornadaId === A.next.id).pop();
+    const upd = {};
+    if (al) { try { const o = JSON.parse(al.alineacio); const lu = { DC: null, MC1: null, MC2: null, MC3: null, DF1: null, DF2: null }; Object.keys(lu).forEach((k) => { if (o[k]) lu[k] = A.idName[o[k]] || null; }); upd.lu = lu; upd.cap = o.capita || null; upd.luSaved = true; } catch (e) {} }
+    const pr = ((d.joc && d.joc.pronostics) || []).filter((x) => x.usuariId === me.id && x.jornadaId === A.next.id).pop();
+    if (pr) { upd.gh = Number(pr.golsPenya) || 0; upd.ga = Number(pr.golsRival) || 0; upd.gol = A.idName[pr.golejadorId] || ''; upd.prSaved = true; }
+    this.setState(upd);
+  }
+  static get API() { return 'https://script.google.com/macros/s/AKfycbyRW4zaKEv_hSu4ytH035Ytw5n_Mip2Aq4I52T2i1nkOPeFmieHxUC5TY86lPAGPevYSA/exec'; }
+  static adapt(d) {
+    const NM = { 1: 'Maikel', 2: 'Marc Jané', 3: 'Oriol Simón', 5: 'Arnau Ivern', 6: 'Ivan Lobato', 7: 'Carles Ràfols', 8: 'Marc Godall', 9: 'Pep Centaño', 10: 'Chris Toldrà', 11: 'Eric Bartra', 14: 'Ruben Gaón', 18: 'Carles Corne', 19: 'Erik Toldrà', 20: 'Raul Sanchez', 21: 'Ferran Trillas', 23: 'Edgar Carrizo', 80: 'Edgar Toldrà', 89: 'Adrián' };
+    const tc = (x) => String(x || '').toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+    const jug = (d.jugadors || []).filter((j) => j.actiu !== false);
+    const idName = {}, nameId = {};
+    jug.forEach((j) => { const n = NM[Number(j.dorsal)] || tc(j.nom); idName[j.id] = n; nameId[n] = j.id; });
+    ((d.joc && d.joc.usuaris) || []).forEach((u) => { if (!idName[u.id]) idName[u.id] = u.nom; });
+    const raw = (d.classificacio || []).filter((c) => idName[c.id]).map((c) => [idName[c.id], c.posicio, Number(c.dorsal) || 0, c.punts, c.puntsJornada || 0, c.gols, c.assistencies, c.pctTitular, c.pj, c.sopars, c.tendencia > 0 ? 'up' : c.tendencia < 0 ? 'down' : '']);
+    const temp = ((d.jornades || []).slice(-1)[0] || {}).temporada;
+    const jr = (d.jornades || []).filter((j) => j.temporada === temp).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    const num = (j) => { const m = String(j.resultat || '').match(/(\d+)\s*[-–:]\s*(\d+)/); if (!m) return null; return j.localVisitant === 'V' ? [+m[2], +m[1]] : [+m[1], +m[2]]; };
+    const dO = (x) => { const a = String(x || '').split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+    const DOW = ['dg.', 'dl.', 'dt.', 'dc.', 'dj.', 'dv.', 'ds.'], MES = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
+    const dd = (x) => { const o = dO(x); return ('0' + o.getDate()).slice(-2) + '/' + ('0' + (o.getMonth() + 1)).slice(-2); };
+    const avui = new Date(); avui.setHours(0, 0, 0, 0);
+    const isE = (j) => j.localVisitant === 'E';
+    const played = jr.filter((j) => !isE(j) && num(j));
+    const upcoming = jr.filter((j) => !num(j) && j.data && dO(j.data) >= avui);
+    const next = upcoming.find((j) => !isE(j)) || null;
+    const last = played[played.length - 1] || null;
+    const lbl = (j) => (/^J\d+/i.test(j.jornada) ? String(j.jornada).toUpperCase() : (/amist/i.test(j.jornada) ? 'AM' : String(j.jornada)));
+    const M = jr.filter((j) => !isE(j)).map((j) => { const g = num(j); const am = lbl(j) === 'AM';
+      return [lbl(j), j.rival + (am ? ' (amistós)' : ''), dd(j.data) + (g ? '' : ' · ' + (j.hora || '')), j.localVisitant === 'V' ? 'Visitant' : 'Local', g ? j.resultat : (next && j.id === next.id ? 'PROPER' : '–'), g ? (g[0] > g[1] ? 'W' : g[0] < g[1] ? 'L' : 'D') : 'N']; });
+    let w = 0, dr = 0, l = 0, gf = 0, gc = 0; played.forEach((j) => { if (/amist/i.test(j.jornada)) return; const g = num(j); gf += g[0]; gc += g[1]; if (g[0] > g[1]) w++; else if (g[0] < g[1]) l++; else dr++; });
+    const tot = Math.max(1, w + dr + l);
+    const ini = (x) => String(x || '?').replace(/^(CF|CE|UD|AE|At|Ath\.?|Club|Bar)\s+/i, '').split(/\s+/).map((t) => t[0]).join('').slice(0, 2).toUpperCase();
+    const live = { w, d: dr, l, gf, gc, wW: Math.round(w / tot * 100) + '%', wD: Math.round(dr / tot * 100) + '%', wL: Math.round(l / tot * 100) + '%', sop: (d.resum && d.resum.soparsTotals) || 0 };
+    if (next) { const o = dO(next.data); Object.assign(live, { nJ: lbl(next), nLv: (next.localVisitant === 'V' ? 'Visitant' : 'Local') + (next.camp ? ' · ' + next.camp : ''), nHora: next.hora || '', nDia: DOW[o.getDay()] + ' ' + o.getDate() + ' de ' + MES[o.getMonth()], nIni: ini(next.rival), nRival: next.rival, nCurt: String(next.rival).split(/\s+/).slice(0, 3).join(' ') });
+      const h = String(next.hora || '20:00').split(':').map(Number); const tanca = new Date(o.getFullYear(), o.getMonth(), o.getDate(), h[0] - 1, h[1] || 0);
+      const obert = Date.now() < tanca.getTime();
+      Object.assign(live, { closeTxt: (obert ? 'Es tanca ' : 'Tancada des de ') + DOW[tanca.getDay()] + ' ' + dd(next.data) + ' a les ' + ('0' + tanca.getHours()).slice(-2) + ':' + ('0' + tanca.getMinutes()).slice(-2) + ' (1 h abans)', openTxt: lbl(next) + (obert ? ' OBERTA' : ' TANCADA'), openStyle: obert ? 'background:#4ADE80' : 'background:#F87171', obert }); }
+    if (last) { const g = num(last); const o = dO(last.data); Object.assign(live, { lJ: lbl(last), lScore: g[0] + ' – ' + g[1], lTxt: (last.localVisitant === 'V' ? 'a casa de ' : 'vs ') + last.rival, lRes: g[0] > g[1] ? 'VICTÒRIA' : g[0] < g[1] ? 'DERROTA' : 'EMPAT', lStyle: 'background:' + (g[0] > g[1] ? '#4ADE80' : g[0] < g[1] ? '#F87171' : '#9FB3E0'), lVs: 'vs ' + last.rival });
+      live.cron = { jor: lbl(last), data: DOW[o.getDay()] + ' ' + dd(last.data), rival: last.rival, lv: last.localVisitant, gp: g[0], gr: g[1], comentari: String(last.comentaris || '').trim().replace(/[.\s]+$/, ''),
+        st: (last.players || []).filter((x) => idName[x.jugadorId]).map((x) => [idName[x.jugadorId], x.titular ? 1 : 0, x.banqueta ? 1 : 0, Number(x.gols) || 0, Number(x.assistencies) || 0, Number(x.grogues) || 0, Number(x.vermelles) || 0, x.sopar ? 1 : 0, Number(x.extraPunts) || 0]) }; }
+    const conv = upcoming[0] || null;
+    if (conv) { const o = dO(conv.data); live.cTitle = isE(conv) ? String(conv.jornada).toUpperCase() + (conv.camp ? ' · ' + String(conv.camp).toUpperCase() : '') : lbl(conv) + ' · VS ' + String(conv.rival).toUpperCase(); live.cSub = DOW[o.getDay()] + ' ' + dd(conv.data) + (conv.hora ? ' · ' + conv.hora : '') + ' · ' + (isE(conv) ? 'Esdeveniment' : conv.localVisitant === 'V' ? 'Visitant' : 'Local') + (conv.camp ? ' · ' + conv.camp : ''); }
+    const evt = upcoming.find(isE); if (evt) { const o = dO(evt.data); live.sTitle = evt.jornada; live.sSub = DOW[o.getDay()] + ' ' + dd(evt.data) + (evt.hora ? ' · ' + evt.hora : '') + (evt.camp ? ' · ' + evt.camp : ''); }
+    const resp = {}; if (conv) (d.convocatories || []).filter((c) => c.jornadaId === conv.id).forEach((c) => { resp[c.jugadorId] = String(c.resposta || '').toLowerCase(); });
+    const JO = upcoming.slice(0, 4).map((j) => [j.id, isE(j) ? j.jornada + ' · ' + (j.camp || '') + ' · ' + dd(j.data) : lbl(j) + ' · vs ' + j.rival + ' · ' + dd(j.data)]);
+    const plats = (d.soparsMenu || []).filter((m) => m.tipus !== 'Postre');
+    const platName = {}; plats.forEach((m) => { platName[m.id] = m.nom; });
+    const top3 = (d.classificacio || []).filter((c) => idName[c.id] && c.puntsJornada > 0).sort((a, b) => b.puntsJornada - a.puntsJornada).slice(0, 3);
+    const MV = top3.map((c) => [idName[c.id], '+' + c.puntsJornada + ' pts' + (c.posicio === 'PT' ? ' · porter' : '')]);
+    const jc = (d.joc && d.joc.classificacio) || [];
+    return { raw, M, live, next, last, conv, resp, JO, plats, platName, MV, idName, nameId, jug, jc, comandes: d.soparsComandes || [], vots: (d.joc && d.joc.vots) || [] };
+  }
+
   _lq() { if (this._qz) return; this._qz = 1; try { fetch('quiz.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((d) => { if (d && Array.isArray(d.preguntes)) this.setState({ quiz: d.preguntes }); }).catch(() => {}); } catch (e) {} }
-  constructor(p){ super(p); this.state = { tab: null, prev: 'club', sel: null, club: 'plantilla', cv: (p && p.startCv) || 'convoca', vote: null, ang: -1, gh: 2, ga: 1, ans: null, mg: (p && p.startMg) || 'jornada', pick: Component.shuffle(['Chris Toldrà', 'Erik Toldrà', 'Edgar Toldrà', 'Maikel', 'Ivan Lobato', 'Ruben Gaón', 'Edgar Carrizo', 'Ferran Trillas']).slice(0, 5), rk: 'total', gol: '', jor: 'J10', boc: {}, out: false, lu: { DC: null, MC1: null, MC2: null, MC3: null, DF1: null, DF2: null }, slot: null, luSaved: false, prSaved: false, upI: 0, repte: false, rival: '', stake: '', duel: null }; }
+  constructor(p){ super(p); this.state = { tab: null, prev: 'club', sel: null, club: 'plantilla', cv: (p && p.startCv) || 'convoca', vote: null, ang: -1, gh: 2, ga: 1, ans: null, mg: (p && p.startMg) || 'jornada', pick: Component.shuffle(['Chris Toldrà', 'Erik Toldrà', 'Edgar Toldrà', 'Maikel', 'Ivan Lobato', 'Ruben Gaón', 'Edgar Carrizo', 'Ferran Trillas']).slice(0, 5), rk: 'total', gol: '', jor: 'J10', boc: {}, out: false, lu: { DC: null, MC1: null, MC2: null, MC3: null, DF1: null, DF2: null }, slot: null, luSaved: false, prSaved: false, upI: 0, repte: false, rival: '', stake: '', duel: null, api: null, me: (() => { try { return JSON.parse(localStorage.getItem('lp-me') || 'null'); } catch (e) { return null; } })(), segNom: '' }; }
   renderVals() {
     const st = this.state;
     const tab = st.tab || this.props.startTab || 'inici';
     const go = (t) => () => this.setState({ tab: t });
     const PC = { PT: 'background:#F5C400;color:#061230', DF: 'background:#3B82F6;color:#FFFFFF', MC: 'background:#22B8CF;color:#061230', DC: 'background:#F97316;color:#061230' };
     const PN = { PT: 'Porter', DF: 'Defensa', MC: 'Migcampista', DC: 'Davanter' };
-    const raw = [
+    const AP = st.api ? Component.adapt(st.api) : null;
+    const raw = AP && AP.raw.length ? AP.raw : [
       ['Ivan Lobato','MC',6,68,6,7,3,89,9,7,'up'],['Edgar Carrizo','DC',23,68,0,6,4,11,9,9,'down'],['Marc Godall','MC',8,50,4,2,3,44,9,9,''],
       ['Maikel','PT',1,47,15,0,0,100,6,5,'up'],['Carles Ràfols','MC',7,45,4,2,2,0,8,9,'down'],['Adrián','DF',89,44,6,0,0,56,9,9,''],
       ['Ferran Trillas','DF',21,43,6,0,0,44,9,10,''],['Chris Toldrà','MC',10,43,4,3,1,75,8,5,'down'],['Erik Toldrà','MC',19,39,3,2,3,38,8,1,'down'],
@@ -838,7 +923,7 @@ class Component extends DCLogic {
     const faceOf = (n) => (PH[n] ? PH[n].face : '');
     const open = (rank) => () => this.setState({ tab: 'fitxa', sel: rank, ang: -1, prev: tab === 'fitxa' ? st.prev : tab });
     const openN = (n) => open(byName(n).rank);
-    const trendTxt = (p) => (p.tr === 'up' ? '▲' : p.tr === 'down' ? '▼' : '=') + ' +' + p.j + ' J09';
+    const trendTxt = (p) => (p.tr === 'up' ? '▲' : p.tr === 'down' ? '▼' : '=') + ' +' + p.j + ' ' + ((AP && AP.live.lJ) || 'J09');
     const av = (n) => { const ph = PH[n]; return { face: ph ? ph.face : '', hasFace: !!ph, noFace: !ph, ini: n.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase() }; };
     const IC = {
       up: ['M12 19V5M5 12l7-7 7 7', 'color:#4ADE80', 'Puja respecte la jornada anterior'],
@@ -884,7 +969,7 @@ class Component extends DCLogic {
       part: Math.round((fp.g + fp.a) / 33 * 100) + '%',
       ranks: [['Punts','pts'],['Gols','g'],['Assistències','a'],['Sopars','s']].map((r) => ({ l: r[0], v: fp[r[1]], pos: '#' + rankOf(r[1]), w: Math.round(fp[r[1]] / mx(r[1]) * 100) + '%' })) };
     const W = 'background:#4ADE80;color:#061230', D = 'background:#9FB3E0;color:#061230', L = 'background:#F87171;color:#061230', N = 'background:#16357F;color:#C9D6F2';
-    const M = [
+    const M = AP ? AP.M.map((m) => m.slice(0, 5).concat([{ W, D, L, N }[m[5]]])) : [
       ['J01',"La Mossegada CE L'Arboç",'14/09','Visitant','3-3',D],['J02','CF Calafell Veterans','23/09','Visitant','2-2',D],
       ['J03','AE In Memoriam Salva Ribas','29/09','Visitant','8-5',L],['J04','Club Atl. Roda de Barà','08/10','Local','3-7',L],
       ['AM','Ath. Segur (amistós)','15/10','Local','4-5',L],['J05','Bar Bayona Tapas','22/10','Local','2-3',L],
@@ -915,16 +1000,23 @@ class Component extends DCLogic {
     const used = Object.values(lu).filter(Boolean);
     const pickerList = P.slice().sort((a, b) => (a.pos === SLOTPOS[st.slot] ? 0 : 1) - (b.pos === SLOTPOS[st.slot] ? 0 : 1)).filter((p) => p.nom !== 'Maikel' && (!used.includes(p.nom) || lu[st.slot] === p.nom))
       .map((p) => ({ ...p, ...av(p.nom), chip: PC[p.pos], badges: badgesOf(p), half: p.pos !== SLOTPOS[st.slot], cardStyle: cardOf(p.pts), pick: () => this.setState({ lu: { ...lu, [st.slot]: p.nom }, slot: null, luSaved: false }) }));
-    const vote = st.vote;
-    const MV = [['Maikel','+15 pts · porter'],['Eric Bartra','+11 pts'],['Ivan Lobato','+6 pts']];
-    const mvp = MV.map((v) => ({ nom: v[0], why: v[1], ...av(v[0]), pick: () => this.setState({ vote: v[0] }),
+    let vote = st.vote;
+    const MV = AP && AP.MV.length ? AP.MV : [['Maikel','+15 pts · porter'],['Eric Bartra','+11 pts'],['Ivan Lobato','+6 pts']];
+    const me = st.me; const meName = me ? (AP ? (AP.idName[me.id] || me.nom) : me.nom) : null;
+    const needMe = (fn) => (...a) => { if (!st.me) { this.setState({ tab: 'perfil', prev: tab, toast: { txt: 'Primer digues qui ets 👇', kind: 'info' } }); this._amagaToast(); return; } return fn(...a); };
+    const myVote = AP && AP.last && me ? (AP.vots.filter((v) => v.usuariId === me.id && v.jornadaId === AP.last.id).map((v) => AP.idName[v.votatId]).pop() || null) : null;
+    vote = vote || myVote;
+    const mvp = MV.map((v) => ({ nom: v[0], why: v[1], ...av(v[0]), pick: AP && AP.last ? needMe(() => { this.setState({ vote: v[0] }); this._post('votMvp', { jornadaId: AP.last.id, usuariId: me.id, votatId: AP.nameId[v[0]] }, 'Vot MVP guardat ✓'); }) : () => this.setState({ vote: v[0] }),
       style: vote === v[0] ? 'border:2px solid #F5C400;background:#F5C400;color:#061230' : 'border:1px solid #2A4A99;background:#0B1E4A;color:#FFFFFF' }));
     const seg = (on) => 'border:none;border-radius:9px;height:44px;cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:800;font-size:15px;' + (on ? 'background:#F5C400;color:#061230' : 'background:transparent;color:#9FB3E0');
     const yes = ['Ivan Lobato', 'Maikel'];
+    const RS = { si: ['SÍ', 'background:#4ADE80;color:#061230'], 'sí': ['SÍ', 'background:#4ADE80;color:#061230'], dubte: ['DUBTE', 'background:#F5C400;color:#061230'], no: ['NO', 'background:#F87171;color:#061230'] };
+    const estatOf = (p) => { if (AP) { const r = RS[AP.resp[AP.nameId[p.nom]]]; return r || ['PENDENT', 'border:1px solid #2A4A99;color:#9FB3E0']; } return yes.includes(p.nom) ? ['SÍ', 'background:#4ADE80;color:#061230'] : ['PENDENT', 'border:1px solid #2A4A99;color:#9FB3E0']; };
     const convoca = P.slice().sort((a, b) => a.dorsal - b.dorsal).map((p) => ({ nom: p.nom, dorsal: p.dorsal, open: open(p.rank), ...av(p.nom),
-      estat: yes.includes(p.nom) ? 'SÍ' : 'PENDENT', st: yes.includes(p.nom) ? 'background:#4ADE80;color:#061230' : 'border:1px solid #2A4A99;color:#9FB3E0' }));
-    const ans = st.ans;
-    const myAns = [['SÍ','#4ADE80'],['DUBTE','#F5C400'],['NO','#F87171']].map((o) => ({ l: o[0], pick: () => this.setState({ ans: o[0] }),
+      estat: estatOf(p)[0], st: estatOf(p)[1] }));
+    const myResp = AP && me ? ({ si: 'SÍ', 'sí': 'SÍ', dubte: 'DUBTE', no: 'NO' }[AP.resp[me.id]] || null) : null;
+    const ans = st.ans || myResp;
+    const myAns = [['SÍ','#4ADE80'],['DUBTE','#F5C400'],['NO','#F87171']].map((o) => ({ l: o[0], pick: AP && AP.conv ? needMe(() => { this.setState({ ans: o[0] }); this._post('convocatoria', { jornadaId: AP.conv.id, jugadorId: me.id, resposta: { 'SÍ': 'si', 'DUBTE': 'dubte', 'NO': 'no' }[o[0]] }, 'Resposta guardada: ' + o[0] + ' ✓'); }) : () => this.setState({ ans: o[0] }),
       style: ans === o[0] ? 'border:none;background:' + o[1] + ';color:#061230' : 'border:1px solid #2A4A99;background:#061230;color:#FFFFFF' }));
     const soparRank = P.slice().sort((a, b) => b.s - a.s).slice(0, 5).map((p) => ({ nom: p.nom, s: p.s, w: Math.round(p.s / 10 * 100) + '%', open: open(p.rank), ...av(p.nom) }));
     const I = {
@@ -960,11 +1052,13 @@ class Component extends DCLogic {
     const RT = [['total','General','GENERAL'],['alin','Alineació','ALINEACIÓ'],['pron','Pronòstic','PRONÒSTIC'],['gol','Golejadors','GOLEJADORS']];
     const rankTabs = RT.map((t) => ({ l: t[1], pick: () => this.setState({ rk: t[0] }), style: st.rk === t[0] ? 'border:none;background:#F5C400;color:#061230' : 'border:1px solid #2A4A99;background:transparent;color:#C9D6F2' }));
     // --- Sopars ---
-    const JO = [['J10','J10 · vs At Santa Cruz Calafell · 03/12'],['SOPAR','Sopar La Penya · Petit Duval · 11/12'],['J11',"J11 · vs La Mossegada CE L'Arboç · 17/12"]];
-    const menu = ['K-racas', 'Pichón', 'Truita + formatge + ceba', 'Truita + formatge', 'Tonyina', 'Bacon + formatge', 'Bacon + formatge + ceba', 'Bacon + ceba', 'Llom + formatge', 'Llom + formatge + ceba', 'Llom + ceba', 'Salsitxa + formatge', 'Salsitxa + formatge + ceba', 'Salsitxa + ceba'];
-    const myBoc = st.boc[st.jor] || '';
-    const base = st.jor === 'J10' ? [['Salsitxa + formatge + ceba', 'Maikel']] : [];
-    const all = myBoc ? base.concat([[myBoc, 'Tu']]) : base;
+    const JO = AP && AP.JO.length ? AP.JO : [['J10','J10 · vs At Santa Cruz Calafell · 03/12'],['SOPAR','Sopar La Penya · Petit Duval · 11/12'],['J11',"J11 · vs La Mossegada CE L'Arboç · 17/12"]];
+    const jorSel = JO.find((j) => j[0] === st.jor) ? st.jor : JO[0][0];
+    const menu = AP && AP.plats.length ? AP.plats.map((m) => m.nom) : ['K-racas', 'Pichón', 'Truita + formatge + ceba', 'Truita + formatge', 'Tonyina', 'Bacon + formatge', 'Bacon + formatge + ceba', 'Bacon + ceba', 'Llom + formatge', 'Llom + formatge + ceba', 'Llom + ceba', 'Salsitxa + formatge', 'Salsitxa + formatge + ceba', 'Salsitxa + ceba'];
+    const apiCom = AP ? AP.comandes.filter((c) => c.jornadaId === jorSel && AP.platName[c.entrepaId]) : null;
+    const myBoc = st.boc[jorSel] || (AP && me ? ((apiCom.find((c) => c.jugadorId === me.id) || {}).entrepaId ? AP.platName[apiCom.find((c) => c.jugadorId === me.id).entrepaId] : '') : '') || '';
+    const base = AP ? apiCom.filter((c) => !me || c.jugadorId !== me.id).map((c) => [AP.platName[c.entrepaId], AP.idName[c.jugadorId] || '?']) : (jorSel === 'J10' ? [['Salsitxa + formatge + ceba', 'Maikel']] : []);
+    const all = myBoc ? base.concat([[myBoc, meName || 'Tu']]) : base;
     const grp = {}; all.forEach((x) => { (grp[x[0]] = grp[x[0]] || []).push(x[1]); });
     const comandes = Object.keys(grp).map((k) => ({ plat: k, n: grp[k].length, qui: grp[k].join(', ') }));
     const titles = { inici: 'Inici · Futbol, bocates i cubates', club: 'El Club · plantilla i calendari', manager: 'Mànager · alineació i pronòstic', convoca: 'Convocatòria i sopars', vestidor: 'El Vestidor', altres: 'Altres', perfil: 'El meu perfil', fitxa: 'Fitxa del jugador', intro: 'Benvinguts' };
@@ -1030,24 +1124,33 @@ class Component extends DCLogic {
           flip: () => this.setState({ awFlip: back ? null : i }) }; }); })(),
       awTotal: 14,
       lineup, luCount: nLu + 1,
-      saveLu: () => { if (nLu === 6) this.setState({ luSaved: true }); else this.setState({ luTried: true }); },
+      saveLu: () => { if (nLu !== 6) { this.setState({ luTried: true }); return; } if (!AP || !AP.next) { this.setState({ luSaved: true }); return; } needMe(() => { const al = {}; Object.keys(lu).forEach((k) => { al[k] = AP.nameId[lu[k]] || null; }); if (st.cap) al.capita = st.cap; this._post('alineacio', { jornadaId: AP.next.id, usuariId: st.me.id, alineacio: al }, 'Alineació guardada ✓').then((r) => { if (r) this.setState({ luSaved: true }); }); })(); },
       saveLuTxt: st.luSaved ? 'ALINEACIÓ GUARDADA ✓' : 'GUARDA L\'ALINEACIÓ',
       saveLuStyle: st.luSaved ? 'background:#4ADE80;color:#061230' : (nLu === 6 ? 'background:#F5C400;color:#061230' : 'background:#16357F;color:#9FB3E0'),
       luMsg: st.luSaved ? 'Guardada' + (capNom ? ' · capità: ' + capNom + ' (×2)' : '') + '. La pots canviar fins 1 h abans del partit.' : (nLu < 6 ? 'Et falten ' + (6 - nLu) + ' jugadors per completar l\'alineació' : (capNom ? 'Alineació completa amb ' + capNom + ' de capità: no oblidis guardar-la' : 'Alineació completa. Tria un capità (C) i guarda-la')),
       luMsgStyle: st.luSaved ? 'color:#4ADE80' : (nLu < 6 ? 'color:#9FB3E0' : 'color:#F5C400'),
-      savePr: () => this.setState({ prSaved: true }), savePrTxt: st.prSaved ? 'PRONÒSTIC I GOLEJADOR GUARDATS ✓' : 'GUARDA PRONÒSTIC I GOLEJADOR',
+      savePr: () => { if (!AP || !AP.next) { this.setState({ prSaved: true }); return; } needMe(() => { this._post('pronostic', { jornadaId: AP.next.id, usuariId: st.me.id, golsPenya: st.gh, golsRival: st.ga, golejadorId: AP.nameId[st.gol] || '' }, 'Pronòstic guardat ✓').then((r) => { if (r) this.setState({ prSaved: true }); }); })(); }, savePrTxt: st.prSaved ? 'PRONÒSTIC I GOLEJADOR GUARDATS ✓' : 'GUARDA PRONÒSTIC I GOLEJADOR',
       pickerOpen: !!st.slot, pickerTag: slotDef ? slotDef[1] : '', closePicker: () => this.setState({ slot: null }),
       pickerCanClear: !!(st.slot && lu[st.slot]), pickerCurrent: st.slot ? (lu[st.slot] || '') : '',
       clearSlot: () => this.setState({ lu: { ...lu, [st.slot]: null }, slot: null, luSaved: false }), pickerList,
       golOpts: P.slice().sort((a, b) => a.dorsal - b.dorsal).map((p) => ({ nom: p.nom, label: '#' + p.dorsal + ' ' + p.nom + ' · ' + p.g + ' gols' })),
       pickGol: (e) => this.setState({ gol: e.target.value, prSaved: false }),
       golMsg: st.gol ? 'Has triat ' + st.gol + '. Si marca, +3 punts.' : '',
-      jorOpts: JO.map((j) => ({ v: j[0], l: j[1] })), pickJor: (e) => this.setState({ jor: e.target.value }),
-      bocOpts: menu, pickBoc: (e) => this.setState({ boc: { ...st.boc, [st.jor]: e.target.value } }),
+      jorOpts: JO.map((j) => ({ v: j[0], l: j[1] })), pickJor: (e) => this.setState({ jor: e.target.value }), jorVal: jorSel,
+      bocOpts: menu, bocVal: myBoc, pickBoc: (e) => { const v = e.target.value; if (AP && !st.me) { needMe(() => {})(); return; } this.setState({ boc: { ...st.boc, [jorSel]: v } }); if (AP) { const m = AP.plats.find((x) => x.nom === v); this._post('sopar', { jornadaId: jorSel, jugadorId: st.me.id, valorId: m ? m.id : '', tipus: 'plat' }, v ? 'Bocata apuntat: ' + v + ' ✓' : 'Bocata tret'); } },
       bocMsg: myBoc ? 'Apuntat: ' + myBoc : 'Encara no has triat el teu bocata',
       bocMsgStyle: myBoc ? 'color:#4ADE80' : 'color:#9FB3E0',
-      jorName: JO.find((j) => j[0] === st.jor)[0] === 'SOPAR' ? 'SOPAR LA PENYA' : st.jor,
-      comandes, nPlats: all.length + (all.length === 1 ? ' plat demanat' : ' plats demanats'), pendents: 18 - all.length,
+      jorName: AP ? String((JO.find((j) => j[0] === jorSel) || ['', ''])[1]).split(' · ')[0].toUpperCase() : (jorSel === 'SOPAR' ? 'SOPAR LA PENYA' : jorSel),
+      comandes, nPlats: all.length + (all.length === 1 ? ' plat demanat' : ' plats demanats'), pendents: Math.max(0, (AP ? AP.jug.length : 18) - all.length),
+      live: (() => { const D0 = { nJ: 'J10', nLv: 'Local · Sant Jaume dels Domenys', nHora: '21:30', nDia: 'dc. 3 de desembre', nIni: 'SC', nRival: 'At Santa Cruz Calafell', nCurt: 'At Santa Cruz', lJ: 'J09', lScore: '2 – 4', lTxt: "a casa d'Els Mítics CF", lRes: 'DERROTA', lStyle: 'background:#F87171', lVs: 'vs Els Mítics CF', w: 3, d: 2, l: 4, wW: '33%', wD: '22%', wL: '45%', gf: 33, gc: 35, sop: 76, closeTxt: 'Es tanca 1 h abans del partit', openTxt: 'J10 OBERTA', openStyle: 'background:#4ADE80', cTitle: 'J10 · VS AT SANTA CRUZ CALAFELL', cSub: 'dc. 3/12 · 21:30 · Local · Sant Jaume dels Domenys', sTitle: 'Sopar La Penya', sSub: 'dj. 11/12 · 20:30 · Petit Duval' };
+        const o = Object.assign(D0, AP ? AP.live : {}); const mine = AP && me ? AP.jc.find((x) => x.id === me.id) : null; o.myPts = mine ? Math.round(mine.punts * 10) / 10 : 0; return o; })(),
+      who: { msg: me ? 'Ets ' + meName + '. Tot el que guardis anirà al teu nom.' : 'Tria el teu nom una vegada i aquest mòbil se\'n recordarà.',
+        sel: me && me.jugador ? me.id : '', seg: st.segNom || '',
+        opts: AP ? AP.jug.map((j) => ({ v: j.id, l: '#' + j.dorsal + ' ' + AP.idName[j.id] })).sort((a, b) => a.l.localeCompare(b.l, 'ca', { numeric: true })) : [],
+        pick: (e) => { const id = e.target.value; if (!id || !AP) return; const m = { id, nom: AP.idName[id], jugador: true }; try { localStorage.setItem('lp-me', JSON.stringify(m)); } catch (x) {} this.setState({ me: m, toast: { txt: 'Hola ' + m.nom + '! 👋', kind: 'ok' } }); this._amagaToast(); this._carregaMeu(st.api); },
+        typeSeg: (e) => this.setState({ segNom: e.target.value }),
+        addSeg: () => { const n = String(st.segNom || '').trim(); if (n.length < 2) return; this._post('participant', { nom: n }).then((r) => { if (!r) return; const m = { id: r.id, nom: n, jugador: false }; try { localStorage.setItem('lp-me', JSON.stringify(m)); } catch (x) {} this.setState({ me: m, toast: { txt: 'Benvingut/da, ' + n + '! 👋', kind: 'ok' } }); this._amagaToast(); }); } },
+      toast: st.toast ? { on: true, txt: st.toast.txt, style: st.toast.kind === 'err' ? 'background:#F87171;color:#061230' : st.toast.kind === 'ok' ? 'background:#4ADE80;color:#061230' : 'background:#F5C400;color:#061230' } : { on: false },
       screenTitle: titles[tab], isInici: tab === 'inici', isClub: tab === 'club', isManager: tab === 'manager', isConvoca: tab === 'convoca',
       isVestidor: tab === 'vestidor', isAltres: tab === 'altres', isPerfil: tab === 'perfil', isFitxa: tab === 'fitxa',
       goManager: go('manager'), goConvoca: go('convoca'), goPerfil: go('perfil'), nav,
@@ -1086,7 +1189,7 @@ class Component extends DCLogic {
       })(),
       cron: (() => {
         // Generador de crònica a partir de l'acta. Quan hi hagi servidor, rebrà les dades reals de cada jornada.
-        const A = { jor: 'J09', data: 'dc. 25/11', rival: 'Els Mitics CF', lv: 'V', gp: 2, gr: 4, comentari: 'Maikel para un penal',
+        const A = (AP && AP.live.cron && AP.live.cron.st.length) ? AP.live.cron : { jor: 'J09', data: 'dc. 25/11', rival: 'Els Mitics CF', lv: 'V', gp: 2, gr: 4, comentari: 'Maikel para un penal',
           st: [['Marc Jané',1,0,0,0,0,0,0,0],['Oriol Simón',1,0,0,0,0,0,0,0],['Ferran Trillas',0,1,0,0,0,0,1,0],['Adrián',0,1,0,0,0,0,1,0],['Ivan Lobato',1,0,0,1,0,0,1,0],
                ['Carles Ràfols',0,1,0,0,0,0,1,0],['Marc Godall',0,1,0,0,0,0,1,0],['Chris Toldrà',0,1,0,0,0,0,1,0],['Ruben Gaón',0,1,0,0,0,0,1,0],['Erik Toldrà',1,0,0,0,0,0,0,0],
                ['Edgar Toldrà',1,0,0,1,0,0,0,0],['Eric Bartra',1,0,2,0,0,0,0,0],['Maikel',1,0,0,0,0,0,0,8]] };
@@ -1117,7 +1220,7 @@ class Component extends DCLogic {
           xips: ['MVP per punts: ' + mvp.nom + ' (+' + mvp.pts + ')', gols.length ? 'Pichichi: ' + gols[0].nom : 'Sense golejador a l\'acta', sop.length + ' al sopar', ban + ' des de la banqueta'] };
       })(),
       cronOpen: !!st.cronOpen, cronBtn: st.cronOpen ? 'Tancar la crònica' : 'Llegir la crònica sencera', toggleCron: () => this.setState({ cronOpen: !st.cronOpen }),
-      topJ: ['Maikel', 'Eric Bartra', 'Ivan Lobato'].map((n) => { const p = byName(n); return { nom: n, j: p.j, posNom: PN[p.pos], open: open(p.rank), ...av(n) }; }),
+      topJ: (AP && AP.MV.length ? AP.MV.map((v) => v[0]) : ['Maikel', 'Eric Bartra', 'Ivan Lobato']).filter((n) => byName(n)).map((n) => { const p = byName(n); return { nom: n, j: p.j, posNom: PN[p.pos], open: open(p.rank), ...av(n) }; }),
       clubPlantilla: () => this.setState({ club: 'plantilla' }), clubCalendari: () => this.setState({ club: 'calendari' }),
       clubA: seg(st.club === 'plantilla'), clubB: seg(st.club === 'calendari'),
       showPlantilla: st.club === 'plantilla', showCalendari: st.club === 'calendari',
@@ -1126,7 +1229,7 @@ class Component extends DCLogic {
       dragStart: (e) => { this._dx = e.clientX; },
       dragMove: (e) => { if (this._dx == null) return; const d = e.clientX - this._dx; if (Math.abs(d) > 28) { this._dx = e.clientX; const cur = this.state.ang < 0 ? 0 : this.state.ang; this.setState({ ang: (cur + (d > 0 ? 7 : 1)) % 8 }); } },
       dragEnd: () => { this._dx = null; },
-      gh: st.gh, ga: st.ga,
+      gh: st.gh, ga: st.ga, gol: st.gol || "",
       hPlus: () => this.setState({ gh: Math.min(st.gh + 1, 15), prSaved: false }), hMinus: () => this.setState({ gh: Math.max(st.gh - 1, 0), prSaved: false }),
       aPlus: () => this.setState({ ga: Math.min(st.ga + 1, 15), prSaved: false }), aMinus: () => this.setState({ ga: Math.max(st.ga - 1, 0), prSaved: false }),
       lineup,
