@@ -71,7 +71,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <img src="{{ip.src}}" alt="{{ip.nom}}" style="position:absolute;{{ip.style}}">
 </template>
 <button class="lp-btn" onClick="{{enter}}" style="position:absolute;left:50%;bottom:40px;width:220px;margin-left:-110px;height:54px;border:none;border-radius:27px;background:#F5C400;color:#061230;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;letter-spacing:2px;cursor:pointer;animation:inFade .5s 2.9s both, inPulse 1.8s 3.4s infinite;z-index:7">ENTRAR AL VESTIDOR</button>
-<div style="position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;align-items:center;gap:6px;z-index:7;animation:inFade .5s 3.1s both"><span style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.75)">PATROCINA</span><span style="background:#FFFFFF;border-radius:6px;padding:1px 3px;display:flex"><img src="img/patrocinadors/apdental.webp" alt="AP Dental" style="height:22px;width:22px;object-fit:contain"></span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:1px">AP DENTAL</span></div>
+<a href="https://www.instagram.com/ap__dental/" target="_blank" rel="noopener" aria-label="AP Dental: obre el seu Instagram" style="position:absolute;left:50%;transform:translateX(-50%);bottom:6px;display:flex;justify-content:center;align-items:center;gap:6px;z-index:7;animation:inFade .5s 3.1s both;text-decoration:none;color:#FFFFFF"><span style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.75)">PATROCINA</span><span style="background:#FFFFFF;border-radius:6px;padding:1px 3px;display:flex"><img src="img/patrocinadors/apdental.webp" alt="AP Dental" style="height:22px;width:22px;object-fit:contain"></span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:1px">AP DENTAL</span></a>
 </div>
 </template>
 
@@ -90,6 +90,9 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 
 <template data-sc="if" value="{{isInici}}" hint-placeholder-val="{{ true }}">
 <div class="lp-fade" style="display:flex;flex-direction:column;gap:14px">
+<template data-sc="if" value="{{noMe}}" hint-placeholder-val="{{ false }}">
+<button class="lp-btn lp-alert" onClick="{{goPerfil}}" style="border:none;border-radius:14px;padding:14px;background:#F5C400;color:#061230;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-family:Inter,sans-serif;text-align:left"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;line-height:1">QUI ETS?</span><span style="font-size:12px;font-weight:600">Tria el teu nom per respondre la convocatòria i jugar al mànager</span></span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px">›</span></button>
+</template>
 <section style="background:#0E2A6B;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:#F5C400;letter-spacing:1px">PROPER PARTIT · {{live.nJ}}</span>
@@ -197,15 +200,15 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 </div>
 </section>
 
-<section aria-label="Patrocinador oficial" style="position:relative;overflow:hidden;background:linear-gradient(120deg,#0B1E4A 0%,#123070 100%);border:1px solid rgba(245,196,0,.35);border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px">
+<a href="https://www.instagram.com/ap__dental/" target="_blank" rel="noopener" aria-label="AP Dental, patrocinador oficial: obre el seu Instagram" style="text-decoration:none;color:#FFFFFF;cursor:pointer;position:relative;overflow:hidden;background:linear-gradient(120deg,#0B1E4A 0%,#123070 100%);border:1px solid rgba(245,196,0,.35);border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px">
 <div style="position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);background-size:400px 100%;animation:shine 4s linear infinite;pointer-events:none"></div>
 <span style="width:72px;height:72px;flex:none;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35)"><img src="img/patrocinadors/apdental.webp" alt="AP Dental" style="width:64px;height:64px;object-fit:contain"></span>
 <div style="display:flex;flex-direction:column;gap:2px">
 <span style="font-size:10px;font-weight:700;letter-spacing:2px;color:#F5C400">PATROCINADOR OFICIAL</span>
 <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;line-height:1">AP DENTAL</span>
-<span style="font-size:12px;color:#C9D6F2">Gràcies per fer créixer La Penya</span>
+<span style="font-size:12px;color:#C9D6F2">Gràcies per fer créixer La Penya · <b style="color:#F5C400">@ap__dental</b></span>
 </div>
-</section>
+</a>
 </div>
 </template>
 
@@ -957,11 +960,12 @@ class Component extends DCLogic {
     const mx = (k) => Math.max(...P.map((x) => x[k])) || 1;
     const vistes = ['FRONTAL', 'TRES QUARTS', 'PERFIL', 'TRES QUARTS', 'ESQUENA', 'TRES QUARTS', 'PERFIL', 'TRES QUARTS'];
     const ang = st.ang;
-    const ph = PH[fp.nom];
+    const GEN = { body: 'img/jugadors/sense-cap.webp', gen: true };
+    const ph = PH[fp.nom] || GEN;
     const va = ang < 0 ? 0 : ang;
     const f = { ...fp, imgH: 'height:' + Math.round(360 * (TALL[fp.nom] || 1)) + 'px', lvl: lvlOf(fp.pts), tierTxt: 'color:' + lvlOf(fp.pts).tierColor, heroBorder: 'border:3px solid ' + lvlOf(fp.pts).tierColor + ';box-shadow:0 0 24px ' + lvlOf(fp.pts).tierColor + '55', posNom: PN[fp.pos], nomUp: fp.nom.toUpperCase(), trend: trendTxt(fp),
       trendBox: fp.tr === 'up' ? 'background:#4ADE80;color:#061230' : fp.tr === 'down' ? 'background:#F87171;color:#061230' : 'background:#9FB3E0;color:#061230',
-      vista: ph && !ph.v ? 'GIR PENDENT' : (ang < 0 ? 'ARROSSEGA PER GIRAR' : vistes[ang]), flip: va >= 4 ? 'transform:scaleX(-1);opacity:.75' : (va % 2 ? 'transform:scaleX(.7)' : ''),
+      vista: ph.gen ? 'FOTO PENDENT' : ph && !ph.v ? 'GIR PENDENT' : (ang < 0 ? 'ARROSSEGA PER GIRAR' : vistes[ang]), flip: va >= 4 ? 'transform:scaleX(-1);opacity:.75' : (va % 2 ? 'transform:scaleX(.7)' : ''),
       hasPhoto: !!ph, noPhoto: !ph, img: ph ? (ang < 0 || !ph.v ? ph.body : ph.v[ang]) : '', numColor: ph ? 'color:rgba(245,196,0,.18)' : 'color:#13306F',
       dots: vistes.map((v, i) => ({ s: i === ang ? 'background:#F5C400' : 'background:#2A4A99' })),
       big: [{ v: fp.g, l: 'Gols' }, { v: fp.a, l: 'Assist.' }, { v: fp.pj, l: 'Partits' }, { v: fp.s, l: 'Sopars' }],
@@ -1071,7 +1075,7 @@ class Component extends DCLogic {
         return { nom: n, src: PH[n].body, style: base.replace('KX', k) + k + ')' }; }),
       convBtnTxt: st.ans ? 'HAS DIT: ' + st.ans : 'VINDRÀS? RESPON', convBtnCls: st.ans ? '' : 'lp-alert', convBtnStyle: st.ans ? 'background:transparent;color:#F5C400' : '',
       isIntro: tab === 'intro', introOut: st.out ? 'animation:outUp .6s cubic-bezier(.7,0,.3,1) both' : '',
-      enter: () => { this.setState({ out: true }); setTimeout(() => this.setState({ tab: 'inici', out: false }), 600); },
+      enter: () => { this.setState({ out: true }); setTimeout(() => this.setState(this.state.me ? { tab: 'inici', out: false } : { tab: 'perfil', prev: 'inici', out: false }), 600); },
       mgJornada: () => this.setState({ mg: 'jornada' }), mgRank: () => this.setState({ mg: 'rank' }),
       mgA: seg(st.mg === 'jornada'), mgB: seg(st.mg === 'rank'), showJornada: st.mg === 'jornada', showRank: st.mg === 'rank',
       rankTabs, podi, rankRows, rankTitle: RT.find((t) => t[0] === st.rk)[2],
@@ -1153,7 +1157,7 @@ class Component extends DCLogic {
       toast: st.toast ? { on: true, txt: st.toast.txt, style: st.toast.kind === 'err' ? 'background:#F87171;color:#061230' : st.toast.kind === 'ok' ? 'background:#4ADE80;color:#061230' : 'background:#F5C400;color:#061230' } : { on: false },
       screenTitle: titles[tab], isInici: tab === 'inici', isClub: tab === 'club', isManager: tab === 'manager', isConvoca: tab === 'convoca',
       isVestidor: tab === 'vestidor', isAltres: tab === 'altres', isPerfil: tab === 'perfil', isFitxa: tab === 'fitxa',
-      goManager: go('manager'), goConvoca: go('convoca'), goPerfil: go('perfil'), nav,
+      noMe: !st.me, goManager: go('manager'), goConvoca: go('convoca'), goPerfil: go('perfil'), nav,
       back: () => this.setState({ tab: st.prev || 'club' }),
       qz: (() => {
         const Q = st.quiz || [];
