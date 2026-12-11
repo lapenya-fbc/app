@@ -1,4 +1,4 @@
-# Publica automàticament l'app a https://lapenya-fbc.web.app cada vegada que es puja un canvi a main.
+# Publica automàticament l'app a https://lapenya-fcb.web.app cada vegada que es puja un canvi a main.
 name: Publica a Firebase
 on:
   push:
@@ -14,4 +14,4 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
-          projectId: lapenya-fbc
+          projectId: lapenya-fcb
