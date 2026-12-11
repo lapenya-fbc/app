@@ -81,7 +81,8 @@ body.dim .flood,body.dim .lamp{opacity:0!important;transition:opacity .8s}
 @keyframes fade{to{opacity:1}}
 .squad{position:absolute;left:0;right:0;bottom:11%;height:46%;z-index:2}
 .squad img{position:absolute;bottom:0;height:88%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));opacity:0;transform:translateY(40%)}
-#s1.final .squad img{animation:walk .8s cubic-bezier(.2,.9,.3,1) forwards}
+.squad{perspective:900px;perspective-origin:50% 40%;transform-style:preserve-3d}
+.squad img{will-change:transform,opacity}
 @keyframes walk{to{opacity:1;transform:none}}
 .squad img:nth-child(1){left:-6%;height:76%;animation-delay:2s!important}
 .squad img:nth-child(2){right:-6%;height:76%;animation-delay:2.15s!important}
@@ -89,7 +90,7 @@ body.dim .flood,body.dim .lamp{opacity:0!important;transition:opacity .8s}
 .squad img:nth-child(4){right:14%;height:83%;animation-delay:2.45s!important}
 .squad img:nth-child(5){left:50%;margin-left:-17%;height:92%;z-index:2;animation-delay:2.6s!important}
 .cta{position:absolute;bottom:4.5%;left:50%;transform:translateX(-50%);z-index:5;height:56px;padding:0 30px;border-radius:28px;background:var(--y);color:var(--navy);font-size:22px;font-weight:800;letter-spacing:1px;white-space:nowrap;box-shadow:0 10px 30px rgba(245,196,0,.45);opacity:0}
-#s1.final .cta{animation:fade .5s 3.3s forwards,pulse 1.6s 3.8s infinite}
+#s1.final .cta{animation:fade .5s 4.4s forwards,pulse 1.6s 4.9s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(245,196,0,.45)}50%{box-shadow:0 10px 50px rgba(245,196,0,.9)}}
 .chant{position:absolute;top:47%;left:0;white-space:nowrap;font-size:46px;font-weight:900;color:rgba(245,196,0,.10);z-index:1;animation:marquee 14s linear infinite}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -100,6 +101,24 @@ body.dim .flood,body.dim .lamp{opacity:0!important;transition:opacity .8s}
 #sh.on .bgst{animation:kb 24s linear forwards}
 @keyframes kb{to{transform:scale(1.32) translateY(2%)}}
 #sh.lit .bgst{filter:brightness(.75) saturate(1.1) blur(0)}
+#sh{--beat:0}
+#sh .bgst{filter:brightness(calc(.18 + var(--beat) * .25)) saturate(.6) blur(1px)}
+#sh.lit .bgst{filter:brightness(calc(.72 + var(--beat) * .45)) saturate(1.15)}
+#sh .tower{position:absolute;top:6%;width:70px;height:26px;border-radius:5px;background:repeating-linear-gradient(90deg,#fff 0 8px,#cdd6ee 8px 10px);opacity:.15;box-shadow:0 0 calc(20px + var(--beat) * 70px) calc(6px + var(--beat) * 24px) rgba(255,250,225,.75)}
+#sh.lit .tower{opacity:calc(.6 + var(--beat) * .4)}
+#sh .tower.l{left:4%;transform:rotate(-8deg)}#sh .tower.r{right:4%;transform:rotate(8deg)}
+#sh .led{position:absolute;left:-2%;right:-2%;top:57%;height:30px;background:#020611;border-top:1px solid #1b3c8c;border-bottom:1px solid #1b3c8c;overflow:hidden;opacity:0;transition:opacity 1s;transform:perspective(500px) rotateX(18deg)}
+#sh.lit .led{opacity:1}
+#sh .led div{white-space:nowrap;font-family:'Barlow Condensed';font-weight:900;font-size:24px;line-height:30px;letter-spacing:4px;color:var(--y);text-shadow:0 0 8px rgba(245,196,0,.9);animation:marquee 9s linear infinite}
+#sh .led:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 45%,#020611 55%) 0 0/3px 3px;pointer-events:none}
+#sh .fans{position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;z-index:3}
+#sh .fans svg{position:absolute;bottom:0;width:100%;height:100%}
+#sh .fans .row1{animation:jump .46s ease-in-out infinite alternate}
+#sh .fans .row2{animation:jump .46s .23s ease-in-out infinite alternate;opacity:.8}
+@keyframes jump{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+#sh .scarf{animation:wave 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes wave{from{transform:rotate(-7deg) translateY(2px)}to{transform:rotate(7deg) translateY(-4px)}}
+#sh .ring{position:absolute;left:50%;top:40%;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,0,calc(var(--beat) * .28)) 0%,transparent 60%);pointer-events:none;mix-blend-mode:screen}
 #sh .vig{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 40%,transparent 30%,rgba(0,0,0,.85) 100%),linear-gradient(transparent 55%,#000 100%);pointer-events:none}
 #sh .fog{position:absolute;left:-50%;right:-50%;bottom:-5%;height:55%;background:radial-gradient(40% 40% at 30% 60%,rgba(140,170,255,.16),transparent 70%),radial-gradient(35% 35% at 70% 50%,rgba(245,196,0,.10),transparent 70%);animation:fog 9s ease-in-out infinite alternate;pointer-events:none;mix-blend-mode:screen}
 #sh .fog.f2{animation-duration:13s;animation-direction:alternate-reverse;bottom:20%;opacity:.7}
@@ -273,11 +292,12 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
 
   <!-- H · Himne -->
   <section class="scene" id="sh" aria-label="L'himne">
-    <div class="bgst"></div><div class="hb a"></div><div class="hb b"></div><div class="fog"></div><div class="fog f2"></div>
+    <div class="bgst"></div><div class="ring"></div><div class="tower l"></div><div class="tower r"></div><div class="hb a"></div><div class="hb b"></div><div class="led"><div class="cond">LA PENYA FBC · SAINT JAMES PARK · AMUNT LA PENYA · FUTBOL · BOCATES · CUBATES · LA PENYA FBC · SAINT JAMES PARK · AMUNT LA PENYA · FUTBOL · BOCATES · CUBATES ·&nbsp;</div></div><div class="fog"></div><div class="fog f2"></div>
     <canvas id="spark"></canvas>
     <div id="hps"></div>
     <img class="gcrest" src="../img/escut.jpg" alt="">
     <div class="grp" id="grp"></div>
+    <div class="fans"><svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="row2" fill="#07102a"><circle cx="35" cy="158" r="16"/><path d="M2 260 L5 186 Q35 173 65 186 L67 260Z"/><circle cx="107" cy="159" r="16"/><path d="M74 260 L77 186 Q107 174 137 186 L139 260Z"/><circle cx="174" cy="159" r="16"/><path d="M141 260 L144 186 Q174 174 204 186 L206 260Z"/><circle cx="255" cy="164" r="16"/><path d="M222 260 L225 191 Q255 179 285 191 L287 260Z"/><g class="scarf" style="animation-delay:0.59s"><path d="M237 189 L222 127 M272 189 L287 127" stroke="#07102a" stroke-width="9" stroke-linecap="round"/><rect x="218" y="121" width="72" height="15" fill="#F5C400"/><rect x="240" y="121" width="9" height="15" fill="#fff"/><rect x="263" y="121" width="9" height="15" fill="#fff"/></g><circle cx="328" cy="157" r="16"/><path d="M295 260 L298 185 Q328 172 358 185 L360 260Z"/><circle cx="391" cy="160" r="16"/><path d="M359 260 L361 187 Q391 175 421 187 L424 260Z"/><circle cx="467" cy="158" r="16"/><path d="M434 260 L437 185 Q467 173 497 185 L499 260Z"/><circle cx="529" cy="165" r="16"/><path d="M496 260 L499 192 Q529 180 559 192 L561 260Z"/><circle cx="609" cy="156" r="16"/><path d="M576 260 L579 183 Q609 171 639 183 L641 260Z"/><g class="scarf" style="animation-delay:0.93s"><path d="M591 181 L576 119 M626 181 L641 119" stroke="#07102a" stroke-width="9" stroke-linecap="round"/><rect x="572" y="113" width="72" height="15" fill="#1B3C8C"/><rect x="594" y="113" width="9" height="15" fill="#fff"/><rect x="617" y="113" width="9" height="15" fill="#fff"/></g><circle cx="679" cy="157" r="16"/><path d="M646 260 L649 185 Q679 172 709 185 L711 260Z"/><circle cx="753" cy="160" r="16"/><path d="M720 260 L723 187 Q753 175 783 187 L785 260Z"/><g class="scarf" style="animation-delay:1.10s"><path d="M735 185 L720 123 M770 185 L785 123" stroke="#07102a" stroke-width="9" stroke-linecap="round"/><rect x="716" y="117" width="72" height="15" fill="#1B3C8C"/><rect x="738" y="117" width="9" height="15" fill="#fff"/><rect x="761" y="117" width="9" height="15" fill="#fff"/></g><circle cx="827" cy="157" r="16"/><path d="M794 260 L797 184 Q827 172 857 184 L859 260Z"/><g class="scarf" style="animation-delay:0.56s"><path d="M809 182 L795 120 M844 182 L859 120" stroke="#07102a" stroke-width="9" stroke-linecap="round"/><rect x="791" y="114" width="72" height="15" fill="#F5C400"/><rect x="812" y="114" width="9" height="15" fill="#fff"/><rect x="836" y="114" width="9" height="15" fill="#fff"/></g><circle cx="885" cy="158" r="16"/><path d="M853 260 L855 186 Q885 173 915 186 L918 260Z"/><g class="scarf" style="animation-delay:0.93s"><path d="M868 183 L853 122 M903 183 L918 122" stroke="#07102a" stroke-width="9" stroke-linecap="round"/><rect x="849" y="116" width="72" height="15" fill="#F5C400"/><rect x="871" y="116" width="9" height="15" fill="#fff"/><rect x="894" y="116" width="9" height="15" fill="#fff"/></g><circle cx="962" cy="154" r="16"/><path d="M930 260 L932 181 Q962 169 992 181 L995 260Z"/></g><g class="row1" fill="#02060f"><circle cx="-8" cy="199" r="23"/><path d="M-53 260 L-50 238 Q-8 220 34 238 L38 260Z"/><circle cx="100" cy="190" r="23"/><path d="M54 260 L58 229 Q100 211 142 229 L145 260Z"/><g class="scarf" style="animation-delay:0.62s"><path d="M75 225 L53 137 M124 225 L146 137" stroke="#02060f" stroke-width="12" stroke-linecap="round"/><rect x="49" y="131" width="102" height="21" fill="#F5C400"/><rect x="79" y="131" width="12" height="21" fill="#fff"/><rect x="112" y="131" width="12" height="21" fill="#fff"/></g><circle cx="195" cy="194" r="23"/><path d="M150 260 L153 232 Q195 215 237 232 L241 260Z"/><g class="scarf" style="animation-delay:0.37s"><path d="M171 229 L148 140 M220 229 L242 140" stroke="#02060f" stroke-width="12" stroke-linecap="round"/><rect x="144" y="134" width="102" height="21" fill="#F5C400"/><rect x="175" y="134" width="12" height="21" fill="#fff"/><rect x="207" y="134" width="12" height="21" fill="#fff"/></g><circle cx="307" cy="193" r="23"/><path d="M262 260 L265 231 Q307 214 349 231 L353 260Z"/><g class="scarf" style="animation-delay:0.78s"><path d="M283 228 L261 139 M332 228 L354 139" stroke="#02060f" stroke-width="12" stroke-linecap="round"/><rect x="257" y="133" width="102" height="21" fill="#F5C400"/><rect x="287" y="133" width="12" height="21" fill="#fff"/><rect x="320" y="133" width="12" height="21" fill="#fff"/></g><circle cx="392" cy="196" r="23"/><path d="M347 260 L350 235 Q392 217 434 235 L438 260Z"/><g class="scarf" style="animation-delay:0.62s"><path d="M368 231 L345 143 M417 231 L439 143" stroke="#02060f" stroke-width="12" stroke-linecap="round"/><rect x="341" y="137" width="102" height="21" fill="#1B3C8C"/><rect x="372" y="137" width="12" height="21" fill="#fff"/><rect x="404" y="137" width="12" height="21" fill="#fff"/></g><circle cx="499" cy="200" r="23"/><path d="M454 260 L457 238 Q499 221 541 238 L545 260Z"/><circle cx="594" cy="194" r="23"/><path d="M549 260 L552 233 Q594 215 636 233 L640 260Z"/><g class="scarf" style="animation-delay:1.09s"><path d="M570 229 L547 141 M619 229 L641 141" stroke="#02060f" stroke-width="12" stroke-linecap="round"/><rect x="543" y="135" width="102" height="21" fill="#F5C400"/><rect x="574" y="135" width="12" height="21" fill="#fff"/><rect x="606" y="135" width="12" height="21" fill="#fff"/></g><circle cx="692" cy="192" r="23"/><path d="M647 260 L650 230 Q692 213 734 230 L738 260Z"/><circle cx="801" cy="190" r="23"/><path d="M756 260 L759 229 Q801 211 843 229 L847 260Z"/><g class="scarf" style="animation-delay:0.43s"><path d="M777 225 L755 137 M826 225 L848 137" stroke="#02060f" stroke-width="12" stroke-linecap="round"/><rect x="751" y="131" width="102" height="21" fill="#F5C400"/><rect x="781" y="131" width="12" height="21" fill="#fff"/><rect x="814" y="131" width="12" height="21" fill="#fff"/></g><circle cx="906" cy="194" r="23"/><path d="M860 260 L864 233 Q906 215 948 233 L951 260Z"/><g class="scarf" style="animation-delay:0.23s"><path d="M881 229 L859 141 M930 229 L952 141" stroke="#02060f" stroke-width="12" stroke-linecap="round"/><rect x="855" y="135" width="102" height="21" fill="#F5C400"/><rect x="885" y="135" width="12" height="21" fill="#fff"/><rect x="918" y="135" width="12" height="21" fill="#fff"/></g></g></svg></div>
     <div class="vig"></div>
     <div class="hl" id="hl0"><small>Aquesta nit</small><b>Saint James Park</b></div>
     <div class="hl" id="hl1"><small>Tornen</small><b>Els de sempre</b></div>
@@ -376,7 +396,9 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
   const out = () => master;
   const BUF = {};
   const loadBuf = (k, url) => fetch(url).then((r) => r.ok ? r.arrayBuffer() : Promise.reject()).then((ab) => new Promise((ok, ko) => { const a = audio(); a.decodeAudioData(ab, ok, ko); })).then((b) => { BUF[k] = b; }).catch(() => {});
-  const playBuf = (k, offset = 0, vol = 1) => { const a = audio(); if (!a || !BUF[k]) return null; const src = a.createBufferSource(); src.buffer = BUF[k]; const g = a.createGain(); g.gain.value = vol; src.connect(g).connect(out()); src.start(0, offset); return { src, g }; };
+  let an = null, anData = null;
+  const analyser = () => { if (!an) { an = ac.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = .6; an.connect(out()); anData = new Uint8Array(an.frequencyBinCount); } return an; };
+  const playBuf = (k, offset = 0, vol = 1) => { const a = audio(); if (!a || !BUF[k]) return null; const src = a.createBufferSource(); src.buffer = BUF[k]; const g = a.createGain(); g.gain.value = vol; src.connect(g).connect(analyser()); src.start(0, offset); return { src, g }; };
   const fadeBuf = (h, d = .8) => { if (!h) return; try { const t = ac.currentTime; h.g.gain.setValueAtTime(h.g.gain.value, t); h.g.gain.linearRampToValueAtTime(0, t + d); h.src.stop(t + d + .05); } catch (e) {} };
   const noise = (dur) => { const a = audio(); const b = a.createBuffer(1, Math.max(1, a.sampleRate * dur), a.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = a.createBufferSource(); s.buffer = b; return s; };
   const crowd = (level, dur) => { const a = audio(); if (!a) return; const s = noise(dur); const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6; const g = a.createGain(); const t = a.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + dur * .25); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(f).connect(g).connect(out()); s.start(); };
@@ -444,8 +466,10 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
   // flaixos de càmeres a la graderia
   const spc = $('#spark'), spx = spc.getContext('2d'); let sp = [];
   const spFit = () => { const r = stage.getBoundingClientRect(); spc.width = r.width; spc.height = r.height; };
+  let beat = 0;
   function sparkLoop() { if (!sparkOn) return; const w = spc.width, h = spc.height; spx.clearRect(0, 0, w, h);
-    if (Math.random() < .5) sp.push({ x: Math.random() * w, y: h * (.12 + Math.random() * .38), l: 1, s: 1 + Math.random() * 2.5 });
+    if (an) { an.getByteFrequencyData(anData); let e = 0; for (let i = 1; i < 8; i++) e += anData[i]; e = e / (7 * 255); const v = Math.max(0, (e - .45) / .45); beat = Math.max(v, beat * .86); sh.style.setProperty('--beat', beat.toFixed(3)); }
+    if (Math.random() < .35 + beat * .9) sp.push({ x: Math.random() * w, y: h * (.12 + Math.random() * .38), l: 1, s: 1 + Math.random() * 2.5 });
     sp = sp.filter((p) => (p.l -= .06) > 0); sp.forEach((p) => { const g = spx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s * 6); g.addColorStop(0, 'rgba(255,255,255,' + p.l + ')'); g.addColorStop(1, 'rgba(255,255,255,0)'); spx.fillStyle = g; spx.fillRect(p.x - p.s * 6, p.y - p.s * 6, p.s * 12, p.s * 12); });
     requestAnimationFrame(sparkLoop); }
   const toIntro = () => { htimers.forEach(clearTimeout); htimers = []; sparkOn = false; champStop(); flash(); shake(); vib([60, 30, 120]); show(2); runIntro(); };
@@ -476,7 +500,7 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
   intro.innerHTML = '<div class="st l"></div><div class="st r"></div><div class="beam"></div><div class="beam b2"></div><div class="sjp cond"><small>La Penya FBC presenta</small><b>SAINT JAMES PARK</b></div>' +
     SQUAD.map((p, k) => '<div class="pc ' + (k % 2 ? 'r alt' : 'l') + '"><div class="bg"></div><div class="num">' + p[0] + '</div><img src="../img/jugadors/' + p[3] + '/cos.webp" alt=""><div class="sw"></div><div class="nm"><small>' + p[1] + '</small><b>' + letters(p[2], .12) + '</b></div></div>').join('') +
     WORDS.map((w) => '<div class="wd ' + w[1] + '">' + w[0] + '</div>').join('');
-  const finish = () => { timers.forEach(clearTimeout); timers = []; intro.querySelectorAll('.act').forEach((e) => e.classList.remove('act')); intro.className = ''; s1.classList.remove('intro'); s1.classList.add('final'); flash(); shake(); vib([80, 40, 160]); epicBoom(); crowd(.5, 4); };
+  const finish = () => { timers.forEach(clearTimeout); timers = []; intro.querySelectorAll('.act').forEach((e) => e.classList.remove('act')); intro.className = ''; s1.classList.remove('intro'); s1.classList.add('final'); flash(); shake(); vib([80, 40, 160]); epicBoom(); crowd(.5, 4); timers.push(setTimeout(orbit, 1600)); };
   function runIntro() {
     s1.classList.remove('final'); s1.classList.add('intro'); intro.className = 'p1'; epicStart();
     [0, 450, 900, 1350].forEach((d) => at(d, () => vib(20)));
@@ -487,6 +511,42 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
     at(7000, finish);
   }
   $('#skip').onclick = () => { if (epicH) { fadeBuf(epicH, .15); epicH = playBuf('epic', 7.0); } else if (epicBus) { epicBus.gain.setTargetAtTime(0, ac.currentTime, .05); epicBus = null; } finish(); };
+
+  /* Òrbita: els 5 jugadors arriben des de punts diferents de l'espai, giren al voltant del grup
+     mentre convergeixen (power1.out), el grup fa una volta sencera en Y i, amb retard, llisca fins al centre (sine.inOut).
+     Coordenades d'origen [x,y,z,rotZ] i destí del cluster de llaunes, aplicades a les siluetes. */
+  const ORB_INIT = [[-1.5, 0, 0, -.5], [1.5, 0, 0, .5], [0, 5, 2, 0], [2, 4, 2, 0], [0, -5, 0, 0]];
+  const ORB_GATH = [[-.2, -.7, -2, .3], [1, -.2, -1, 0], [-.3, .5, -1, -.1], [0, -.3, .5, .3], [.3, .5, -.5, -.25]];
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  function orbit() {
+    const imgs = [...document.querySelectorAll('.squad img')];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { imgs.forEach((im) => { im.style.opacity = 1; im.style.transform = 'none'; }); return; }
+    const U = stage.clientWidth * .26, DUR = 3000, T = 4.3, SHIFT = -.9; // 4.3 unitats de temps → 3 s
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = clamp((now - t0) / DUR), tt = p * T;
+      const q = 1 - Math.pow(1 - clamp(tt / 2), 2);                 // power1.out en les 2 primeres unitats
+      const sx = SHIFT * (1 - (.5 - .5 * Math.cos(Math.PI * clamp((tt - 1.3) / 3)))); // sine.inOut amb retard de 1.3
+      const th = 2 * Math.PI * q, c = Math.cos(th), sn = Math.sin(th);
+      const damp = 1 - p, sec = now / 1000;
+      imgs.forEach((im, i) => {
+        const a = ORB_INIT[i], g = ORB_GATH[i];
+        // posició relativa a la posició final (que és la composició definitiva)
+        let x = (1 - q) * (a[0] - g[0]) * 1.6, y = (1 - q) * (a[1] - g[1]), z = (1 - q) * (a[2] - g[2]) * 1.4;
+        const rx = x * c + z * sn, rz = -x * sn + z * c;           // rotació del pare en Y
+        const fy = Math.sin(sec * .75 + i * 1.1) * .07 * damp;      // flotació suau que s'atura al final
+        const rot = (1 - q) * a[3] * 57.3 + Math.sin(sec * .9 + i) * 1.6 * damp;
+        im.style.opacity = clamp(q * 3);
+        im.style.transform = 'translate3d(' + ((rx + sx) * U).toFixed(1) + 'px,' + (-(y + fy) * U).toFixed(1) + 'px,' + (rz * U).toFixed(1) + 'px) rotateZ(' + rot.toFixed(2) + 'deg) rotateY(' + (Math.sin(th) * 18 * damp).toFixed(2) + 'deg)';
+        im.style.zIndex = rz > .3 ? 5 : (i === 4 ? 2 : 1);
+      });
+      if (p < 1) requestAnimationFrame(step);
+      else imgs.forEach((im, i) => { im.style.transform = 'none'; im.style.zIndex = i === 4 ? 2 : ''; });
+    };
+    imgs.forEach((im) => { im.style.opacity = 0; });
+    requestAnimationFrame(step);
+    [0, 700, 1400].forEach((d) => setTimeout(() => vib(15), d));
+  }
 
   /* ---------- 1 → 2 ---------- */
   $('#toPenalty').onclick = () => { whistle(1); fadeBuf(epicH, 1.2); epicH = null; wipeTo(3); };
