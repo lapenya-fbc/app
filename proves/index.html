@@ -542,7 +542,7 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 <template data-sc="if" value="{{showConvoca}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:12px">
 <section style="background:#0E2A6B;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:12px;font-weight:700;color:#F5C400">VENS AL PARTIT?</span>
+<span style="font-size:12px;font-weight:700;color:#F5C400">{{live.cAsk}}</span>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
 <template data-sc="for" list="{{myAns}}" as="o" hint-placeholder-count="3">
 <button class="lp-btn" onClick="{{o.pick}}" style="height:48px;border-radius:10px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;{{o.style}}">{{o.l}}</button>
@@ -822,8 +822,8 @@ a{color:#F5C400}a:hover{color:#FFD83D}
 
 class Component extends DCLogic {
   static shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
-  componentDidMount() { this._lq(); this._api(); }
-  _api() { try { fetch(Component.API, { cache: 'no-store' }).then((r) => r.json()).then((d) => { if (d && d.ok) { const first = !this.state.api; this.setState({ api: d }); if (first) this._carregaMeu(d); } }).catch(() => {}); } catch (e) {} }
+  componentDidMount() { this._lq(); try { const c = JSON.parse(localStorage.getItem('lp-api') || 'null'); if (c && c.ok) { this.setState({ api: c }); this._carregaMeu(c); } } catch (e) {} this._api(); }
+  _api() { try { fetch(Component.API, { cache: 'no-store' }).then((r) => r.json()).then((d) => { if (d && d.ok) { const first = !this.state.api; this.setState({ api: d }); try { localStorage.setItem('lp-api', JSON.stringify(d)); } catch (e) {} if (first) this._carregaMeu(d); } }).catch(() => {}); } catch (e) {} }
   _post(accio, args, okTxt) {
     this.setState({ busy: accio, toast: { txt: 'Guardant…', kind: 'info' } });
     return fetch(Component.API, { method: 'POST', body: JSON.stringify({ accio, args }) }).then((r) => r.json()).then((r) => {
@@ -877,7 +877,7 @@ class Component extends DCLogic {
       live.cron = { jor: lbl(last), data: DOW[o.getDay()] + ' ' + dd(last.data), rival: last.rival, lv: last.localVisitant, gp: g[0], gr: g[1], comentari: String(last.comentaris || '').trim().replace(/[.\s]+$/, ''),
         st: (last.players || []).filter((x) => idName[x.jugadorId]).map((x) => [idName[x.jugadorId], x.titular ? 1 : 0, x.banqueta ? 1 : 0, Number(x.gols) || 0, Number(x.assistencies) || 0, Number(x.grogues) || 0, Number(x.vermelles) || 0, x.sopar ? 1 : 0, Number(x.extraPunts) || 0]) }; }
     const conv = upcoming[0] || null;
-    if (conv) { const o = dO(conv.data); live.cTitle = isE(conv) ? String(conv.jornada).toUpperCase() + (conv.camp ? ' · ' + String(conv.camp).toUpperCase() : '') : lbl(conv) + ' · VS ' + String(conv.rival).toUpperCase(); live.cSub = DOW[o.getDay()] + ' ' + dd(conv.data) + (conv.hora ? ' · ' + conv.hora : '') + ' · ' + (isE(conv) ? 'Esdeveniment' : conv.localVisitant === 'V' ? 'Visitant' : 'Local') + (conv.camp ? ' · ' + conv.camp : ''); }
+    if (conv) { const o = dO(conv.data); live.cAsk = isE(conv) ? 'HI VENS?' : 'VENS AL PARTIT?'; live.cTitle = isE(conv) ? String(conv.jornada).toUpperCase() + (conv.camp ? ' · ' + String(conv.camp).toUpperCase() : '') : lbl(conv) + ' · VS ' + String(conv.rival).toUpperCase(); live.cSub = DOW[o.getDay()] + ' ' + dd(conv.data) + (conv.hora ? ' · ' + conv.hora : '') + ' · ' + (isE(conv) ? 'Esdeveniment' : conv.localVisitant === 'V' ? 'Visitant' : 'Local') + (conv.camp ? ' · ' + conv.camp : ''); }
     const evt = upcoming.find(isE); if (evt) { const o = dO(evt.data); live.sTitle = evt.jornada; live.sSub = DOW[o.getDay()] + ' ' + dd(evt.data) + (evt.hora ? ' · ' + evt.hora : '') + (evt.camp ? ' · ' + evt.camp : ''); }
     const resp = {}; if (conv) (d.convocatories || []).filter((c) => c.jornadaId === conv.id).forEach((c) => { resp[c.jugadorId] = String(c.resposta || '').toLowerCase(); });
     const JO = upcoming.slice(0, 4).map((j) => [j.id, isE(j) ? j.jornada + ' · ' + (j.camp || '') + ' · ' + dd(j.data) : lbl(j) + ' · vs ' + j.rival + ' · ' + dd(j.data)]);
@@ -1142,7 +1142,7 @@ class Component extends DCLogic {
       bocMsgStyle: myBoc ? 'color:#4ADE80' : 'color:#9FB3E0',
       jorName: AP ? String((JO.find((j) => j[0] === jorSel) || ['', ''])[1]).split(' · ')[0].toUpperCase() : (jorSel === 'SOPAR' ? 'SOPAR LA PENYA' : jorSel),
       comandes, nPlats: all.length + (all.length === 1 ? ' plat demanat' : ' plats demanats'), pendents: Math.max(0, (AP ? AP.jug.length : 18) - all.length),
-      live: (() => { const D0 = { nJ: 'J10', nLv: 'Local · Sant Jaume dels Domenys', nHora: '21:30', nDia: 'dc. 3 de desembre', nIni: 'SC', nRival: 'At Santa Cruz Calafell', nCurt: 'At Santa Cruz', lJ: 'J09', lScore: '2 – 4', lTxt: "a casa d'Els Mítics CF", lRes: 'DERROTA', lStyle: 'background:#F87171', lVs: 'vs Els Mítics CF', w: 3, d: 2, l: 4, wW: '33%', wD: '22%', wL: '45%', gf: 33, gc: 35, sop: 76, closeTxt: 'Es tanca 1 h abans del partit', openTxt: 'J10 OBERTA', openStyle: 'background:#4ADE80', cTitle: 'J10 · VS AT SANTA CRUZ CALAFELL', cSub: 'dc. 3/12 · 21:30 · Local · Sant Jaume dels Domenys', sTitle: 'Sopar La Penya', sSub: 'dj. 11/12 · 20:30 · Petit Duval' };
+      live: (() => { const D0 = { nJ: 'J10', nLv: 'Local · Sant Jaume dels Domenys', nHora: '21:30', nDia: 'dc. 3 de desembre', nIni: 'SC', nRival: 'At Santa Cruz Calafell', nCurt: 'At Santa Cruz', lJ: 'J09', lScore: '2 – 4', lTxt: "a casa d'Els Mítics CF", lRes: 'DERROTA', lStyle: 'background:#F87171', lVs: 'vs Els Mítics CF', w: 3, d: 2, l: 4, wW: '33%', wD: '22%', wL: '45%', gf: 33, gc: 35, sop: 76, closeTxt: 'Es tanca 1 h abans del partit', openTxt: 'J10 OBERTA', openStyle: 'background:#4ADE80', cTitle: 'J10 · VS AT SANTA CRUZ CALAFELL', cSub: 'dc. 3/12 · 21:30 · Local · Sant Jaume dels Domenys', cAsk: 'VENS AL PARTIT?', sTitle: 'Sopar La Penya', sSub: 'dj. 11/12 · 20:30 · Petit Duval' };
         const o = Object.assign(D0, AP ? AP.live : {}); const mine = AP && me ? AP.jc.find((x) => x.id === me.id) : null; o.myPts = mine ? Math.round(mine.punts * 10) / 10 : 0; return o; })(),
       who: { msg: me ? 'Ets ' + meName + '. Tot el que guardis anirà al teu nom.' : 'Tria el teu nom una vegada i aquest mòbil se\'n recordarà.',
         sel: me && me.jugador ? me.id : '', seg: st.segNom || '',
@@ -1236,7 +1236,7 @@ class Component extends DCLogic {
       cvConvoca: () => this.setState({ cv: 'convoca' }), cvSopars: () => this.setState({ cv: 'sopars' }),
       cvA: seg(st.cv === 'convoca'), cvB: seg(st.cv === 'sopars'), showConvoca: st.cv === 'convoca', showSopars: st.cv === 'sopars',
       myAns, convoca, soparRank, openMaikel: openN('Maikel'),
-      cvCounts: [{ v: 2 + (ans === 'SÍ' ? 1 : 0), l: 'Sí', c: 'color:#4ADE80' }, { v: ans === 'DUBTE' ? 1 : 0, l: 'Dubte', c: 'color:#F5C400' }, { v: ans === 'NO' ? 1 : 0, l: 'No', c: 'color:#F87171' }, { v: ans ? 15 : 16, l: 'Falten', c: 'color:#FFFFFF' }],
+      cvCounts: AP ? (() => { const n = (k) => convoca.filter((c) => c.estat === k).length; return [{ v: n('SÍ'), l: 'Sí', c: 'color:#4ADE80' }, { v: n('DUBTE'), l: 'Dubte', c: 'color:#F5C400' }, { v: n('NO'), l: 'No', c: 'color:#F87171' }, { v: n('PENDENT'), l: 'Falten', c: 'color:#FFFFFF' }]; })() : [{ v: 2 + (ans === 'SÍ' ? 1 : 0), l: 'Sí', c: 'color:#4ADE80' }, { v: ans === 'DUBTE' ? 1 : 0, l: 'Dubte', c: 'color:#F5C400' }, { v: ans === 'NO' ? 1 : 0, l: 'No', c: 'color:#F87171' }, { v: ans ? 15 : 16, l: 'Falten', c: 'color:#FFFFFF' }],
       mvp, mvpMsg: vote ? 'Has votat ' + vote + '. Resultats quan tanqui la votació.' : 'Un vot per persona · no et pots votar a tu mateix',
       records: [['PICHICHI','7','Ivan Lobato'],['MÉS ASSISTÈNCIES','5','Eric Bartra'],['REI DELS SOPARS','10','Ferran Trillas'],['MILLOR JORNADA','+15','Maikel']].map((r) => ({ titol: r[0], valor: r[1], nom: r[2], open: openN(r[2]), ...av(r[2]) })),
       altres: [
