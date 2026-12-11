@@ -81,8 +81,7 @@ body.dim .flood,body.dim .lamp{opacity:0!important;transition:opacity .8s}
 @keyframes fade{to{opacity:1}}
 .squad{position:absolute;left:0;right:0;bottom:11%;height:46%;z-index:2}
 .squad img{position:absolute;bottom:0;height:88%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));opacity:0;transform:translateY(40%)}
-.squad{perspective:900px;perspective-origin:50% 40%;transform-style:preserve-3d}
-.squad img{will-change:transform,opacity}
+#s1.final .squad img{animation:walk .8s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes walk{to{opacity:1;transform:none}}
 .squad img:nth-child(1){left:-6%;height:76%;animation-delay:2s!important}
 .squad img:nth-child(2){right:-6%;height:76%;animation-delay:2.15s!important}
@@ -90,7 +89,7 @@ body.dim .flood,body.dim .lamp{opacity:0!important;transition:opacity .8s}
 .squad img:nth-child(4){right:14%;height:83%;animation-delay:2.45s!important}
 .squad img:nth-child(5){left:50%;margin-left:-17%;height:92%;z-index:2;animation-delay:2.6s!important}
 .cta{position:absolute;bottom:4.5%;left:50%;transform:translateX(-50%);z-index:5;height:56px;padding:0 30px;border-radius:28px;background:var(--y);color:var(--navy);font-size:22px;font-weight:800;letter-spacing:1px;white-space:nowrap;box-shadow:0 10px 30px rgba(245,196,0,.45);opacity:0}
-#s1.final .cta{animation:fade .5s 4.4s forwards,pulse 1.6s 4.9s infinite}
+#s1.final .cta{animation:fade .5s 3.3s forwards,pulse 1.6s 3.8s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(245,196,0,.45)}50%{box-shadow:0 10px 50px rgba(245,196,0,.9)}}
 .chant{position:absolute;top:47%;left:0;white-space:nowrap;font-size:46px;font-weight:900;color:rgba(245,196,0,.10);z-index:1;animation:marquee 14s linear infinite}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -292,7 +291,7 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
 
   <!-- H · Himne -->
   <section class="scene" id="sh" aria-label="L'himne">
-    <div class="bgst"></div><div class="ring"></div><div class="tower l"></div><div class="tower r"></div><div class="hb a"></div><div class="hb b"></div><div class="led"><div class="cond">LA PENYA FBC · SAINT JAMES PARK · AMUNT LA PENYA · FUTBOL · BOCATES · CUBATES · LA PENYA FBC · SAINT JAMES PARK · AMUNT LA PENYA · FUTBOL · BOCATES · CUBATES ·&nbsp;</div></div><div class="fog"></div><div class="fog f2"></div>
+    <div class="bgst"></div><div class="ring"></div><div class="tower l"></div><div class="tower r"></div><div class="hb a"></div><div class="hb b"></div><div class="led"><div class="cond">LA PENYA FBC · SAINT JAMES PARK · VAMOS PENYA! · FUTBOL · BOCATES · CUBATES · LA PENYA FBC · SAINT JAMES PARK · VAMOS PENYA! · FUTBOL · BOCATES · CUBATES ·&nbsp;</div></div><div class="fog"></div><div class="fog f2"></div>
     <canvas id="spark"></canvas>
     <div id="hps"></div>
     <img class="gcrest" src="../img/escut.jpg" alt="">
@@ -500,7 +499,7 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
   intro.innerHTML = '<div class="st l"></div><div class="st r"></div><div class="beam"></div><div class="beam b2"></div><div class="sjp cond"><small>La Penya FBC presenta</small><b>SAINT JAMES PARK</b></div>' +
     SQUAD.map((p, k) => '<div class="pc ' + (k % 2 ? 'r alt' : 'l') + '"><div class="bg"></div><div class="num">' + p[0] + '</div><img src="../img/jugadors/' + p[3] + '/cos.webp" alt=""><div class="sw"></div><div class="nm"><small>' + p[1] + '</small><b>' + letters(p[2], .12) + '</b></div></div>').join('') +
     WORDS.map((w) => '<div class="wd ' + w[1] + '">' + w[0] + '</div>').join('');
-  const finish = () => { timers.forEach(clearTimeout); timers = []; intro.querySelectorAll('.act').forEach((e) => e.classList.remove('act')); intro.className = ''; s1.classList.remove('intro'); s1.classList.add('final'); flash(); shake(); vib([80, 40, 160]); epicBoom(); crowd(.5, 4); timers.push(setTimeout(orbit, 1600)); };
+  const finish = () => { timers.forEach(clearTimeout); timers = []; intro.querySelectorAll('.act').forEach((e) => e.classList.remove('act')); intro.className = ''; s1.classList.remove('intro'); s1.classList.add('final'); flash(); shake(); vib([80, 40, 160]); epicBoom(); crowd(.5, 4); };
   function runIntro() {
     s1.classList.remove('final'); s1.classList.add('intro'); intro.className = 'p1'; epicStart();
     [0, 450, 900, 1350].forEach((d) => at(d, () => vib(20)));
@@ -511,42 +510,6 @@ canvas#fx{position:absolute;inset:0;z-index:30;pointer-events:none}
     at(7000, finish);
   }
   $('#skip').onclick = () => { if (epicH) { fadeBuf(epicH, .15); epicH = playBuf('epic', 7.0); } else if (epicBus) { epicBus.gain.setTargetAtTime(0, ac.currentTime, .05); epicBus = null; } finish(); };
-
-  /* Òrbita: els 5 jugadors arriben des de punts diferents de l'espai, giren al voltant del grup
-     mentre convergeixen (power1.out), el grup fa una volta sencera en Y i, amb retard, llisca fins al centre (sine.inOut).
-     Coordenades d'origen [x,y,z,rotZ] i destí del cluster de llaunes, aplicades a les siluetes. */
-  const ORB_INIT = [[-1.5, 0, 0, -.5], [1.5, 0, 0, .5], [0, 5, 2, 0], [2, 4, 2, 0], [0, -5, 0, 0]];
-  const ORB_GATH = [[-.2, -.7, -2, .3], [1, -.2, -1, 0], [-.3, .5, -1, -.1], [0, -.3, .5, .3], [.3, .5, -.5, -.25]];
-  const clamp = (v) => Math.max(0, Math.min(1, v));
-  function orbit() {
-    const imgs = [...document.querySelectorAll('.squad img')];
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { imgs.forEach((im) => { im.style.opacity = 1; im.style.transform = 'none'; }); return; }
-    const U = stage.clientWidth * .26, DUR = 3000, T = 4.3, SHIFT = -.9; // 4.3 unitats de temps → 3 s
-    const t0 = performance.now();
-    const step = (now) => {
-      const p = clamp((now - t0) / DUR), tt = p * T;
-      const q = 1 - Math.pow(1 - clamp(tt / 2), 2);                 // power1.out en les 2 primeres unitats
-      const sx = SHIFT * (1 - (.5 - .5 * Math.cos(Math.PI * clamp((tt - 1.3) / 3)))); // sine.inOut amb retard de 1.3
-      const th = 2 * Math.PI * q, c = Math.cos(th), sn = Math.sin(th);
-      const damp = 1 - p, sec = now / 1000;
-      imgs.forEach((im, i) => {
-        const a = ORB_INIT[i], g = ORB_GATH[i];
-        // posició relativa a la posició final (que és la composició definitiva)
-        let x = (1 - q) * (a[0] - g[0]) * 1.6, y = (1 - q) * (a[1] - g[1]), z = (1 - q) * (a[2] - g[2]) * 1.4;
-        const rx = x * c + z * sn, rz = -x * sn + z * c;           // rotació del pare en Y
-        const fy = Math.sin(sec * .75 + i * 1.1) * .07 * damp;      // flotació suau que s'atura al final
-        const rot = (1 - q) * a[3] * 57.3 + Math.sin(sec * .9 + i) * 1.6 * damp;
-        im.style.opacity = clamp(q * 3);
-        im.style.transform = 'translate3d(' + ((rx + sx) * U).toFixed(1) + 'px,' + (-(y + fy) * U).toFixed(1) + 'px,' + (rz * U).toFixed(1) + 'px) rotateZ(' + rot.toFixed(2) + 'deg) rotateY(' + (Math.sin(th) * 18 * damp).toFixed(2) + 'deg)';
-        im.style.zIndex = rz > .3 ? 5 : (i === 4 ? 2 : 1);
-      });
-      if (p < 1) requestAnimationFrame(step);
-      else imgs.forEach((im, i) => { im.style.transform = 'none'; im.style.zIndex = i === 4 ? 2 : ''; });
-    };
-    imgs.forEach((im) => { im.style.opacity = 0; });
-    requestAnimationFrame(step);
-    [0, 700, 1400].forEach((d) => setTimeout(() => vib(15), d));
-  }
 
   /* ---------- 1 → 2 ---------- */
   $('#toPenalty').onclick = () => { whistle(1); fadeBuf(epicH, 1.2); epicH = null; wipeTo(3); };
