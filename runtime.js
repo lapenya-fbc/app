@@ -48,6 +48,6 @@ const DC={comp:null,tpl:null,root:null,pending:false,
   render(){const vals=this.comp.renderVals();const frag=document.createElement('div');const out=[];
     for(const c of this.tpl.content.childNodes)build(c,vals,out);out.forEach(n=>frag.appendChild(n));
     if(!this.root.firstChild){morphKids(this.root,frag);}else morphKids(this.root,frag);},
-  mount(tplEl,Cls,props,root){this.tpl=tplEl;this.root=root;this.comp=new Cls(props);this.render();}};
+  mount(tplEl,Cls,props,root){this.tpl=tplEl;this.root=root;this.comp=new Cls(props);this.render();if(this.comp.componentDidMount)this.comp.componentDidMount();}};
 window.DC=DC;
 })();
